@@ -1,0 +1,48 @@
+:root {
+  --main-color: #0B1F3A;
+  --body-color: #7C4DFF;
+  --heading-color: #00B8D9;
+  --white-color: #ffffff;
+  --black-color: #000000;
+  --font-size: 14px;
+  --transition: all ease 0.5s;
+  --border-radius: 4px;
+  --box-shadow: 0 0 20px 3px rgba(0, 0, 0, 0.05);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size);
+  color: var(--body-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-rtl {
+  font-family: -apple-system, BlinkMacSystemFont, "shabnam", sans-serif !important;
+}
+
+.font-ltr {
+  font-family: -apple-system, BlinkMacSystemFont, "poppins", sans-serif !important;
+}
+
+a {
+  -webkit-transition: var(--transition);
+  transition: var(--transition);
+  text-decoration: none !important;
+  color: var(--body-color);
+}
+
+a:hover {
+  text-decoration: none;
+  color: var(--main-color);
+}
+
+a:focus {
+  text-decoration: none;
+}
