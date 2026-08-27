@@ -31,7 +31,7 @@ export default function Footer() {
     alignItems: "center",
     justifyContent: "center",
     backgroundColor:
-      mode === "light" ? colors.primary[500] : colors.secondary[500],
+      mode === "light" ? colors.primary[500] : null,
     borderRadius: 2,
     border: "1px solid",
     borderColor: "divider",

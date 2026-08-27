@@ -1,4 +1,4 @@
-import { createContext, useState, useMemo, useContext } from "react";
+import { createContext, useState, useMemo } from "react";
 import { createTheme } from "@mui/material/styles";
 
 // colour design tokens
@@ -19,27 +19,27 @@ export const tokens = (mode) => ({
           900: "#141414",
         },
         primary: {
-          100: "#D9E1EB",
-          200: "#B3C2D6",
-          300: "#8DA3C1",
-          400: "#6685AB",
-          500: "#0B1F3A",
-          600: "#091A32",
-          700: "#07152A",
-          800: "#050F21",
-          900: "#020810",
+          100: "#cee0f3",
+          200: "#9dc2e7",
+          300: "#6ca3da",
+          400: "#3b85ce",
+          500: "#0a66c2",
+          600: "#08529b",
+          700: "#063d74",
+          800: "#04294e",
+          900: "#021427",
         },
 
         secondary: {
-          100: "#CCF8FF",
-          200: "#99F0FA",
-          300: "#66E5F2",
-          400: "#33D9E9",
-          500: "#00B8D9",
-          600: "#0093AE",
-          700: "#006E83",
-          800: "#004A58",
-          900: "#00252C",
+          100: "#faddcd",
+          200: "#f5bb9b",
+          300: "#ef9a68",
+          400: "#ea7836",
+          500: "#e55604",
+          600: "#b74503",
+          700: "#893402",
+          800: "#5c2202",
+          900: "#2e1101",
         },
       }
     : {
@@ -57,27 +57,27 @@ export const tokens = (mode) => ({
           900: "#e0e0e0",
         },
         primary: {
-          100: "#020810",
-          200: "#050F21",
-          300: "#07152A",
-          400: "#091A32",
-          500: "#0B1F3A",
-          600: "#6685AB",
-          700: "#8DA3C1",
-          800: "#B3C2D6",
-          900: "#D9E1EB",
+          100: "#021427",
+          200: "#04294e",
+          300: "#063d74",
+          400: "#08529b",
+          500: "#0a66c2",
+          600: "#3b85ce",
+          700: "#6ca3da",
+          800: "#9dc2e7",
+          900: "#cee0f3",
         },
 
         secondary: {
-          100: "#00252C",
-          200: "#004A58",
-          300: "#006E83",
-          400: "#0093AE",
-          500: "#00B8D9",
-          600: "#33D9E9",
-          700: "#66E5F2",
-          800: "#99F0FA",
-          900: "#CCF8FF",
+          100: "#2e1101",
+          200: "#5c2202",
+          300: "#893402",
+          400: "#b74503",
+          500: "#e55604",
+          600: "#ea7836",
+          700: "#ef9a68",
+          800: "#f5bb9b",
+          900: "#faddcd",
         },
       }),
 });
@@ -108,9 +108,46 @@ export const themeSettings = (mode) => {
               light: colors.grey[100],
             },
             background: {
-              default: "hsl(210, 100%, 16%)",
+              default: mode === "dark" ? "#061526" : "#F4F8FC",
+
               gradient:
-                "radial-gradient(ellipse 80% 50% at 50% -20%, hsl(210, 100%, 16%), transparent)",
+                mode === "dark"
+                  ? `
+                    radial-gradient(
+                      circle at 10% 10%,
+                      rgba(10, 102, 194, 0.22) 0%,
+                      transparent 40%
+                    ),
+                    radial-gradient(
+                      circle at 90% 90%,
+                      rgba(229, 86, 4, 0.12) 0%,
+                      transparent 40%
+                    ),
+                    linear-gradient(
+                      135deg,
+                      #061526 0%,
+                      #0A2947 50%,
+                      #071A2E 100%
+                    )
+                  `
+                  : `
+                    radial-gradient(
+                      circle at 10% 10%,
+                      rgba(10, 102, 194, 0.10) 0%,
+                      transparent 35%
+                    ),
+                    radial-gradient(
+                      circle at 90% 90%,
+                      rgba(229, 86, 4, 0.08) 0%,
+                      transparent 35%
+                    ),
+                    linear-gradient(
+                      135deg,
+                      #F8FBFF 0%,
+                      #EAF3FC 50%,
+                      #FFF7F2 100%
+                    )
+                  `,
             },
           }
         : {
@@ -130,9 +167,46 @@ export const themeSettings = (mode) => {
               light: colors.grey[100],
             },
             background: {
-              default: "hsl(210, 100%, 90%)",
+              default: mode === "dark" ? "#061526" : "#F4F8FC",
+
               gradient:
-                "radial-gradient(ellipse 80% 50% at 50% -20%, hsl(210, 100%, 90%), transparent)",
+                mode === "dark"
+                  ? `
+                    radial-gradient(
+                      circle at 10% 10%,
+                      rgba(10, 102, 194, 0.22) 0%,
+                      transparent 40%
+                    ),
+                    radial-gradient(
+                      circle at 90% 90%,
+                      rgba(229, 86, 4, 0.12) 0%,
+                      transparent 40%
+                    ),
+                    linear-gradient(
+                      135deg,
+                      #061526 0%,
+                      #0A2947 50%,
+                      #071A2E 100%
+                    )
+                  `
+                              : `
+                    radial-gradient(
+                      circle at 10% 10%,
+                      rgba(10, 102, 194, 0.10) 0%,
+                      transparent 35%
+                    ),
+                    radial-gradient(
+                      circle at 90% 90%,
+                      rgba(229, 86, 4, 0.08) 0%,
+                      transparent 35%
+                    ),
+                    linear-gradient(
+                      135deg,
+                      #F8FBFF 0%,
+                      #EAF3FC 50%,
+                      #FFF7F2 100%
+                    )
+                  `,
             },
           }),
     },
@@ -168,18 +242,58 @@ export const themeSettings = (mode) => {
       MuiCssBaseline: {
         styleOverrides: {
           html: {
-            backgroundColor: mode === "dark" ? "#05080D" : "#FFFFFF",
+            minHeight: "100%",
+            background:
+              mode === "dark"
+                ? "linear-gradient(135deg, #061526 0%, #0A2947 50%, #071A2E 100%)"
+                : "linear-gradient(135deg, #F8FBFF 0%, #EAF3FC 50%, #FFF7F2 100%)",
           },
 
           body: {
-            backgroundColor: mode === "dark" ? "#05080D" : "#FFFFFF",
-            backgroundImage:
+            minHeight: "100vh",
+
+            background:
               mode === "dark"
-                ? "radial-gradient(ellipse 80% 50% at 50% -20%, hsl(210, 100%, 16%), transparent)"
-                : "radial-gradient(ellipse 80% 50% at 50% -20%, hsl(210, 100%, 90%), transparent)",
+                ? `
+                    radial-gradient(
+                      circle at 10% 10%,
+                      rgba(10, 102, 194, 0.22) 0%,
+                      transparent 40%
+                    ),
+                    radial-gradient(
+                      circle at 90% 90%,
+                      rgba(229, 86, 4, 0.12) 0%,
+                      transparent 40%
+                    ),
+                    linear-gradient(
+                      135deg,
+                      #061526 0%,
+                      #0A2947 50%,
+                      #071A2E 100%
+                    )
+                  `
+                : `
+                  radial-gradient(
+                    circle at 10% 10%,
+                    rgba(10, 102, 194, 0.10) 0%,
+                    transparent 35%
+                  ),
+                  radial-gradient(
+                    circle at 90% 90%,
+                    rgba(229, 86, 4, 0.08) 0%,
+                    transparent 35%
+                  ),
+                  linear-gradient(
+                    135deg,
+                    #F8FBFF 0%,
+                    #EAF3FC 50%,
+                    #FFF7F2 100%
+                  )
+                `,
+
             backgroundRepeat: "no-repeat",
             backgroundAttachment: "fixed",
-            minHeight: "100vh",
+            backgroundSize: "cover",
           },
 
           "#root": {

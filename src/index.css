@@ -1,10 +1,10 @@
 :root {
-  --main-color: #0B1F3A;
-  --body-color: #7C4DFF;
-  --heading-color: #00B8D9;
+  --main-color: #0a66c2;
+  --body-color: #a3a3a3;
+  --heading-color: #e55604;
   --white-color: #ffffff;
   --black-color: #000000;
-  --font-size: 14px;
+  --font-size: 16px;
   --transition: all ease 0.5s;
   --border-radius: 4px;
   --box-shadow: 0 0 20px 3px rgba(0, 0, 0, 0.05);
