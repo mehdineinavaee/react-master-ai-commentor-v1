@@ -1,4 +1,3 @@
-import { useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
@@ -17,21 +16,14 @@ import enamadLogo from "../../assets/images/Behpardakht.png";
 import behpardakhtLogo from "../../assets/images/Behpardakht.png";
 import MasterItFavicon from "../../assets/images/favicon.ico";
 
-import { tokens } from "../../theme";
-
 export default function Footer() {
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
-
   const logoBoxStyle = {
     width: 90,
     height: 90,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor:
-      mode === "light" ? colors.primary[500] : null,
+    backgroundColor: (theme) => theme.interaction.lightBrandBackground,
     borderRadius: 2,
     border: "1px solid",
     borderColor: "divider",
@@ -176,7 +168,6 @@ export default function Footer() {
               variant="subtitle2"
               sx={{
                 mb: 1,
-                color: "text.secondary",
                 fontWeight: 600,
               }}
             >
@@ -238,16 +229,12 @@ export default function Footer() {
         >
           <Typography
             variant="caption"
-            sx={{
-              color: "text.secondary",
-            }}
           >
             <a
               href="https://mstrit.com"
               target="_blank"
-              style={{ color: "#0a66c2" }}
             >
-              طراحی و توسعه{" "}
+              طراحی و توسعه&nbsp;
               <img
                 src={MasterItFavicon}
                 alt="Master it"
@@ -255,7 +242,7 @@ export default function Footer() {
                   width: 15,
                 }}
               />
-              &nbsp;Master it
+              &nbsp;مسترایت
             </a>
           </Typography>
         </Box>

@@ -1,10 +1,8 @@
 import React, { useState } from "react";
-import { tokens } from "../../theme";
 import { useDialogContext } from "../../context/DialogContext";
 import {
   Box,
   IconButton,
-  useTheme,
   Menu,
   MenuItem,
   Tooltip,
@@ -14,9 +12,6 @@ import { MoreVert, Delete } from "@mui/icons-material";
 import DeleteContact from "./DeleteContact";
 
 const ContactMenu = (props) => {
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const { handleOpenDialog } = useDialogContext();
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -40,9 +35,7 @@ const ContactMenu = (props) => {
             aria-haspopup="true"
             aria-expanded={open ? "true" : undefined}
           >
-            <MoreVert
-              sx={{ color: mode === "light" ? colors.black : colors.white }}
-            />
+            <MoreVert />
           </IconButton>
         </Tooltip>
       </Box>
@@ -87,20 +80,12 @@ const ContactMenu = (props) => {
             handleOpenDialog(
               "sm", // xs sm md lg xl
               "",
-              <DeleteContact params={props?.contact} />
+              <DeleteContact params={props?.contact} />,
             )
           }
         >
           <ListItemIcon>
-            <Delete
-              fontSize="medium"
-              sx={{
-                color:
-                  theme.palette.mode === "light"
-                    ? colors.primary[500]
-                    : colors.secondary[500],
-              }}
-            />
+            <Delete fontSize="medium" />
           </ListItemIcon>
           حذف
         </MenuItem>

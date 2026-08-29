@@ -5,7 +5,7 @@ import { useTheme } from "@mui/material/styles";
 import darkLogo from "../../assets/images/Master-It.png";
 import lightLogo from "../../assets/images/Master-It.png";
 
-const SitemarkIcon = ({ width = 50 }) => {
+const SitemarkIcon = ({ width = 100 }) => {
   const theme = useTheme();
   const mode = theme.palette.mode;
 

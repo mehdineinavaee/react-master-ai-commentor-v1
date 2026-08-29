@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { Fade } from "react-awesome-reveal";
-import { tokens } from "../../theme";
 import { useDialogContext } from "../../context/DialogContext";
 import UsersContext from "../../context/UsersContext";
 import usePermissions from "../../hooks/usePermissions";
@@ -119,10 +118,7 @@ const UsersPost = ({ user }) => {
                   <Link to={`/admin/users/${user?.id}`}>
                     <span
                       style={{
-                        color:
-                          theme.palette.mode === "light"
-                            ? colors.black
-                            : colors.white,
+                        color: "primary.main"
                       }}
                     >
                       {user?.full_name}

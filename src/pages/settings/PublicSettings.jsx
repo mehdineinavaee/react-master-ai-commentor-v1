@@ -10,7 +10,7 @@ import {
   Button,
 } from "@mui/material";
 import { DarkModeOutlined, LightModeOutlined } from "@mui/icons-material";
-import { ColorModeContext } from "../../theme";
+import { ColorModeContext } from "../../theme/ColorModeContext";
 import { useTheme } from "@mui/material/styles";
 
 export default function PublicSettings() {

@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { tokens } from "../../theme";
 import { useDialogContext } from "../../context/DialogContext";
 import {
   Box,
   IconButton,
-  useTheme,
   Menu,
   MenuItem,
   Tooltip,
@@ -18,9 +16,6 @@ import DeleteRoles from "./DeleteRoles";
 
 const RolesMenu = (props) => {
   const navigate = useNavigate();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const { handleOpenDialog } = useDialogContext();
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -44,9 +39,7 @@ const RolesMenu = (props) => {
             aria-haspopup="true"
             aria-expanded={open ? "true" : undefined}
           >
-            <MoreVert
-              sx={{ color: mode === "light" ? colors.black : colors.white }}
-            />
+            <MoreVert />
           </IconButton>
         </Tooltip>
       </Box>
@@ -91,7 +84,7 @@ const RolesMenu = (props) => {
             handleOpenDialog(
               "sm", // xs sm md lg xl
               "ویرایش نقش",
-              <EditRoles params={props?.role} />
+              <EditRoles params={props?.role} />,
             )
           }
         >
@@ -99,10 +92,7 @@ const RolesMenu = (props) => {
             <Edit
               fontSize="medium"
               sx={{
-                color:
-                  theme.palette.mode === "light"
-                    ? colors.primary[500]
-                    : colors.secondary[500],
+                color: "primary.main",
               }}
             />
           </ListItemIcon>
@@ -115,7 +105,7 @@ const RolesMenu = (props) => {
             handleOpenDialog(
               "sm", // xs sm md lg xl
               "",
-              <DeleteRoles params={props?.role} />
+              <DeleteRoles params={props?.role} />,
             )
           }
         >
@@ -123,10 +113,7 @@ const RolesMenu = (props) => {
             <Delete
               fontSize="medium"
               sx={{
-                color:
-                  theme.palette.mode === "light"
-                    ? colors.primary[500]
-                    : colors.secondary[500],
+                color: "primary.main",
               }}
             />
           </ListItemIcon>
@@ -135,15 +122,15 @@ const RolesMenu = (props) => {
         <Divider />
         <MenuItem
           disabled={!props?.role?.id}
-          onClick={() => navigate(`/admin/roles/${props?.role?.id}/permissions`)}>
+          onClick={() =>
+            navigate(`/admin/roles/${props?.role?.id}/permissions`)
+          }
+        >
           <ListItemIcon>
             <Settings
               fontSize="medium"
               sx={{
-                color:
-                  theme.palette.mode === "light"
-                    ? colors.primary[500]
-                    : colors.secondary[500],
+                color: "primary.main",
               }}
             />
           </ListItemIcon>

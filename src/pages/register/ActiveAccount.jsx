@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import useServices from "../../utils/useServices";
-import { tokens } from "../../theme";
 import SettingsContext from "../../context/SettingsContext";
 import AuthContext from "../../context/AuthContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
@@ -12,7 +11,6 @@ import {
   Box,
   Button,
   Grid,
-  useTheme,
   Avatar,
   Typography,
 } from "@mui/material";
@@ -24,9 +22,6 @@ const ActiveAccount = () => {
   const { countryID: countryId } = useParams();
   const { username: username } = useParams();
   const { postMethod } = useServices();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const { accessTokenKey, refreshTokenKey, setAccessToken, setRefreshToken } =
     useContext(AuthContext);
   const { baseImageUrl, settings } = useContext(SettingsContext);
@@ -109,11 +104,7 @@ const ActiveAccount = () => {
                 }}
               >
                 <Avatar>
-                  <LockOutlined
-                    sx={{
-                      color: mode === "light" ? colors.black : colors.white,
-                    }}
-                  />
+                  <LockOutlined />
                 </Avatar>
               </Box>
               <Box
@@ -123,13 +114,7 @@ const ActiveAccount = () => {
                   justifyContent: "center",
                 }}
               >
-                <Typography
-                  component="h1"
-                  variant="h6"
-                  sx={{
-                    color: mode === "light" ? colors.black : colors.white,
-                  }}
-                >
+                <Typography component="h1" variant="h6" color="text.primary">
                   فعال سازی حساب کاربری
                 </Typography>
               </Box>
@@ -151,13 +136,10 @@ const ActiveAccount = () => {
                       <Typography
                         component="span"
                         variant="h6"
+                        color="text.primary"
                         sx={{
                           cursor: "pointer",
                           fontWeight: 700,
-                          color:
-                            mode === "light"
-                              ? colors.primary[500]
-                              : colors.secondary[500],
                         }}
                         onClick={() => newActiveCode(countryId, username)}
                       >
@@ -182,9 +164,9 @@ const ActiveAccount = () => {
                     variant="contained"
                     fullWidth
                     size="large"
+                    color="primary"
                     sx={{
                       borderRadius: 28,
-                      color: colors.white,
                     }}
                     loadingPosition="start"
                     loading={!loadingUpdateButton}

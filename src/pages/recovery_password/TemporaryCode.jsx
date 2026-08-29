@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import useServices from "../../utils/useServices";
-import { tokens } from "../../theme";
 import SettingsContext from "../../context/SettingsContext";
 import AuthContext from "../../context/AuthContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
@@ -13,7 +12,6 @@ import {
   Box,
   Button,
   Grid,
-  useTheme,
   Avatar,
   Typography,
   FormControl,
@@ -34,9 +32,6 @@ const TemporaryCode = () => {
   const { username: username } = useParams();
   const navigate = useNavigate();
   const { postMethod } = useServices();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const { baseImageUrl, settings } = useContext(SettingsContext);
   const { newTemporaryCode, seconds, setSeconds } = useContext(AuthContext);
   const { handleOpenSnackbar } = useSnackbarContext();
@@ -185,11 +180,7 @@ const TemporaryCode = () => {
               }}
             >
               <Avatar>
-                <LockOutlined
-                  sx={{
-                    color: mode === "light" ? colors.black : colors.white,
-                  }}
-                />
+                <LockOutlined />
               </Avatar>
             </Box>
             <Box
@@ -203,7 +194,7 @@ const TemporaryCode = () => {
                 component="h1"
                 variant="h6"
                 sx={{
-                  color: mode === "light" ? colors.black : colors.white,
+                  color: "primary.contrastText",
                 }}
               >
                 بازیابی و تغییر رمز عبور
@@ -230,10 +221,7 @@ const TemporaryCode = () => {
                       sx={{
                         cursor: "pointer",
                         fontWeight: 700,
-                        color:
-                          mode === "light"
-                            ? colors.primary[500]
-                            : colors.secondary[500],
+                        color: "primary.main",
                       }}
                       onClick={() => newTemporaryCode(countryId, username)}
                     >
@@ -348,9 +336,9 @@ const TemporaryCode = () => {
                   variant="contained"
                   fullWidth
                   size="large"
+                  color="primary"
                   sx={{
                     borderRadius: 28,
-                    color: colors.white,
                   }}
                   loadingPosition="start"
                   loading={!loadingUpdateButton}

@@ -1,13 +1,11 @@
 import { useContext } from "react";
 import { Fade } from "react-awesome-reveal";
-import { tokens } from "../../theme";
 import RolesContext from "../../context/RolesContext";
 import usePermissions from "../../hooks/usePermissions";
 import RolesMenu from "./RolesMenu";
 import {
   Box,
   Card,
-  useTheme,
   Skeleton,
   CardHeader,
   CardContent,
@@ -17,8 +15,6 @@ import {
 const RolesPost = ({ role }) => {
   const { hasPermission } = usePermissions();
   const { roles } = useContext(RolesContext);
-  const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
 
   return (
     <Box className="col-lg-3 col-md-6">
@@ -52,10 +48,7 @@ const RolesPost = ({ role }) => {
                   </Typography>
                   <Box
                     sx={{
-                      color:
-                        theme.palette.mode === "light"
-                          ? colors.black
-                          : colors.white,
+                      color: "text.primary",
                     }}
                   >
                     {role?.role_name}

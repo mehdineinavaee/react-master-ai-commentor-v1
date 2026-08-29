@@ -1,6 +1,5 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
-import { tokens } from "../../theme";
 import AuthContext from "../../context/AuthContext";
 import SettingsContext from "../../context/SettingsContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
@@ -17,13 +16,12 @@ import {
   FormControlLabel,
   Grid,
   Typography,
-  useTheme,
   FormControl,
   InputLabel,
   IconButton,
   InputAdornment,
   OutlinedInput,
-  FormHelperText
+  FormHelperText,
 } from "@mui/material";
 import {
   AppRegistration,
@@ -37,9 +35,6 @@ const Register = () => {
   const { register } = useContext(AuthContext);
   const { baseImageUrl, settings } = useContext(SettingsContext);
   const { handleOpenSnackbar } = useSnackbarContext();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const [privacy, setPrivacy] = useState(false);
   const [loadingRegisterButton, setLoadingRegisterButton] = useState(true);
 
@@ -131,11 +126,7 @@ const Register = () => {
                 }}
               >
                 <Avatar>
-                  <AppRegistration
-                    sx={{
-                      color: mode === "light" ? colors.black : colors.white,
-                    }}
-                  />
+                  <AppRegistration />
                 </Avatar>
               </Box>
               <Box
@@ -145,13 +136,7 @@ const Register = () => {
                   justifyContent: "center",
                 }}
               >
-                <Typography
-                  component="h1"
-                  variant="h6"
-                  sx={{
-                    color: mode === "light" ? colors.black : colors.white,
-                  }}
-                >
+                <Typography component="h1" variant="h6" color="text.primary">
                   عضویت
                 </Typography>
               </Box>
@@ -178,10 +163,7 @@ const Register = () => {
                               variant="body1"
                               style={{
                                 direction: "ltr",
-                                color:
-                                  mode === "light"
-                                    ? colors.primary[500]
-                                    : colors.secondary[500],
+                                color: "primary.main",
                               }}
                             >
                               +98
@@ -193,10 +175,7 @@ const Register = () => {
                         style: {
                           textAlign: "center",
                           direction: "ltr",
-                          color:
-                            mode === "light"
-                              ? colors.primary[500]
-                              : colors.secondary[500],
+                          color: "primary.main",
                         },
                         maxLength: 10,
                       }}
@@ -314,10 +293,7 @@ const Register = () => {
                             <Link
                               to={"/privacy"}
                               style={{
-                                color:
-                                  mode === "light"
-                                    ? colors.primary[500]
-                                    : colors.primary[300],
+                                color: "primary.main",
                               }}
                             >
                               قوانین و مقررات

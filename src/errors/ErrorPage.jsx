@@ -1,10 +1,6 @@
-import { Typography, Box, useTheme } from "@mui/material";
-import { tokens } from "../theme";
+import { Typography, Box } from "@mui/material";
 
 const ErrorPage = ({ title, subtitle }) => {
-  const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
-
   return (
     <Box
       sx={{
@@ -14,13 +10,12 @@ const ErrorPage = ({ title, subtitle }) => {
     >
       <Typography
         variant="h3"
-        color={colors.primary[500]}
-        fontWeight="bold"
-        sx={{ mb: "10px" }}
+        color="primary"
+        sx={{ fontWeight: "700", mb: "10px" }}
       >
         {title}
       </Typography>
-      <Typography variant="h5" color={colors.secondary[500]}>
+      <Typography variant="h5" color="secondary">
         {subtitle}
       </Typography>
     </Box>

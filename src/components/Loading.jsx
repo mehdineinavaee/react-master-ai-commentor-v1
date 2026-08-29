@@ -1,10 +1,8 @@
-import { Box, LinearProgress, Typography, useTheme } from "@mui/material";
 import Logo from "../assets/images/Master-It.png";
-import { tokens } from "../theme";
+import { Box, LinearProgress, Typography, useTheme } from "@mui/material";
 
 const Loading = () => {
   const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
 
   return (
     <Box
@@ -27,12 +25,12 @@ const Loading = () => {
         }}
       />
       <LinearProgress
+        color="primary"
         sx={{
           width: "60%",
           marginBottom: 5,
-          "& .MuiLinearProgress-bar": {
-            backgroundColor: colors.primary[500],
-          },
+
+          backgroundColor: theme.interaction.track,
         }}
       />
       <Typography variant="h6" color="text.primary">

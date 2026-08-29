@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useServices from "../../utils/useServices";
-import { tokens } from "../../theme";
 import SettingsContext from "../../context/SettingsContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
 import useRecoveryPassword from "../../hooks/useRecoveryPassword";
@@ -14,7 +13,6 @@ import {
   Button,
   Grid,
   Typography,
-  useTheme,
   FormControl,
   InputLabel,
   OutlinedInput,
@@ -27,9 +25,6 @@ const RecoveryPassword = () => {
   const { baseImageUrl, settings } = useContext(SettingsContext);
   const { handleOpenSnackbar } = useSnackbarContext();
   const { postMethod } = useServices();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const navigate = useNavigate();
   const [loadingRecoveryButton, setLoadingRecoveryButton] = useState(true);
 
@@ -55,7 +50,7 @@ const RecoveryPassword = () => {
       if (!countryId) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه کشور یافت نشد"
+          message: "شناسه کشور یافت نشد",
         });
         return;
       }
@@ -73,7 +68,7 @@ const RecoveryPassword = () => {
         if (response.user === null) {
           handleOpenSnackbar({
             severity: "error",
-            message: "کاربری با این شماره تماس یافت نشد"
+            message: "کاربری با این شماره تماس یافت نشد",
           });
         } else {
           handleOpenSnackbar({ message: response.message });
@@ -126,11 +121,7 @@ const RecoveryPassword = () => {
                 }}
               >
                 <Avatar>
-                  <LockReset
-                    sx={{
-                      color: mode === "light" ? colors.black : colors.white,
-                    }}
-                  />
+                  <LockReset />
                 </Avatar>
               </Box>
               <Box
@@ -144,7 +135,7 @@ const RecoveryPassword = () => {
                   component="h1"
                   variant="h6"
                   sx={{
-                    color: mode === "light" ? colors.black : colors.white,
+                    color: "primary.contrastText",
                   }}
                 >
                   بازیابی رمز عبور
@@ -172,10 +163,7 @@ const RecoveryPassword = () => {
                               variant="body1"
                               style={{
                                 direction: "ltr",
-                                color:
-                                  mode === "light"
-                                    ? colors.primary[500]
-                                    : colors.secondary[500],
+                                color: "primary.main",
                               }}
                             >
                               +{isoCode}
@@ -187,10 +175,7 @@ const RecoveryPassword = () => {
                         style: {
                           textAlign: "center",
                           direction: "ltr",
-                          color:
-                            mode === "light"
-                              ? colors.primary[500]
-                              : colors.secondary[500],
+                          color: "primary.main",
                         },
                         maxLength: phoneNumberLength,
                       }}
@@ -203,13 +188,13 @@ const RecoveryPassword = () => {
                     variant="contained"
                     fullWidth
                     size="large"
+                    color="primary"
                     sx={{
                       borderRadius: 28,
-                      color: colors.white,
                     }}
                     loadingPosition="start"
                     loading={!loadingRecoveryButton}
-                    disabled={!countryId || !username || isPhoneDisabled}
+                    disabled={!username || isPhoneDisabled}
                     onClick={handleRecovery}
                   >
                     ارسال رمز موقت

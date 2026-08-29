@@ -1,12 +1,10 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import useServices from "../../utils/useServices";
-import { tokens } from "../../theme";
 import { useSnackbarContext } from "../../context/SnackbarContext";
 import SettingsContext from "../../context/SettingsContext";
 import { handleValidationErrors } from "../../errors/HandleValidationErrors";
 import {
-  useTheme,
   Box,
   Button,
   Grid,
@@ -30,7 +28,7 @@ const SingleContactInfo = styled(Box, {
   [theme.breakpoints.up("md")]: {
     ...(isLast
       ? {}
-      : { borderRight: `1px solid ${tokens(theme.palette.mode).grey[800]}` }),
+      : { borderRight: `1px solid ${theme.palette.mode.grey}` }),
   },
 }));
 
@@ -50,11 +48,11 @@ const StyledText = styled(Typography)(({ theme }) => ({
 
 const StyledLink = styled(Link)(({ theme }) => ({
   display: "block",
-  color: tokens(theme.palette.mode).grey[500],
+  color: theme.palette.mode.grey,
 }));
 
 const StyledTypography = styled(Typography)(({ theme }) => ({
-  color: tokens(theme.palette.mode).grey[500],
+  color: theme.palette.mode.grey,
 }));
 
 const ContactFormBox = styled(Box)({
@@ -66,9 +64,6 @@ const Contact = () => {
   const { handleOpenSnackbar } = useSnackbarContext();
   const { getSettings, settings } = useContext(SettingsContext);
   const { postMethod } = useServices();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const isMounted = useRef(false);
   const [loadingSubmitButton, setLoadingSubmitButton] = useState(true);
   const [fullName, setFullName] = useState("");

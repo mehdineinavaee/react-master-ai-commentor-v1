@@ -1,7 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import PrivacyContext from "../../context/PrivacyContext";
 import {
-  useTheme,
   Typography,
   Accordion,
   AccordionDetails,
@@ -9,12 +8,9 @@ import {
   Skeleton,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { tokens } from "../../theme";
 
 const PrivacyPost = () => {
   const isMounted = useRef(false);
-  const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
   const [expanded, setExpanded] = useState(false);
   const { getAllPrivacies, privacies } = useContext(PrivacyContext);
 
@@ -54,7 +50,7 @@ const PrivacyPost = () => {
                 }}
               />
             ) : (
-              <Typography color={colors.grey[100]}>
+              <Typography color="text.primary">
                 {index + 1}.&nbsp;
                 {item?.title}
               </Typography>

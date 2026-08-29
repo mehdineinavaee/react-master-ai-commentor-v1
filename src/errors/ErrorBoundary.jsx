@@ -1,6 +1,5 @@
 import React from "react";
 import { Box, Typography, useTheme, Button } from "@mui/material";
-import { tokens } from "../theme";
 
 const boxStyle = {
   position: "absolute",
@@ -13,6 +12,7 @@ const boxStyle = {
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
+
     this.state = {
       hasError: false,
       error: null,
@@ -21,7 +21,11 @@ class ErrorBoundary extends React.Component {
 
   static getDerivedStateFromError(error) {
     console.error("App Error:", error);
-    return { hasError: true, error };
+
+    return {
+      hasError: true,
+      error,
+    };
   }
 
   componentDidCatch(error, errorInfo) {
@@ -42,18 +46,28 @@ class ErrorBoundary extends React.Component {
       ${navigator.userAgent}
     `;
 
-    navigator.clipboard.writeText(text).then(() => {
-      alert("جزئیات خطا کپی شد، لطفاً برای پشتیبانی ارسال کنید");
-    });
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        alert("جزئیات خطا کپی شد، لطفاً برای پشتیبانی ارسال کنید");
+      })
+      .catch((clipboardError) => {
+        console.error("Clipboard Error:", clipboardError);
+      });
   };
 
   render() {
     if (this.state.hasError) {
-      const { errorMessage, colors, t } = this.props;
+      const { errorMessage, theme } = this.props;
       const { error } = this.state;
 
       return (
-        <Box sx={{ height: "100vh" }}>
+        <Box
+          sx={{
+            height: "100vh",
+            background: theme.gradient.page,
+          }}
+        >
           <Box sx={boxStyle}>
             <Box
               sx={{
@@ -68,22 +82,27 @@ class ErrorBoundary extends React.Component {
                   margin: "auto auto 30px auto",
                 }}
               >
-                {/* main message */}
+                {/* پیام اصلی */}
                 <Typography
                   variant="h3"
-                  color={colors.primary[500]}
+                  color="primary"
                   fontWeight="bold"
-                  sx={{ mb: "10px" }}
+                  sx={{
+                    mb: "10px",
+                  }}
                 >
                   {errorMessage}
                 </Typography>
 
-                {/* runtime error */}
+                {/* خطای Runtime */}
                 {error && (
                   <Typography
                     variant="body2"
                     color="error"
-                    sx={{ direction: "ltr", mb: 2 }}
+                    sx={{
+                      direction: "ltr",
+                      mb: 2,
+                    }}
                   >
                     {error.message || "خطای زمان اجرا نامشخص"}
                   </Typography>
@@ -105,12 +124,11 @@ class ErrorBoundary extends React.Component {
 
 const ErrorBoundaryWrapper = ({ children }) => {
   const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
 
   return (
     <ErrorBoundary
-      errorMessage={"مشکلی پیش آمده است، لطفاً صفحه را رفرش کنید"}
-      colors={colors}
+      errorMessage="مشکلی پیش آمده است، لطفاً صفحه را رفرش کنید"
+      theme={theme}
     >
       {children}
     </ErrorBoundary>

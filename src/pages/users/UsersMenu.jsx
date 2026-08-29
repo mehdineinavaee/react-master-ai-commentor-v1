@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { tokens } from "../../theme";
 import { useDialogContext } from "../../context/DialogContext";
 import {
   Box,
   IconButton,
-  useTheme,
   Menu,
   MenuItem,
   Tooltip,
@@ -17,9 +15,6 @@ import UserSettings from "./UserSettings";
 
 const UsersMenu = (props) => {
   const navigate = useNavigate();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const { handleOpenDialog } = useDialogContext();
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -43,9 +38,7 @@ const UsersMenu = (props) => {
             aria-haspopup="true"
             aria-expanded={open ? "true" : undefined}
           >
-            <MoreVert
-              sx={{ color: mode === "light" ? colors.black : colors.white }}
-            />
+            <MoreVert />
           </IconButton>
         </Tooltip>
       </Box>
@@ -89,10 +82,7 @@ const UsersMenu = (props) => {
             <Info
               fontSize="medium"
               sx={{
-                color:
-                  theme.palette.mode === "light"
-                    ? colors.primary[500]
-                    : colors.secondary[500],
+                color: "primary.main",
               }}
             />
           </ListItemIcon>
@@ -104,7 +94,7 @@ const UsersMenu = (props) => {
             handleOpenDialog(
               "md", // xs sm md lg xl
               "تنظیمات کاربری",
-              <UserSettings user={props?.user} />
+              <UserSettings user={props?.user} />,
             )
           }
         >
@@ -112,10 +102,7 @@ const UsersMenu = (props) => {
             <Settings
               fontSize="medium"
               sx={{
-                color:
-                  theme.palette.mode === "light"
-                    ? colors.primary[500]
-                    : colors.secondary[500],
+                color: "primary.main",
               }}
             />
           </ListItemIcon>

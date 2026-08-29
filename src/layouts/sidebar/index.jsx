@@ -164,7 +164,7 @@ function Sidebar({ state, toggleDrawer }) {
               <ListItemButton>
                 <ListItemText onClick={() => handlePath("/")}>
                   <Fade triggerOnce={true}>
-                    <SitemarkIcon width={100} />
+                    <SitemarkIcon />
                   </Fade>
                 </ListItemText>
                 <ListItemIcon sx={{ minWidth: 0 }}>

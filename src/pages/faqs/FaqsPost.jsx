@@ -1,8 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { tokens } from "../../theme";
 import FaqsContext from "../../context/FaqsContext";
 import {
-  useTheme,
   Typography,
   Accordion,
   AccordionDetails,
@@ -12,8 +10,6 @@ import {
 import { ExpandMore } from "@mui/icons-material";
 
 const FaqsPost = () => {
-  const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
   const [expanded, setExpanded] = useState(false);
   const { getAllFaqs, faqs } = useContext(FaqsContext);
   const isMounted = useRef(false);
@@ -54,7 +50,7 @@ const FaqsPost = () => {
                 }}
               />
             ) : (
-              <Typography color={colors.grey[100]}>
+              <Typography color="text.primary">
                 {index + 1}.&nbsp;
                 {item?.question}
               </Typography>

@@ -1,6 +1,5 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { tokens } from "../../theme";
 import AuthContext from "../../context/AuthContext";
 import SettingsContext from "../../context/SettingsContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
@@ -19,7 +18,6 @@ import {
   FormControlLabel,
   Grid,
   Typography,
-  useTheme,
   FormControl,
   InputLabel,
   OutlinedInput,
@@ -31,9 +29,6 @@ const Login = () => {
   const { baseImageUrl, settings } = useContext(SettingsContext);
   const { login } = useContext(AuthContext);
   const { handleOpenSnackbar } = useSnackbarContext();
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -119,7 +114,7 @@ const Login = () => {
                 <Avatar>
                   <LockOutlined
                     sx={{
-                      color: mode === "light" ? colors.black : colors.white,
+                      color: "text.primary",
                     }}
                   />
                 </Avatar>
@@ -135,7 +130,7 @@ const Login = () => {
                   component="h1"
                   variant="h6"
                   sx={{
-                    color: mode === "light" ? colors.black : colors.white,
+                    color: "primary.main",
                   }}
                 >
                   ورود به حساب کاربری
@@ -162,12 +157,9 @@ const Login = () => {
                           <InputAdornment position="start">
                             <Typography
                               variant="body1"
+                              color="primary"
                               style={{
-                                direction: "ltr",
-                                color:
-                                  mode === "light"
-                                    ? colors.primary[500]
-                                    : colors.secondary[500],
+                                direction: "ltr"
                               }}
                             >
                               +98
@@ -179,10 +171,7 @@ const Login = () => {
                         style: {
                           textAlign: "center",
                           direction: "ltr",
-                          color:
-                            mode === "light"
-                              ? colors.primary[500]
-                              : colors.secondary[500],
+                          color:"primary.main"
                         },
                         maxLength: 10,
                       }}
@@ -296,10 +285,7 @@ const Login = () => {
                       هنوز ثبت نام نکرده‌اید؟ &nbsp;&nbsp;
                       <span
                         style={{
-                          color:
-                            mode === "light"
-                              ? colors.primary[500]
-                              : colors.primary[300],
+                          color:"primary.main",
                           cursor: "pointer",
                         }}
                         onClick={() => {

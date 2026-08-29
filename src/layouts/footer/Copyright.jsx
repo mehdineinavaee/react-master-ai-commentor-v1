@@ -9,7 +9,7 @@ const Copyright = () => {
       <Link
         to="/"
         sx={{
-          color: "text.secondary",
+          color: "primary.main",
         }}
       >
         Master it

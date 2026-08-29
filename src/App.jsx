@@ -1,14 +1,12 @@
 import { useContext } from "react";
 import { CacheProvider } from "@emotion/react";
 import {
-  ThemeProvider,
   CssBaseline,
   Box,
   Toolbar,
   Container,
 } from "@mui/material";
 import AppRoutes from "./utils/routes";
-import { useMode, ColorModeContext } from "./theme";
 import AuthContext from "./context/AuthContext";
 import ContextProviderWrapper from "./context/index";
 import Footer from "./layouts/footer/index";
@@ -18,14 +16,11 @@ import SnackBarComponent from "./components/SnackBarComponent";
 import { createEmotionCache } from "./config/emotionCache";
 
 function App() {
-  const [theme, colorMode] = useMode();
   const { user } = useContext(AuthContext);
   const cache = createEmotionCache("rtl");
 
   return (
-    <ColorModeContext.Provider value={colorMode}>
       <CacheProvider value={cache}>
-        <ThemeProvider theme={theme}>
           <CssBaseline />
           <ContextProviderWrapper>
             <Container>
@@ -51,9 +46,7 @@ function App() {
               <BackToTop showBelow={1} />
             </Container>
           </ContextProviderWrapper>
-        </ThemeProvider>
       </CacheProvider>
-    </ColorModeContext.Provider>
   );
 }
 

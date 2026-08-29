@@ -4,7 +4,6 @@ import useServices from "../../utils/useServices";
 import AuthContext from "../../context/AuthContext";
 import CartContext from "../../context/CartContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
-import { tokens } from "../../theme";
 import {
   Box,
   Button,
@@ -131,8 +130,6 @@ const CartPost = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
-  const mode = theme.palette.mode;
-  const colors = tokens(mode);
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [loadingStoreButton, setLoadingStoreButton] = useState(true);
   const [price, setPrice] = useState();
@@ -359,19 +356,16 @@ const CartPost = () => {
                 variant="outlined"
                 sx={{
                   minHeight: "50px",
-                  background:
-                    mode === "light"
-                      ? colors.primary[500]
-                      : colors.secondary[500],
-                  color: colors.white,
+
+                  backgroundColor: "primary.main",
+                  color: "primary.contrastText",
+
                   "&:hover": {
-                    backgroundColor: colors.white,
-                    color:
-                      mode === "light"
-                        ? colors.primary[500]
-                        : colors.secondary[500],
+                    backgroundColor: "common.white",
+                    color: "primary.main",
                   },
-                  fontWeight: "700",
+
+                  fontWeight: 700,
                   fontSize: "20px",
                 }}
                 loadingPosition="start"

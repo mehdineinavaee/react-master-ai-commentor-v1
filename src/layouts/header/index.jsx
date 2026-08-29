@@ -8,7 +8,7 @@ import Toolbar from "@mui/material/Toolbar";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import MenuIcon from "@mui/icons-material/Menu";
-import { ColorModeContext } from "../../theme";
+import { ColorModeContext } from "../../theme/ColorModeContext";
 import {
   DarkModeOutlined,
   LightModeOutlined,
@@ -94,7 +94,7 @@ export default function Navbar() {
           <Box
             sx={{ flexGrow: 1, display: "flex", alignItems: "center", px: 0 }}
           >
-            <SitemarkIcon width={100} />
+            <SitemarkIcon />
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
@@ -123,11 +123,13 @@ export default function Navbar() {
                   ثبت‌نام
                 </Button>
                 <Button
-                  color="primary"
                   startIcon={<Login />}
                   onClick={() => navigate("/login")}
                   variant="contained"
                   size="small"
+                  sx={{
+                    color: "common.white",
+                  }}
                 >
                   ورود
                 </Button>

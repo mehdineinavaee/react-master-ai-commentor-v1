@@ -5,18 +5,15 @@ import {
   MenuItem,
   ListItemIcon,
   Typography,
+  useTheme,
 } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
-import { tokens } from "../../theme";
 
 export default function DesktopMenu({ items, navigate }) {
+  const theme = useTheme();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [activeMenu, setActiveMenu] = React.useState(null);
-    const theme = useTheme();
-    const mode = theme.palette.mode;
-    const colors = tokens(mode);
 
   const handleOpen = (event, item) => {
     setAnchorEl(event.currentTarget);
@@ -54,8 +51,8 @@ export default function DesktopMenu({ items, navigate }) {
                 transition: "all 0.2s ease",
 
                 "&:hover": {
-                  color: "secondary.main",
-                  backgroundColor: mode === "light" ? colors.primary[900] : colors.secondary[100],
+                  color: "primary.main",
+                  backgroundColor: theme.interaction.hover,
                 },
               }}
             >
@@ -86,8 +83,8 @@ export default function DesktopMenu({ items, navigate }) {
                 transition: "all 0.2s ease",
 
                 "&:hover": {
-                  color: "secondary.main",
-                  backgroundColor: mode === "light" ? colors.primary[900] : colors.secondary[100],
+                  color: "primary.main",
+                  backgroundColor: theme.interaction.hover,
                 },
 
                 "&:focus-visible": {

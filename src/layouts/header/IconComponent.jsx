@@ -1,5 +1,4 @@
-import { Badge, IconButton, Tooltip, useTheme } from "@mui/material";
-import { tokens } from "../../theme";
+import { Badge, IconButton, Tooltip } from "@mui/material";
 
 export default function IconComponent({
   title,
@@ -7,11 +6,8 @@ export default function IconComponent({
   badge = false,
   event,
   cartItems,
-  badgeContent = 0
+  badgeContent = 0,
 }) {
-  const theme = useTheme();
-  const mode = theme.palette.mode;
-
   return (
     <Tooltip
       title={title}
@@ -30,10 +26,7 @@ export default function IconComponent({
     >
       <IconButton
         sx={{
-          color:
-            mode === "light"
-              ? `${tokens(mode).black} !important`
-              : `${tokens(mode).white} !important`,
+          color: "text.secondary",
           "&:hover": {
             backgroundColor: "transparent !important",
           },
