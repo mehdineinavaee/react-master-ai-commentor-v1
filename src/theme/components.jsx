@@ -10,21 +10,18 @@ export const components = (mode, palette, tokens) => {
       styleOverrides: {
         html: {
           minHeight: "100%",
-          background: tokens.gradient.page,
+          backgroundColor: palette.background.default,
         },
 
         body: {
           minHeight: "100vh",
-
-          background: tokens.gradient.page,
-
-          backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
+          backgroundColor: palette.background.default,
+          color: palette.text.primary,
         },
 
         "#root": {
           minHeight: "100vh",
+          backgroundColor: palette.background.default,
         },
       },
     },

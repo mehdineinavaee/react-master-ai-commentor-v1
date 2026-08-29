@@ -1,115 +1,236 @@
-import { useContext, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import useServices from "../../utils/useServices";
-import AuthContext from "../../context/AuthContext";
-import CartContext from "../../context/CartContext";
-import { useSnackbarContext } from "../../context/SnackbarContext";
+import { useCallback, useContext, useMemo, useState } from "react";
 import {
+  Avatar,
   Box,
   Button,
+  Card,
+  CardContent,
+  Chip,
+  Collapse,
+  Divider,
   Grid,
-  useTheme,
+  IconButton,
   List,
   ListItem,
-  ListItemText,
-  ListSubheader,
-  ListItemIcon,
-  Collapse,
-  IconButton,
+  Paper,
+  Stack,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
-  Paper,
-  useMediaQuery,
+  Tooltip,
   Typography,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import {
-  LocalOffer,
-  MonetizationOn,
   CreditScore,
   KeyboardArrowDown,
   KeyboardArrowUp,
+  LocalOffer,
+  MonetizationOn,
   Close,
+  ShoppingCartCheckout,
 } from "@mui/icons-material";
-import { EmptyCart } from "../../components/CustomIcons";
-import { separateNumbers, ex_normalNum } from "./../../components/PriceFormat";
+import { useLocation, useNavigate } from "react-router-dom";
 
-function Row({ row }) {
-  const { removeFromCart } = useContext(CartContext);
+import useServices from "../../utils/useServices";
+import AuthContext from "../../context/AuthContext";
+import CartContext from "../../context/CartContext";
+import { useSnackbarContext } from "../../context/SnackbarContext";
+import { EmptyCart } from "../../components/CustomIcons";
+import { separateNumbers, ex_normalNum } from "../../components/PriceFormat";
+
+const formatPrice = (value = 0) => `${separateNumbers(value)} تومان`;
+
+// --------------------------------------------------
+// Cart Item
+// --------------------------------------------------
+
+const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
   const [open, setOpen] = useState(false);
+
+  const toggleDetails = () => {
+    setOpen((prev) => !prev);
+  };
 
   return (
     <>
-      <TableRow sx={{ "& > *": { borderBottom: "unset" } }}>
-        <TableCell>
-          <IconButton size="small" onClick={() => setOpen(!open)}>
+      <TableRow
+        hover
+        sx={{
+          "&:last-child td, &:last-child th": {
+            borderBottom: 0,
+          },
+          transition: "background-color 0.2s ease",
+        }}
+      >
+        {/* Expand */}
+        <TableCell width={50}>
+          <IconButton
+            size="small"
+            onClick={toggleDetails}
+            aria-label={open ? "بستن جزئیات" : "نمایش جزئیات"}
+            sx={{
+              border: "1px solid",
+              borderColor: "divider",
+              transition: "all 0.2s ease",
+              "&:hover": {
+                backgroundColor: "action.hover",
+              },
+            }}
+          >
             {open ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
           </IconButton>
         </TableCell>
+
+        {/* Image */}
         {!isMobile && (
-          <TableCell align="center">
-            <img
-              src={baseImageUrl + row?.cover}
-              title={row?.course_name}
+          <TableCell align="center" width={180}>
+            <Box
+              component="img"
+              src={`${baseImageUrl}${row?.cover}`}
+              alt={row?.course_name || "دوره"}
               loading="lazy"
-              style={{
-                cursor: "pointer",
-                borderRadius: "10px",
-                width: "300px",
+              sx={{
+                width: 150,
+                height: 90,
+                objectFit: "cover",
+                borderRadius: 2,
+                display: "block",
+                mx: "auto",
+                boxShadow: 1,
               }}
-              alt={row?.course_name}
             />
           </TableCell>
         )}
-        <TableCell align="center">{row?.course_name}</TableCell>
-        <TableCell align="center">
-          {separateNumbers(row?.total)} تومان
+
+        {/* Course */}
+        <TableCell>
+          <Stack spacing={0.7}>
+            <Typography
+              variant="subtitle1"
+              fontWeight={700}
+              sx={{
+                lineHeight: 1.8,
+              }}
+            >
+              {row?.course_name}
+            </Typography>
+
+            {row?.category?.category_name && (
+              <Chip
+                size="small"
+                label={row.category.category_name}
+                sx={{
+                  width: "fit-content",
+                  fontSize: 12,
+                }}
+              />
+            )}
+          </Stack>
         </TableCell>
+
+        {/* Price */}
         <TableCell align="center">
-          <IconButton size="small" onClick={() => removeFromCart(row?.id)}>
-            <Close sx={{ color: "red" }} />
-          </IconButton>
+          <Typography fontWeight={800} color="primary.main" whiteSpace="nowrap">
+            {formatPrice(row?.total)}
+          </Typography>
+        </TableCell>
+
+        {/* Remove */}
+        <TableCell align="center" width={70}>
+          <Tooltip title="حذف از سبد خرید">
+            <IconButton
+              color="error"
+              onClick={() => onRemove(row?.id)}
+              aria-label="حذف دوره"
+              sx={{
+                "&:hover": {
+                  backgroundColor: "error.lighter",
+                },
+              }}
+            >
+              <Close />
+            </IconButton>
+          </Tooltip>
         </TableCell>
       </TableRow>
+
+      {/* Details */}
       <TableRow>
-        <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
+        <TableCell
+          colSpan={isMobile ? 4 : 5}
+          sx={{
+            p: 0,
+            borderBottom: open ? undefined : 0,
+          }}
+        >
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Box sx={{ margin: 1 }}>
-              <Table size="small" aria-label="purchases">
+            <Box
+              sx={{
+                px: { xs: 1, sm: 3 },
+                py: 2,
+                backgroundColor: "action.hover",
+              }}
+            >
+              <Table
+                size="small"
+                sx={{
+                  "& .MuiTableCell-root": {
+                    borderBottom: "1px solid",
+                    borderColor: "divider",
+                  },
+                }}
+              >
                 <TableHead>
                   <TableRow>
-                    <TableCell align="center" sx={{ fontWeight: "700" }}>
-                      دسته‌بندی
+                    <TableCell align="center">
+                      <Typography fontWeight={700}>دسته‌بندی</Typography>
                     </TableCell>
-                    <TableCell align="center" sx={{ fontWeight: "700" }}>
-                      قیمت
+
+                    <TableCell align="center">
+                      <Typography fontWeight={700}>قیمت</Typography>
                     </TableCell>
-                    <TableCell align="center" sx={{ fontWeight: "700" }}>
-                      تخفیف
+
+                    <TableCell align="center">
+                      <Typography fontWeight={700}>تخفیف</Typography>
                     </TableCell>
-                    <TableCell align="center" sx={{ fontWeight: "700" }}>
-                      قیمت نهایی
+
+                    <TableCell align="center">
+                      <Typography fontWeight={700}>قیمت نهایی</Typography>
                     </TableCell>
                   </TableRow>
                 </TableHead>
+
                 <TableBody>
-                  <TableRow key={row?.id}>
+                  <TableRow>
                     <TableCell align="center">
-                      {row?.category?.category_name}
+                      {row?.category?.category_name || "-"}
                     </TableCell>
+
                     <TableCell align="center">
-                      {separateNumbers(row?.price)} تومان
+                      {formatPrice(row?.price)}
                     </TableCell>
+
                     <TableCell align="center">
-                      {row?.discount} {percent}
+                      <Chip
+                        size="small"
+                        color="success"
+                        variant="outlined"
+                        label={`${row?.discount || 0} ${percent}`}
+                      />
                     </TableCell>
+
                     <TableCell align="center">
-                      {separateNumbers(row?.total)} تومان
+                      <Typography fontWeight={700} color="primary.main">
+                        {formatPrice(row?.total)}
+                      </Typography>
                     </TableCell>
                   </TableRow>
                 </TableBody>
@@ -120,265 +241,587 @@ function Row({ row }) {
       </TableRow>
     </>
   );
-}
+};
+
+// --------------------------------------------------
+// Cart Table
+// --------------------------------------------------
+
+const CartTable = ({ cartItems, onRemove, baseImageUrl, percent }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  return (
+    <TableContainer
+      component={Paper}
+      elevation={0}
+      sx={{
+        border: "1px solid",
+        borderColor: "divider",
+        borderRadius: 3,
+        overflow: "hidden",
+      }}
+    >
+      <Table
+        aria-label="سبد خرید"
+        sx={{
+          minWidth: isMobile ? 500 : 650,
+        }}
+      >
+        <TableHead>
+          <TableRow
+            sx={{
+              backgroundColor: "action.hover",
+            }}
+          >
+            <TableCell width={50} />
+
+            {!isMobile && (
+              <TableCell align="center">
+                <Typography fontWeight={800}>تصویر</Typography>
+              </TableCell>
+            )}
+
+            <TableCell>
+              <Typography fontWeight={800}>دوره</Typography>
+            </TableCell>
+
+            <TableCell align="center">
+              <Typography fontWeight={800}>قیمت نهایی</Typography>
+            </TableCell>
+
+            <TableCell align="center">
+              <Typography fontWeight={800}>حذف</Typography>
+            </TableCell>
+          </TableRow>
+        </TableHead>
+
+        <TableBody>
+          {cartItems.map((item) => (
+            <CartItem
+              key={item?.id}
+              row={item}
+              onRemove={onRemove}
+              baseImageUrl={baseImageUrl}
+              percent={percent}
+            />
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+};
+
+// --------------------------------------------------
+// Empty Cart
+// --------------------------------------------------
+
+const EmptyCartState = () => {
+  return (
+    <Paper
+      elevation={0}
+      sx={{
+        minHeight: 360,
+        width: "100%",
+        borderRadius: 3,
+        border: "1px dashed",
+        borderColor: "divider",
+
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+
+        p: 3,
+        boxSizing: "border-box",
+      }}
+    >
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+        }}
+      >
+        {/* آیکن */}
+        <Box
+          sx={{
+            width: 110,
+            height: 110,
+            mb: 2,
+
+            borderRadius: "50%",
+
+            backgroundColor: "action.hover",
+
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+
+            "& svg": {
+              width: 65,
+              height: 65,
+            },
+          }}
+        >
+          <EmptyCart />
+        </Box>
+
+        {/* عنوان */}
+        <Typography
+          variant="h6"
+          fontWeight={800}
+          color="text.primary"
+          sx={{
+            mb: 0.75,
+          }}
+        >
+          سبد خرید خالی است
+        </Typography>
+
+        {/* توضیح */}
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{
+            maxWidth: 360,
+            lineHeight: 2,
+          }}
+        >
+          انگار هیچ دوره‌ای در سبد خریدتان ندارید.
+        </Typography>
+      </Box>
+    </Paper>
+  );
+};
+
+// --------------------------------------------------
+// Summary Item
+// --------------------------------------------------
+
+const SummaryItem = ({ icon, title, value, valueColor = "text.primary" }) => {
+  return (
+    <ListItem
+      disableGutters
+      sx={{
+        py: 1.5,
+        display: "flex",
+        alignItems: "center",
+      }}
+    >
+      <Avatar
+        variant="rounded"
+        sx={{
+          width: 40,
+          height: 40,
+          mr: 1.5,
+          backgroundColor: "action.hover",
+          color: "primary.main",
+        }}
+      >
+        {icon}
+      </Avatar>
+
+      <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>
+        {title}
+      </Typography>
+
+      <Typography
+        variant="body2"
+        fontWeight={700}
+        color={valueColor}
+        whiteSpace="nowrap"
+      >
+        {value}
+      </Typography>
+    </ListItem>
+  );
+};
+
+// --------------------------------------------------
+// Payment Summary
+// --------------------------------------------------
+
+const PaymentSummary = ({
+  price,
+  discount,
+  total,
+  cartItems,
+  loading,
+  onCheckout,
+}) => {
+  return (
+    <Card
+      elevation={0}
+      sx={{
+        borderRadius: 3,
+        border: "1px solid",
+        borderColor: "divider",
+        position: {
+          lg: "sticky",
+        },
+        top: {
+          lg: 24,
+        },
+      }}
+    >
+      <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+        {/* Header */}
+        <Stack direction="row" spacing={1} alignItems="center" mb={2}>
+          <Avatar
+            variant="rounded"
+            sx={{
+              width: 42,
+              height: 42,
+              backgroundColor: "primary.main",
+              color: "primary.contrastText",
+            }}
+          >
+            <ShoppingCartCheckout />
+          </Avatar>
+
+          <Box>
+            <Typography variant="h6" fontWeight={800}>
+              خلاصه پرداخت
+            </Typography>
+
+            <Typography variant="caption" color="text.secondary">
+              جزئیات سفارش شما
+            </Typography>
+          </Box>
+        </Stack>
+
+        <Divider />
+
+        {/* Summary */}
+        <List disablePadding>
+          <SummaryItem
+            icon={<MonetizationOn fontSize="small" />}
+            title="جمع دوره‌ها"
+            value={formatPrice(price)}
+          />
+
+          <SummaryItem
+            icon={<LocalOffer fontSize="small" />}
+            title="تخفیف"
+            value={formatPrice(discount)}
+            valueColor="success.main"
+          />
+        </List>
+
+        <Divider />
+
+        {/* Total */}
+        <Box
+          sx={{
+            py: 2,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 2,
+          }}
+        >
+          <Typography variant="subtitle1" fontWeight={800}>
+            قابل پرداخت
+          </Typography>
+
+          <Typography
+            variant="h6"
+            fontWeight={900}
+            color="primary.main"
+            whiteSpace="nowrap"
+          >
+            {formatPrice(total)}
+          </Typography>
+        </Box>
+
+        {/* Checkout */}
+        {cartItems.length > 0 && (
+          <Button
+            fullWidth
+            variant="contained"
+            size="large"
+            loading={loading}
+            loadingPosition="start"
+            startIcon={<CreditScore />}
+            onClick={onCheckout}
+            sx={{
+              minHeight: 54,
+              borderRadius: 2,
+              fontWeight: 800,
+              fontSize: {
+                xs: 16,
+                sm: 18,
+              },
+              boxShadow: 2,
+              "&:hover": {
+                boxShadow: 4,
+              },
+            }}
+          >
+            ورود به درگاه پرداخت
+          </Button>
+        )}
+
+        {cartItems.length > 0 && (
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            textAlign="center"
+            display="block"
+            mt={1.5}
+          >
+            پرداخت شما از طریق درگاه امن بانکی انجام می‌شود.
+          </Typography>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
+// --------------------------------------------------
+// Main Cart Component
+// --------------------------------------------------
 
 const Cart = () => {
   const { user } = useContext(AuthContext);
-  const { cartItems } = useContext(CartContext);
+  const { cartItems, removeFromCart } = useContext(CartContext);
+
   const { handleOpenSnackbar } = useSnackbarContext();
+
   const { postMethod } = useServices();
+
   const navigate = useNavigate();
   const location = useLocation();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [loadingStoreButton, setLoadingStoreButton] = useState(true);
-  const [price, setPrice] = useState();
-  const [discount, setDiscount] = useState();
-  const [total, setTotal] = useState();
 
-  useEffect(() => {
-    const fillSummary = () => {
-      const priceKey = "price";
-      const totalKey = "total";
+  const [loadingStoreButton, setLoadingStoreButton] = useState(false);
 
-      let pr = 0;
-      let disc = 0;
-      let sum = 0;
+  // ------------------------------------------------
+  // Cart Summary
+  // ------------------------------------------------
 
-      cartItems?.forEach((item) => {
-        const price = parseInt(ex_normalNum(item?.[priceKey]));
-        const total = parseInt(ex_normalNum(item?.[totalKey]));
+  const summary = useMemo(() => {
+    return cartItems.reduce(
+      (result, item) => {
+        const itemPrice = Number(ex_normalNum(item?.price || 0));
 
-        pr += price;
-        disc += price - total;
-        sum += total;
-      });
+        const itemTotal = Number(ex_normalNum(item?.total || 0));
 
-      setPrice(pr);
-      setDiscount(disc);
-      setTotal(sum);
-    };
+        result.price += itemPrice;
+        result.discount += itemPrice - itemTotal;
+        result.total += itemTotal;
 
-    fillSummary();
-    // eslint-disable-next-line
+        return result;
+      },
+      {
+        price: 0,
+        discount: 0,
+        total: 0,
+      },
+    );
   }, [cartItems]);
 
-  const handleStore = async () => {
-    setLoadingStoreButton(false);
+  // ------------------------------------------------
+  // Remove Item
+  // ------------------------------------------------
 
-    // چک کردن وضعیت ورود کاربر
-    if (user === null) {
-      navigate("/login", { replace: true, state: { from: location } });
-      setLoadingStoreButton(true);
+  const handleRemove = useCallback(
+    (id) => {
+      removeFromCart(id);
+    },
+    [removeFromCart],
+  );
+
+  // ------------------------------------------------
+  // Checkout
+  // ------------------------------------------------
+
+  const handleStore = useCallback(async () => {
+    if (loadingStoreButton) {
       return;
     }
 
-    // چک کردن اطلاعات ناقص کاربر
-    if (
+    setLoadingStoreButton(true);
+
+    // ----------------------------------------------
+    // Authentication
+    // ----------------------------------------------
+
+    if (user === null) {
+      navigate("/login", {
+        replace: true,
+        state: {
+          from: location,
+        },
+      });
+
+      setLoadingStoreButton(false);
+      return;
+    }
+
+    // ----------------------------------------------
+    // Profile validation
+    // ----------------------------------------------
+
+    const profileIsIncomplete =
       !user?.first_name ||
       !user?.last_name ||
       !user?.province_id ||
       !user?.city_id ||
       !user?.address ||
-      !user?.zip_code
-    ) {
+      !user?.zip_code;
+
+    if (profileIsIncomplete) {
       navigate("/profile");
+
       handleOpenSnackbar({
         severity: "info",
-        message: "جهت ثبت سفارش تکمیل این فرم الزامی می باشد",
+        message: "جهت ثبت سفارش تکمیل این فرم الزامی می‌باشد",
       });
-      setLoadingStoreButton(true);
+
+      setLoadingStoreButton(false);
       return;
     }
 
-    // چک کردن سبد خرید
-    if (cartItems?.length === 0) {
+    // ----------------------------------------------
+    // Empty cart
+    // ----------------------------------------------
+
+    if (cartItems.length === 0) {
       handleOpenSnackbar({
         severity: "error",
         message: "سبد خرید خالی است",
       });
-      setLoadingStoreButton(true);
+
+      setLoadingStoreButton(false);
       return;
     }
 
-    // ارسال درخواست به سرور
-    try {
-      const obj = {
-        cartItems: cartItems,
-      };
-      const response = await postMethod("/transactions", obj);
+    // ----------------------------------------------
+    // Create transaction
+    // ----------------------------------------------
 
-      // در اینجا می‌توانید عملیات بعدی مانند هدایت به صفحه پرداخت را انجام دهید
-      window.location.href = `https://bpm.shaparak.ir/pgwchannel/startpay.mellat?RefId=${response?.data?.reference}`;
-    } catch (ex) {
-      // مدیریت خطا
-      if (ex.response?.data?.errors?.message) {
-        handleOpenSnackbar({
-          severity: "error",
-          message: ex.response.data.errors.message,
-        });
-      } else {
-        handleOpenSnackbar({
-          severity: "error",
-          message: "خطا در برقراری ارتباط با سرور",
-        });
+    try {
+      const response = await postMethod("/transactions", {
+        cartItems,
+      });
+
+      const reference = response?.data?.reference;
+
+      if (!reference) {
+        throw new Error("شناسه پرداخت از سرور دریافت نشد.");
       }
+
+      window.location.href = `https://bpm.shaparak.ir/pgwchannel/startpay.mellat?RefId=${reference}`;
+    } catch (error) {
+      const serverMessage = error?.response?.data?.errors?.message;
+
+      handleOpenSnackbar({
+        severity: "error",
+        message: serverMessage || "خطا در برقراری ارتباط با سرور",
+      });
     } finally {
-      setLoadingStoreButton(true); // تغییر وضعیت بارگذاری در پایان تابع
+      setLoadingStoreButton(false);
     }
-  };
+  }, [
+    cartItems,
+    handleOpenSnackbar,
+    loadingStoreButton,
+    location,
+    navigate,
+    postMethod,
+    user,
+  ]);
+
+  // ------------------------------------------------
+  // Render
+  // ------------------------------------------------
+
+  const hasItems = cartItems.length > 0;
 
   return (
-    <Grid container rowSpacing={3} columnSpacing={2}>
-      <Grid size={{ xs: 12, sm: 12, md: 12, lg: 8, xl: 8 }}>
-        <TableContainer component={Paper}>
-          <Table aria-label="collapsible table">
-            <TableHead>
-              <TableRow>
-                <TableCell />
-                {!isMobile && (
-                  <TableCell align="center" sx={{ fontWeight: "700" }}>
-                    تصویر
-                  </TableCell>
-                )}
-                <TableCell align="center" sx={{ fontWeight: "700" }}>
-                  دوره
-                </TableCell>
-                <TableCell align="center" sx={{ fontWeight: "700" }}>
-                  قیمت نهایی
-                </TableCell>
-                <TableCell align="center" sx={{ fontWeight: "700" }}>
-                  حذف
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {cartItems?.map((item, index) => (
-                <Row key={index} row={item} />
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-        {cartItems.length === 0 && (
-          <Paper
-            elevation={3}
-            sx={{
-              height: "300px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Grid
-              container
-              sx={{
-                direction: "column",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <EmptyCart />
-              <Typography sx={{ color: "#919EAB" }}>
-                سبد خرید خالی است
-              </Typography>
-              <Typography sx={{ color: "#919EAB" }}>
-                انگار هیچ کالایی در سبد خریدتان ندارید.
-              </Typography>
-            </Grid>
-          </Paper>
+    <Box
+      sx={{
+        width: "100%",
+        py: {
+          xs: 2,
+          sm: 3,
+          md: 4,
+        },
+      }}
+    >
+      {/* Page Header */}
+      <Stack
+        direction={{
+          xs: "column",
+          sm: "row",
+        }}
+        alignItems={{
+          xs: "flex-start",
+          sm: "center",
+        }}
+        justifyContent="space-between"
+        spacing={1}
+        mb={3}
+      >
+        {hasItems && (
+          <Chip
+            icon={<ShoppingCartCheckout />}
+            label={`${cartItems.length} دوره`}
+            color="primary"
+            variant="outlined"
+          />
         )}
-      </Grid>
-      <Grid size={{ xs: 12, sm: 12, md: 12, lg: 4, xl: 4 }}>
-        <List
-          sx={{
-            width: "100%",
-            height: "368px",
-            bgcolor: "background.paper",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
+      </Stack>
+
+      {/* Content */}
+      <Grid
+        container
+        spacing={{
+          xs: 2,
+          md: 3,
+        }}
+        alignItems="flex-start"
+      >
+        {/* Cart */}
+        <Grid
+          size={{
+            xs: 12,
+            lg: 8,
           }}
-          subheader={
-            <ListSubheader sx={{ fontWeight: "700" }}>
-              خلاصه پرداخت
-            </ListSubheader>
-          }
         >
-          <ListItem>
-            <ListItemIcon>
-              <MonetizationOn />
-            </ListItemIcon>
-            <ListItemText
-              primary={
-                <Typography variant="body1" color="text.primary">
-                  جمع دوره‌ها
-                </Typography>
-              }
+          {hasItems ? (
+            <CartTable
+              cartItems={cartItems}
+              onRemove={handleRemove}
+              baseImageUrl={baseImageUrl}
+              percent={percent}
             />
-            <Typography variant="body1" color="text.primary">
-              {`${separateNumbers(price)} تومان`}
-            </Typography>
-          </ListItem>
-          <ListItem>
-            <ListItemIcon>
-              <LocalOffer />
-            </ListItemIcon>
-            <ListItemText
-              primary={
-                <Typography variant="body1" color="text.primary">
-                  تخفیف
-                </Typography>
-              }
-            />
-            <Typography variant="body1" color="text.primary">
-              {`${separateNumbers(discount)} تومان`}
-            </Typography>
-          </ListItem>
-          <ListItem>
-            <ListItemIcon>
-              <CreditScore />
-            </ListItemIcon>
-            <ListItemText
-              primary={
-                <Typography variant="body1" color="text.primary">
-                  قابل پرداخت
-                </Typography>
-              }
-            />
-            <Typography variant="body1" color="text.primary">
-              {`${separateNumbers(total)} تومان`}
-            </Typography>
-          </ListItem>
-          {cartItems?.length !== 0 && (
-            <ListItem>
-              <Button
-                fullWidth
-                variant="outlined"
-                sx={{
-                  minHeight: "50px",
-
-                  backgroundColor: "primary.main",
-                  color: "primary.contrastText",
-
-                  "&:hover": {
-                    backgroundColor: "common.white",
-                    color: "primary.main",
-                  },
-
-                  fontWeight: 700,
-                  fontSize: "20px",
-                }}
-                loadingPosition="start"
-                loading={!loadingStoreButton}
-                onClick={handleStore}
-              >
-                ورود به درگاه پرداخت
-              </Button>
-            </ListItem>
+          ) : (
+            <EmptyCartState />
           )}
-        </List>
+        </Grid>
+
+        {/* Summary */}
+        <Grid
+          size={{
+            xs: 12,
+            lg: 4,
+          }}
+        >
+          <PaymentSummary
+            price={summary.price}
+            discount={summary.discount}
+            total={summary.total}
+            cartItems={cartItems}
+            loading={loadingStoreButton}
+            onCheckout={handleStore}
+          />
+        </Grid>
       </Grid>
-    </Grid>
+    </Box>
   );
 };
 

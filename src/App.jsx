@@ -1,11 +1,6 @@
 import { useContext } from "react";
 import { CacheProvider } from "@emotion/react";
-import {
-  CssBaseline,
-  Box,
-  Toolbar,
-  Container,
-} from "@mui/material";
+import { CssBaseline, Box, Toolbar, Container } from "@mui/material";
 import AppRoutes from "./utils/routes";
 import AuthContext from "./context/AuthContext";
 import ContextProviderWrapper from "./context/index";
@@ -20,33 +15,41 @@ function App() {
   const cache = createEmotionCache("rtl");
 
   return (
-      <CacheProvider value={cache}>
-          <CssBaseline />
-          <ContextProviderWrapper>
+    <CacheProvider value={cache}>
+      <CssBaseline />
+
+      <ContextProviderWrapper>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minHeight: "100vh",
+          }}
+        >
+          <Toolbar>
+            <Navbar />
+          </Toolbar>
+
+          <Box
+            component="main"
+            sx={{
+              flex: 1,
+              mt: "50px",
+              mb: "50px",
+            }}
+          >
             <Container>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  minHeight: "100vh",
-                }}
-              >
-                <Toolbar>
-                  <Navbar />
-                </Toolbar>
-                <Box
-                  component="main"
-                  sx={{ flex: 1, marginTop: "50px", marginBottom: "50px" }}
-                >
-                  <AppRoutes />
-                </Box>
-                <Footer />
-              </Box>
-              <SnackBarComponent />
-              <BackToTop showBelow={1} />
+              <AppRoutes />
             </Container>
-          </ContextProviderWrapper>
-      </CacheProvider>
+          </Box>
+
+          <Footer />
+
+          <SnackBarComponent />
+          <BackToTop showBelow={1} />
+        </Box>
+      </ContextProviderWrapper>
+    </CacheProvider>
   );
 }
 

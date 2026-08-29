@@ -11,7 +11,6 @@ import {
   Link,
   TextField,
   Typography,
-  useTheme,
 } from "@mui/material";
 import { Phone, LocationOn, Email } from "@mui/icons-material";
 import { styled } from "@mui/system";
@@ -47,11 +46,11 @@ const StyledText = styled(Typography)(({ theme }) => ({
 
 const StyledLink = styled(Link)(({ theme }) => ({
   display: "block",
-  color: theme.palette.mode.grey,
+  color: theme.palette.grey[700]
 }));
 
 const StyledTypography = styled(Typography)(({ theme }) => ({
-  color: theme.palette.mode.grey,
+  color: theme.palette.grey[700]
 }));
 
 const ContactFormBox = styled(Box)({
@@ -60,7 +59,6 @@ const ContactFormBox = styled(Box)({
 });
 
 const Contact = () => {
-  const theme = useTheme();
   const { handleOpenSnackbar } = useSnackbarContext();
   const { getSettings, settings } = useContext(SettingsContext);
   const { postMethod } = useServices();
@@ -167,8 +165,6 @@ const Contact = () => {
     }
   };
 
-  console.log(theme);
-
   return (
     <Grid container rowSpacing={10}>
       <Grid size={{ xs: 12, sm: 12, md: 4, lg: 4, xl: 4 }}>
@@ -178,13 +174,11 @@ const Contact = () => {
           <StyledLink
             href={`tel:${settings?.data?.phone2 || ""}`}
             underline="none"
-            sx={{ color: theme.palette.grey[500] }}
           >
             موبایل :{" "}
             <Typography
               variant="span"
               style={{ direction: "ltr", unicodeBidi: "embed" }}
-              sx={{ color: theme.palette.grey[500] }}
             >
               {settings?.data?.phone2 || ""}
             </Typography>
@@ -192,13 +186,11 @@ const Contact = () => {
           <StyledLink
             href={`tel:${settings?.data?.tel || ""}`}
             underline="none"
-            sx={{ color: theme.palette.grey[500] }}
           >
             تلفن :{" "}
             <Typography
               variant="span"
               style={{ direction: "ltr", unicodeBidi: "embed" }}
-              sx={{ color: theme.palette.grey[500] }}
             >
               {settings?.data?.tel || ""}
             </Typography>
