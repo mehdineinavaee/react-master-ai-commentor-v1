@@ -42,6 +42,7 @@ export default function PublicSettings() {
             startIcon={
               mode === "dark" ? <LightModeOutlined /> : <DarkModeOutlined />
             }
+            sx={{ color: "common.white" }}
             onClick={colorMode.toggleColorMode}
           >
             {mode === "dark" ? "روز" : "شب"}
