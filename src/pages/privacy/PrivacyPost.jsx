@@ -28,7 +28,7 @@ const PrivacyPost = () => {
 
   return (
     <>
-      {privacies?.privacies?.map((item, index) => (
+      {privacies?.data?.map((item, index) => (
         <Accordion
           key={index}
           expanded={expanded === "panel" + index}

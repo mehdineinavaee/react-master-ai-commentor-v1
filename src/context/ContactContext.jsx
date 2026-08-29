@@ -13,7 +13,7 @@ export const ContactContextProvider = (props) => {
 
   const [contacts, setContacts] = useState({
     loading: false,
-    contacts: [],
+    data: [],
     status: 0,
     pagination: {
       page: 1,
@@ -50,7 +50,7 @@ export const ContactContextProvider = (props) => {
       if (status >= 200 && status <= 206) {
         setContacts(prev => ({
           ...prev,
-          contacts: data.data,
+          data: data?.contacts,
           pagination: {
             ...prev.pagination,
             from: data.from ?? 0,
@@ -79,7 +79,7 @@ export const ContactContextProvider = (props) => {
       if (status >= 200 && status <= 206) {
         setContact(prev => ({
           ...prev,
-          contact: data,
+          data: data?.contact,
         }));
       }
     } catch (ex) {

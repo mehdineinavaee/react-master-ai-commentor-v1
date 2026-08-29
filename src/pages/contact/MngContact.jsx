@@ -13,7 +13,7 @@ const MngContact = () => {
 
   return (
     <Box>
-      {contacts?.contacts?.map((contact, index) => (
+      {contacts?.data?.map((contact, index) => (
         <ContactPost key={index} contact={contact} />
       ))}
       <Box sx={{ justifyContent: "center", display: "flex" }}>

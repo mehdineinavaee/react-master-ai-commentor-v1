@@ -11,6 +11,7 @@ import {
   Link,
   TextField,
   Typography,
+  useTheme,
 } from "@mui/material";
 import { Phone, LocationOn, Email } from "@mui/icons-material";
 import { styled } from "@mui/system";
@@ -26,9 +27,7 @@ const SingleContactInfo = styled(Box, {
     transform: "translateY(-5px)",
   },
   [theme.breakpoints.up("md")]: {
-    ...(isLast
-      ? {}
-      : { borderRight: `1px solid ${theme.palette.mode.grey}` }),
+    ...(isLast ? {} : { borderRight: `1px solid ${theme.palette.mode.grey}` }),
   },
 }));
 
@@ -61,6 +60,7 @@ const ContactFormBox = styled(Box)({
 });
 
 const Contact = () => {
+  const theme = useTheme();
   const { handleOpenSnackbar } = useSnackbarContext();
   const { getSettings, settings } = useContext(SettingsContext);
   const { postMethod } = useServices();
@@ -167,6 +167,8 @@ const Contact = () => {
     }
   };
 
+  console.log(theme);
+
   return (
     <Grid container rowSpacing={10}>
       <Grid size={{ xs: 12, sm: 12, md: 4, lg: 4, xl: 4 }}>
@@ -174,27 +176,31 @@ const Contact = () => {
           <StyledIcon as={Phone} />
           <StyledText variant="h3">با ما تماس بگیرید</StyledText>
           <StyledLink
-            href={`tel:${settings?.settings?.phone2 || ""}`}
+            href={`tel:${settings?.data?.phone2 || ""}`}
             underline="none"
+            sx={{ color: theme.palette.grey[500] }}
           >
             موبایل :{" "}
             <Typography
               variant="span"
               style={{ direction: "ltr", unicodeBidi: "embed" }}
+              sx={{ color: theme.palette.grey[500] }}
             >
-              {settings?.settings?.phone2 || ""}
+              {settings?.data?.phone2 || ""}
             </Typography>
           </StyledLink>
           <StyledLink
-            href={`tel:${settings?.settings?.tel || ""}`}
+            href={`tel:${settings?.data?.tel || ""}`}
             underline="none"
+            sx={{ color: theme.palette.grey[500] }}
           >
             تلفن :{" "}
             <Typography
               variant="span"
               style={{ direction: "ltr", unicodeBidi: "embed" }}
+              sx={{ color: theme.palette.grey[500] }}
             >
-              {settings?.settings?.tel || ""}
+              {settings?.data?.tel || ""}
             </Typography>
           </StyledLink>
         </SingleContactInfo>
@@ -203,21 +209,15 @@ const Contact = () => {
         <SingleContactInfo isLast={false} color="text.primary">
           <StyledIcon as={LocationOn} />
           <StyledText variant="h3">آدرس</StyledText>
-          <StyledTypography>
-            {settings?.settings?.address || ""}
-          </StyledTypography>
+          <StyledTypography>{settings?.data?.address || ""}</StyledTypography>
         </SingleContactInfo>
       </Grid>
       <Grid size={{ xs: 12, sm: 12, md: 4, lg: 4, xl: 4 }}>
         <SingleContactInfo isLast={false} color="text.primary">
           <StyledIcon as={Email} />
           <StyledText variant="h3">ایمیل</StyledText>
-          <StyledTypography>
-            {settings?.settings?.email1 || ""}
-          </StyledTypography>
-          <StyledTypography>
-            {settings?.settings?.email2 || ""}
-          </StyledTypography>
+          <StyledTypography>{settings?.data?.email1 || ""}</StyledTypography>
+          <StyledTypography>{settings?.data?.email2 || ""}</StyledTypography>
         </SingleContactInfo>
       </Grid>
       <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
@@ -334,7 +334,7 @@ const Contact = () => {
                 <Box>
                   <iframe
                     title="googleMapFrame"
-                    src={settings?.settings?.google_map_embed_code}
+                    src={settings?.data?.google_map_embed_code}
                     width="100%"
                     height="400"
                     allowFullScreen=""

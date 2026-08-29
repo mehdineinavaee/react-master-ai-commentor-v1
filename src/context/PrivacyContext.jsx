@@ -11,7 +11,7 @@ export const PrivacyContextProvider = ({ children }) => {
 
   const [privacies, setPrivacies] = useState({
     loading: false,
-    privacies: [],
+    data: [],
     status: 0,
     pagination: {
       page: 1,
@@ -33,7 +33,7 @@ export const PrivacyContextProvider = ({ children }) => {
       setPrivacies(prev => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setPrivacies(prev => ({ ...prev, privacies: data }));
+        setPrivacies(prev => ({ ...prev, data: data?.privacies }));
       }
     } catch (ex) {
       console.error(ex);
@@ -59,7 +59,7 @@ export const PrivacyContextProvider = ({ children }) => {
       if (status >= 200 && status <= 206) {
         setPrivacies(prev => ({
           ...prev,
-          privacies: data.data,
+          data: data?.privacies,
           pagination: {
             ...prev.pagination,
             from: data.from ?? 0,

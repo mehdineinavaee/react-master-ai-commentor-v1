@@ -11,7 +11,7 @@ export const FaqsContextProvider = ({ children }) => {
 
   const [faqs, setFaqs] = useState({
     loading: false,
-    faqs: [],
+    data: [],
     status: 0,
     pagination: {
       page: 1,
@@ -37,7 +37,7 @@ export const FaqsContextProvider = ({ children }) => {
       if (status >= 200 && status <= 206) {
         setFaqs(prev => ({
           ...prev,
-          faqs: data?.faqs,
+          data: data?.faqs,
         }));
       }
     } catch (ex) {

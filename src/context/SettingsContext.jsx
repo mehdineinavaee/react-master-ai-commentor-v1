@@ -13,7 +13,7 @@ export const SettingsContextProvider = (props) => {
 
   const [settings, setSettings] = useState({
     loading: false,
-    settings: [],
+    data: [],
     status: 0,
   });
 
@@ -38,7 +38,7 @@ export const SettingsContextProvider = (props) => {
       setSettings(prev => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setSettings(prev => ({ ...prev, settings: data, }));
+        setSettings(prev => ({ ...prev, data: data?.settings, }));
       }
     } catch (ex) {
       console.error(ex);

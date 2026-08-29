@@ -28,7 +28,7 @@ const FaqsPost = () => {
 
   return (
     <>
-      {faqs?.faqs?.map((item, index) => (
+      {faqs?.data?.map((item, index) => (
         <Accordion
           key={index}
           expanded={expanded === "panel" + index}
