@@ -22,6 +22,7 @@ import {
   InputLabel,
   OutlinedInput,
   FormHelperText,
+  useTheme,
 } from "@mui/material";
 import { LockOutlined, Visibility, VisibilityOff } from "@mui/icons-material";
 
@@ -36,6 +37,7 @@ const Login = () => {
     JSON.parse(localStorage.getItem("remember")) ?? false,
   ); // JSON.parse important
   const [loadingLoginButton, setLoadingLoginButton] = useState(true);
+  const theme = useTheme();
 
   const {
     // values

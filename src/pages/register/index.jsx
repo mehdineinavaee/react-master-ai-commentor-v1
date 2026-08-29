@@ -22,6 +22,7 @@ import {
   InputAdornment,
   OutlinedInput,
   FormHelperText,
+  useTheme,
 } from "@mui/material";
 import {
   AppRegistration,
@@ -37,6 +38,7 @@ const Register = () => {
   const { handleOpenSnackbar } = useSnackbarContext();
   const [privacy, setPrivacy] = useState(false);
   const [loadingRegisterButton, setLoadingRegisterButton] = useState(true);
+  const theme = useTheme();
 
   const {
     // values

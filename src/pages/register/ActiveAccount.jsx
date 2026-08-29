@@ -13,6 +13,7 @@ import {
   Grid,
   Avatar,
   Typography,
+  useTheme,
 } from "@mui/material";
 import { LockOutlined } from "@mui/icons-material";
 import { MuiOtpInput } from "mui-one-time-password-input";
@@ -29,6 +30,7 @@ const ActiveAccount = () => {
   const { handleOpenSnackbar } = useSnackbarContext();
   const [loadingUpdateButton, setLoadingUpdateButton] = useState(true);
   const [activeCode, setActiveCode] = useState("");
+  const theme = useTheme();
 
   const handleVerify = async () => {
     setLoadingUpdateButton(false);
