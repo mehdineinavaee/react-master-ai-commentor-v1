@@ -5,12 +5,12 @@ import AuthContext from "../context/AuthContext";
 import Loading from "../components/Loading";
 
 const ChangePasswordPost = lazy(
-  () => import("../pages/change_password/ChangePasswordPost"),
+  () => import("../pages/change_password"),
 );
 const MngUsers = lazy(() => import("../pages/users/MngUsers"));
 const ShowUser = lazy(() => import("../pages/users/ShowUser"));
-const Login = lazy(() => import("../pages/login"));
 const Register = lazy(() => import("../pages/register"));
+const Login = lazy(() => import("../pages/login"));
 const ActiveAccount = lazy(() => import("../pages/register/ActiveAccount"));
 const RecoveryPassword = lazy(() => import("../pages/recovery_password"));
 const TemporaryCode = lazy(
