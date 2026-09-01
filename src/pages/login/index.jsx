@@ -66,7 +66,6 @@ const Login = () => {
 
   const {
     username,
-    isPhoneDisabled,
     password,
 
     usernameError,
@@ -398,7 +397,6 @@ const Login = () => {
                       autoComplete="tel"
                       placeholder="9999999999"
                       onChange={handleUsernameChange}
-                      disabled={isPhoneDisabled}
                       sx={inputSx}
                       startAdornment={
                         <InputAdornment position="start">
@@ -578,7 +576,7 @@ const Login = () => {
                     size="large"
                     loadingPosition="start"
                     loading={!loadingLoginButton}
-                    disabled={!username || isPhoneDisabled || !password}
+                    disabled={!username || !password}
                     onClick={handleLogin}
                     endIcon={loadingLoginButton ? <ArrowBack /> : null}
                     sx={{

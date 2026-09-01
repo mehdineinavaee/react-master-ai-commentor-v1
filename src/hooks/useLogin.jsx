@@ -4,7 +4,6 @@ import { persian2english } from "../components/ConvertDigits";
 const useLogin = () => {
   const [username, setUsername] = useState("");
   const [usernameError, setUsernameError] = useState("");
-  const [isPhoneDisabled, setIsPhoneDisabled] = useState(false);
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
@@ -15,14 +14,6 @@ const useLogin = () => {
       setUsernameError("تکمیل گزینه موبایل الزامی است");
     } else {
       setUsernameError("");
-    }
-    const isValidPhone = validatePhoneNumber(currentValue, phoneFormat);
-    if (!isValidPhone) {
-      // setUsernameError("شماره موبایل نادرست است");
-      setIsPhoneDisabled(true);
-    } else {
-      // setUsernameError("");
-      setIsPhoneDisabled(false);
     }
   };
 
@@ -39,7 +30,6 @@ const useLogin = () => {
   return {
     // values
     username,
-    isPhoneDisabled,
     password,
 
     // error messages
@@ -48,7 +38,6 @@ const useLogin = () => {
 
     // setters if needed elsewhere
     setUsername,
-    setIsPhoneDisabled,
     setPassword,
     setUsernameError,
     setPasswordError,

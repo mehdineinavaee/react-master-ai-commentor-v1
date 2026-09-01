@@ -23,11 +23,10 @@ import {
 } from "@mui/material";
 import {
   Close,
-  SettingsRounded,
-  InfoRounded,
-  HelpOutlineOutlined,
   ExpandLess,
   ExpandMore,
+  Login,
+  AppRegistrationRounded,
 } from "@mui/icons-material";
 import OptionsMenu from "./OptionsMenu";
 import SitemarkIcon from "../components/SitemarkIcon";
@@ -43,24 +42,17 @@ function Sidebar({ state, toggleDrawer }) {
   const secondaryListItems = [
     {
       id: 1,
-      icon: <SettingsRounded fontSize="small" />,
+      icon: <AppRegistrationRounded fontSize="small" />,
       badge: "",
-      title: "تنظیمات",
-      path: "settings",
+      title: "ایجاد حساب کاربری",
+      path: "register",
     },
     {
       id: 2,
-      icon: <InfoRounded fontSize="small" />,
+      icon: <Login fontSize="small" />,
       badge: "",
-      title: "تماس با ما",
-      path: "contact",
-    },
-    {
-      id: 3,
-      icon: <HelpOutlineOutlined fontSize="small" />,
-      badge: "",
-      title: "سوال‌های متداول",
-      path: "faqs",
+      title: "ورود به حساب",
+      path: "login",
     },
   ];
 

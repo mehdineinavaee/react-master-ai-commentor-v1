@@ -10,10 +10,8 @@ import {
   SettingsRounded,
   InfoRounded,
   Instagram,
-  LinkOutlined,
   DashboardOutlined,
   TextsmsOutlined,
-  CommentOutlined,
 } from "@mui/icons-material";
 
 const MenuContext = createContext();
@@ -83,7 +81,7 @@ export const MenuContextProvider = ({ children }) => {
       permissionKey: "faqs.manage",
       icon: <HelpOutlineOutlined fontSize="small" />,
       badge: "",
-      title: "مدیریت سوال‌های متداول",
+      title: "مدیریت پرسش‌های متداول",
       path: "admin/faqs",
       children: [],
     },

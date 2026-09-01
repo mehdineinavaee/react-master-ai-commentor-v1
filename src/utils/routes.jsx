@@ -63,6 +63,7 @@ const AppRoutes = () => {
       <Route path="/cart" element={<Cart />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/settings" element={<PublicSettings />} />
+      <Route path="/recovery-password" element={<RecoveryPassword />} />
       <Route path="/errors/:code" element={<ErrorIndex />} />
       <Route path="*" element={<ErrorIndex />} />
       {/* End Public Routes */}

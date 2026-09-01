@@ -61,7 +61,6 @@ const Register = () => {
 
   const {
     username,
-    isPhoneDisabled,
     password,
     showPassword,
     passwordConfirm,
@@ -402,7 +401,6 @@ const Register = () => {
                       label="شماره موبایل"
                       autoComplete="tel"
                       placeholder="9999999999"
-                      disabled={isPhoneDisabled}
                       sx={inputSx}
                       startAdornment={
                         <InputAdornment position="start">
@@ -654,7 +652,6 @@ const Register = () => {
                     loading={!loadingRegisterButton}
                     disabled={
                       !username ||
-                      isPhoneDisabled ||
                       !password ||
                       !passwordConfirm ||
                       !privacy
