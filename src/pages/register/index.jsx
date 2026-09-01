@@ -22,7 +22,6 @@ import {
   Stack,
   Typography,
   Avatar,
-  Divider,
   Paper,
   useTheme,
 } from "@mui/material";
@@ -57,38 +56,36 @@ const Register = () => {
   const [privacy, setPrivacy] = useState(false);
   const [loadingRegisterButton, setLoadingRegisterButton] = useState(true);
 
-  const countryId = 100;
-
   const {
     username,
     password,
     showPassword,
-    passwordConfirm,
-    showPasswordConfirm,
+    confirmPassword,
+    showConfirmPassword,
     tooltipOpen,
 
     usernameError,
     passwordError,
-    passwordConfirmError,
+    confirmPasswordError,
 
     setUsernameError,
     setPasswordError,
-    setPasswordConfirmError,
+    setConfirmPasswordError,
 
     handleUsernameChange,
     handlePasswordChange,
-    handlePasswordConfirmChange,
+    handleConfirmPasswordChange,
     handleFocus,
     handleBlur,
     handleShowPassword,
-    handleShowPasswordConfirm,
+    handleShowConfirmPassword,
   } = useRegister();
 
   const handleRegister = async () => {
     setLoadingRegisterButton(false);
 
     try {
-      await register(countryId, username, password, passwordConfirm);
+      await register(username, password, confirmPassword);
     } catch (ex) {
       if (ex.response?.status === 422) {
         const errors = ex.response.data.errors;
@@ -96,7 +93,7 @@ const Register = () => {
         const errorMapping = {
           username: setUsernameError,
           password: setPasswordError,
-          password_confirmation: setPasswordConfirmError,
+          password_confirmation: setConfirmPasswordError,
         };
 
         handleValidationErrors(errors, errorMapping);
@@ -519,20 +516,20 @@ const Register = () => {
                   <FormControl
                     fullWidth
                     variant="outlined"
-                    error={Boolean(passwordConfirmError)}
+                    error={Boolean(confirmPasswordError)}
                     required
                   >
-                    <InputLabel htmlFor="passwordConfirm">
+                    <InputLabel htmlFor="confirmPassword">
                       تکرار رمز عبور
                     </InputLabel>
 
                     <OutlinedInput
-                      id="passwordConfirm"
-                      value={passwordConfirm ?? ""}
-                      onChange={handlePasswordConfirmChange}
+                      id="confirmPassword"
+                      value={confirmPassword ?? ""}
+                      onChange={handleConfirmPasswordChange}
                       autoComplete="new-password"
                       placeholder="تکرار رمز عبور"
-                      type={showPasswordConfirm ? "text" : "password"}
+                      type={showConfirmPassword ? "text" : "password"}
                       label="تکرار رمز عبور"
                       sx={inputSx}
                       startAdornment={
@@ -549,13 +546,13 @@ const Register = () => {
                         <InputAdornment position="end">
                           <IconButton
                             aria-label="نمایش تکرار رمز عبور"
-                            onClick={handleShowPasswordConfirm}
+                            onClick={handleShowConfirmPassword}
                             edge="end"
                             sx={{
                               borderRadius: 2,
                             }}
                           >
-                            {showPasswordConfirm ? (
+                            {showConfirmPassword ? (
                               <VisibilityOff />
                             ) : (
                               <Visibility />
@@ -571,8 +568,8 @@ const Register = () => {
                       }}
                     />
 
-                    {passwordConfirmError && (
-                      <FormHelperText>{passwordConfirmError}</FormHelperText>
+                    {confirmPasswordError && (
+                      <FormHelperText>{confirmPasswordError}</FormHelperText>
                     )}
                   </FormControl>
                 </Grid>
@@ -651,10 +648,7 @@ const Register = () => {
                     loadingPosition="start"
                     loading={!loadingRegisterButton}
                     disabled={
-                      !username ||
-                      !password ||
-                      !passwordConfirm ||
-                      !privacy
+                      !username || !password || !confirmPassword || !privacy
                     }
                     onClick={handleRegister}
                     endIcon={loadingRegisterButton ? <ArrowBack /> : null}
@@ -675,7 +669,7 @@ const Register = () => {
                         ${theme.palette.primary.dark}
                       )`,
 
-                      color: theme.palette.primary.contrastText,
+                      color: "common.white",
 
                       boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
 
@@ -726,12 +720,11 @@ const Register = () => {
                   <Typography
                     component="span"
                     variant="body2"
-                    color="primary.main"
                     fontWeight={800}
                     onClick={() => navigate("/login")}
                     sx={{
                       cursor: "pointer",
-
+                      color: "primary.main",
                       transition: "opacity 0.2s ease",
 
                       "&:hover": {

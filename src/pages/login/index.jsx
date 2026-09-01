@@ -592,7 +592,7 @@ const Login = () => {
 
                       background: theme.palette.primary.main,
 
-                      color: theme.palette.primary.contrastText,
+                      color: "common.white",
 
                       boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
 
@@ -643,12 +643,11 @@ const Login = () => {
                   <Typography
                     component="span"
                     variant="body2"
-                    color="primary.main"
                     fontWeight={800}
                     onClick={() => navigate("/register")}
                     sx={{
                       cursor: "pointer",
-
+                      color: "primary.main",
                       transition: "opacity 0.2s ease",
 
                       "&:hover": {

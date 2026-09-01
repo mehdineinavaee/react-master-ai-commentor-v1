@@ -47,10 +47,9 @@ export const AuthContextProvider = ({ children }) => {
     init();
   }, [accessToken]);
 
-  const newActiveCode = async (countryId = null, username = null) => {
+  const newActiveCode = async (username = null) => {
     try {
       const obj = {
-        country_id: countryId,
         username: username,
       };
 
@@ -70,10 +69,9 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
-  const newTemporaryCode = async (countryId = null, username = null) => {
+  const newTemporaryCode = async (username = null) => {
     try {
       const obj = {
-        country_id: countryId,
         username: username,
       };
 
@@ -94,32 +92,29 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const register = async (
-    countryId,
     username,
     password,
-    passwordConfirm
+    confirmPassword
   ) => {
     const response = await axios.post(`${baseURL}/register`, {
-      country_id: countryId,
       username: username,
       password: password,
-      password_confirmation: passwordConfirm,
+      password_confirmation: confirmPassword,
     });
 
     const data = await response?.data;
 
     if (response?.status >= 200 && response?.status <= 206) {
       handleOpenSnackbar({ message: data.message });
-      navigate(`/active-account/${countryId}/${username}`);
+      navigate(`/active-account/${username}`);
     } else {
       alert("چیزی اشتباه پیش رفت!");
     }
   };
 
-  const login = async (countryId, username, password, remember) => {
+  const login = async (username, password, remember) => {
     try {
       const response = await axios.post(`${baseURL}/login`, {
-        country_id: countryId,
         username: username,
         password: password,
         remember: remember,

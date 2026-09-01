@@ -63,7 +63,6 @@ const AppRoutes = () => {
       <Route path="/cart" element={<Cart />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/settings" element={<PublicSettings />} />
-      <Route path="/recovery-password" element={<RecoveryPassword />} />
       <Route path="/errors/:code" element={<ErrorIndex />} />
       <Route path="*" element={<ErrorIndex />} />
       {/* End Public Routes */}
@@ -75,9 +74,11 @@ const AppRoutes = () => {
         element={user !== null ? <Navigate to="/profile" /> : <Register />}
       />
       <Route
-        path="/active-account/:countryID/:username"
+        path="/active-account/:username"
         element={user !== null ? <Navigate to="/profile" /> : <ActiveAccount />}
       />
+      <Route path="/recovery-password" element={user !== null ? <Navigate to="/dashboard" /> : <RecoveryPassword />} />
+      <Route path="/recovery-password/:username" element={user !== null ? <Navigate to="/dashboard" /> : <TemporaryCode />} />
       <Route
         path="/login"
         element={

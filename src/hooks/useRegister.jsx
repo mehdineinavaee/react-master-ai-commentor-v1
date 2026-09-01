@@ -7,9 +7,9 @@ const useRegister = () => {
     const [password, setPassword] = useState("");
     const [passwordError, setPasswordError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    const [passwordConfirm, setPasswordConfirm] = useState("");
-    const [passwordConfirmError, setPasswordConfirmError] = useState("");
-    const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [confirmPasswordError, setConfirmPasswordError] = useState("");
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [tooltipOpen, setTooltipOpen] = useState(false);
 
     const handleUsernameChange = (e) => {
@@ -32,13 +32,13 @@ const useRegister = () => {
         }
     };
 
-    const handlePasswordConfirmChange = (e) => {
+    const handleConfirmPasswordChange = (e) => {
         const currentValue = e.target.value;
-        setPasswordConfirm(persian2english(currentValue));
+        setConfirmPassword(persian2english(currentValue));
         if (currentValue?.length === 0) {
-            setPasswordConfirmError("تکمیل گزینه تکرار رمز عبور الزامی است");
+            setConfirmPasswordError("تکمیل گزینه تکرار رمز عبور الزامی است");
         } else {
-            setPasswordConfirmError("");
+            setConfirmPasswordError("");
         }
     };
 
@@ -52,42 +52,42 @@ const useRegister = () => {
 
     const handleShowPassword = () => setShowPassword((showPass) => !showPass);
 
-    const handleShowPasswordConfirm = () =>
-        setShowPasswordConfirm((showPassConfirm) => !showPassConfirm);
+    const handleShowConfirmPassword = () =>
+        setShowConfirmPassword((showPassConfirm) => !showPassConfirm);
 
     return {
         // values
         username,
         password,
         showPassword,
-        passwordConfirm,
-        showPasswordConfirm,
+        confirmPassword,
+        showConfirmPassword,
         tooltipOpen,
 
         // error messages
         usernameError,
         passwordError,
-        passwordConfirmError,
+        confirmPasswordError,
 
         // setters if needed elsewhere
         setUsername,
         setPassword,
         setShowPassword,
-        setPasswordConfirm,
-        setShowPasswordConfirm,
+        setConfirmPassword,
+        setShowConfirmPassword,
         setTooltipOpen,
         setUsernameError,
         setPasswordError,
-        setPasswordConfirmError,
+        setConfirmPasswordError,
 
         // handlers
         handleUsernameChange,
         handlePasswordChange,
-        handlePasswordConfirmChange,
+        handleConfirmPasswordChange,
         handleFocus,
         handleBlur,
         handleShowPassword,
-        handleShowPasswordConfirm,
+        handleShowConfirmPassword,
     };
 };
 
