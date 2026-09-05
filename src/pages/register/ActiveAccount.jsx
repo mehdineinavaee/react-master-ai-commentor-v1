@@ -16,6 +16,7 @@ import {
   Typography,
   Paper,
   useTheme,
+  CircularProgress,
 } from "@mui/material";
 
 import { VerifiedUser, ArrowBack } from "@mui/icons-material";
@@ -26,13 +27,14 @@ import { MuiOtpInput } from "mui-one-time-password-input";
 import otpInputStyle from "../../styles/otpInputStyle";
 
 const ActiveAccount = () => {
-  const { countryID: countryId, username } = useParams();
+  const { username } = useParams();
 
   const { postMethod } = useServices();
 
   const {
     accessTokenKey,
     refreshTokenKey,
+    isSendingCode,
     setAccessToken,
     setRefreshToken,
     newActiveCode,
@@ -91,7 +93,6 @@ const ActiveAccount = () => {
 
     try {
       const obj = {
-        country_id: countryId,
         username,
         active_code: activeCode,
       };
@@ -110,11 +111,6 @@ const ActiveAccount = () => {
 
         return;
       }
-
-      handleOpenSnackbar({
-        severity: "error",
-        message: "چیزی اشتباه پیش رفت!",
-      });
     } catch (ex) {
       if (ex.response?.data?.errors?.popup) {
         handleOpenSnackbar({
@@ -424,32 +420,54 @@ const ActiveAccount = () => {
                     <Typography
                       component="button"
                       variant="body2"
-                      onClick={() => newActiveCode(countryId, username)}
+                      onClick={() => newActiveCode(username)}
+                      disabled={isSendingCode}
                       sx={{
                         display: "block",
-
                         mx: "auto",
                         mt: 1,
 
                         border: 0,
                         background: "transparent",
 
-                        cursor: "pointer",
+                        cursor: isSendingCode ? "default" : "pointer",
 
                         fontWeight: 800,
-
                         fontFamily: "inherit",
 
-                        color:"primary.main",
+                        color: "primary.main",
 
                         transition: "opacity 0.2s ease",
 
                         "&:hover": {
-                          opacity: 0.75,
+                          opacity: isSendingCode ? 1 : 0.75,
+                        },
+
+                        "&:disabled": {
+                          color: "primary.main",
+                          opacity: 0.7,
                         },
                       }}
                     >
-                      ارسال مجدد کد فعال‌سازی
+                      {isSendingCode ? (
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 1,
+                          }}
+                        >
+                          <CircularProgress
+                            size={16}
+                            thickness={5}
+                            color="inherit"
+                          />
+                          در حال ارسال...
+                        </Box>
+                      ) : (
+                        "ارسال مجدد کد فعال‌سازی"
+                      )}
                     </Typography>
                   </Box>
                 </Grid>

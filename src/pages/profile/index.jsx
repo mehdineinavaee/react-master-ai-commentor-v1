@@ -1,5 +1,6 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import Cropper from "react-easy-crop";
+
 import useServices from "../../utils/useServices";
 import AuthContext from "../../context/AuthContext";
 import ProvinceContext from "../../context/ProvinceContext";
@@ -7,65 +8,124 @@ import { useSnackbarContext } from "../../context/SnackbarContext";
 import UploadProgressBar from "../../components/UploadProgressBar";
 import { persian2english } from "../../components/ConvertDigits";
 import { handleValidationErrors } from "../../errors/HandleValidationErrors";
+
 import {
+  Avatar,
   Box,
   Button,
   Card,
-  CardActions,
   CardContent,
   CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
   FormControl,
   FormHelperText,
   Grid,
   IconButton,
+  InputAdornment,
   InputLabel,
+  LinearProgress,
   MenuItem,
   Select,
+  Stack,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
-import { SaveOutlined, Close } from "@mui/icons-material";
+
+import {
+  CameraAltOutlined,
+  Close,
+  EditOutlined,
+  LocationOnOutlined,
+  PersonOutlineOutlined,
+  SaveOutlined,
+  BadgeOutlined,
+  HomeOutlined,
+  MarkunreadMailboxOutlined,
+  NotesOutlined,
+  ZoomInOutlined,
+  ZoomOutOutlined,
+  CheckCircleOutlined,
+} from "@mui/icons-material";
 
 const Profile = () => {
   const { user, setUser } = useContext(AuthContext);
   const { getAllProvinces, allProvinces } = useContext(ProvinceContext);
+
   const { getMethod, postMethod, uploadPostMethod } = useServices();
+
   const { handleOpenSnackbar } = useSnackbarContext();
+
+  const fileInputRef = useRef(null);
+
+  // =========================================================
+  // Loading
+  // =========================================================
+
   const [loadingUpdateButton, setLoadingUpdateButton] = useState(true);
+
   const [loadingProfileButton, setLoadingProfileButton] = useState(true);
+
+  // =========================================================
+  // Image / Crop
+  // =========================================================
+
   const [preview, setPreview] = useState(null);
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [cropOpen, setCropOpen] = useState(false);
+
+  const [crop, setCrop] = useState({
+    x: 0,
+    y: 0,
+  });
+
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
-  const fileInputRef = useRef(null);
+
+  // =========================================================
+  // Form
+  // =========================================================
+
   const [firstName, setFirstName] = useState("");
   const [firstNameError, setFirstNameError] = useState("");
+
   const [lastName, setLastName] = useState("");
   const [lastNameError, setLastNameError] = useState("");
+
   const [province, setProvince] = useState("");
-  const [provinceError, setProvinceError] = useState();
+  const [provinceError, setProvinceError] = useState("");
+
   const [citiesLoading, setCitiesLoading] = useState(true);
   const [cities, setCities] = useState([]);
+
   const [city, setCity] = useState("");
   const [cityError, setCityError] = useState("");
+
   const [address, setAddress] = useState("");
   const [addressError, setAddressError] = useState("");
+
   const [zipCode, setZipCode] = useState("");
   const [zipCodeError, setZipCodeError] = useState("");
+
   const [biography, setBiography] = useState("");
   const [biographyError, setBiographyError] = useState("");
 
-  const isIran = Number(user?.country_id) === 100;
+  // =========================================================
+  // Initial Data
+  // =========================================================
 
   useEffect(() => {
-    if (isIran) {
-      getAllProvinces();
-    }
+    getAllProvinces();
+
     // eslint-disable-next-line
-  }, [isIran]);
+  }, []);
 
   useEffect(() => {
     getCitiesByProvinceId();
+
     // eslint-disable-next-line
   }, [province]);
 
@@ -73,19 +133,61 @@ const Profile = () => {
     if (user) {
       fillProfileItems();
     }
+
     // eslint-disable-next-line
   }, [user]);
 
-  async function getCitiesByProvinceId() {
-    setCitiesLoading(true);
-    try {
-      if (!province) return;
+  // =========================================================
+  // Fill Form
+  // =========================================================
 
+  function fillProfileItems() {
+    setFirstName(user?.first_name ?? "");
+    setLastName(user?.last_name ?? "");
+
+    setProvince(user?.province_id ?? "");
+    setCity(user?.city_id ?? "");
+
+    setAddress(user?.address ?? "");
+    setZipCode(user?.zip_code ?? "");
+
+    setBiography(user?.biography ?? "");
+
+    setFirstNameError("");
+    setLastNameError("");
+    setProvinceError("");
+    setCityError("");
+    setAddressError("");
+    setZipCodeError("");
+    setBiographyError("");
+  }
+
+  // =========================================================
+  // Cities
+  // =========================================================
+
+  async function getCitiesByProvinceId() {
+    if (!province) {
+      setCities([]);
+      setCitiesLoading(false);
+      return;
+    }
+
+    setCitiesLoading(true);
+
+    try {
       const { data } = await getMethod(`/provinces/${province}/cities`);
 
-      setCities(data.cities);
+      setCities(data?.cities ?? []);
 
-      if (data.capital) {
+      /*
+       * اگر شهر فعلی وجود نداشته باشد،
+       * پایتخت استان انتخاب می‌شود.
+       */
+      if (
+        data?.capital &&
+        !data?.cities?.some((item) => String(item.id) === String(city))
+      ) {
         setCity(data.capital.id);
       }
     } catch (ex) {
@@ -95,41 +197,108 @@ const Profile = () => {
     }
   }
 
-  function fillProfileItems() {
-    setFirstName(user?.first_name);
-    setFirstNameError("");
-    setLastName(user?.last_name);
-    setLastNameError("");
-    setProvince(user?.province_id);
-    setProvinceError("");
-    setCity(user?.city_id);
-    setCityError("");
-    setAddress(user?.address);
-    setAddressError("");
-    setZipCode(user?.zip_code);
-    setZipCodeError("");
-    setBiography(user?.biography);
-    setBiographyError("");
-  }
+  // =========================================================
+  // Current Profile Image
+  // =========================================================
 
-  // --- Cropper ---
-  const onCropComplete = (croppedArea, croppedAreaPixels) => {
-    setCroppedAreaPixels(croppedAreaPixels);
+  const currentProfileImage =
+    user?.profile_url ||
+    user?.profile ||
+    user?.avatar ||
+    user?.profile_image ||
+    null;
+
+  // =========================================================
+  // Profile Completion
+  // =========================================================
+
+  const profileCompletion = useMemo(() => {
+    const fields = [
+      firstName,
+      lastName,
+      province,
+      city,
+      address,
+      zipCode,
+      biography,
+      currentProfileImage,
+    ];
+
+    const completed = fields.filter(Boolean).length;
+
+    return Math.round((completed / fields.length) * 100);
+  }, [
+    firstName,
+    lastName,
+    province,
+    city,
+    address,
+    zipCode,
+    biography,
+    currentProfileImage,
+  ]);
+
+  // =========================================================
+  // File Picker
+  // =========================================================
+
+  const handleOpenFilePicker = () => {
+    fileInputRef.current?.click();
   };
 
   const handleImageSelect = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => setPreview(reader.result);
-      reader.readAsDataURL(file);
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      handleOpenSnackbar({
+        severity: "error",
+        message: "لطفاً یک فایل تصویری انتخاب کنید",
+      });
+
+      return;
     }
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setPreview(reader.result);
+
+      setCrop({
+        x: 0,
+        y: 0,
+      });
+
+      setZoom(1);
+      setCroppedAreaPixels(null);
+      setCropOpen(true);
+    };
+
+    reader.readAsDataURL(file);
   };
 
-  const handleRemoveImage = () => {
+  // =========================================================
+  // Crop
+  // =========================================================
+
+  const onCropComplete = (_, croppedAreaPixelsValue) => {
+    setCroppedAreaPixels(croppedAreaPixelsValue);
+  };
+
+  const handleCloseCropper = () => {
+    if (!loadingProfileButton) return;
+
+    setCropOpen(false);
     setPreview(null);
-    setCrop({ x: 0, y: 0 });
+
+    setCrop({
+      x: 0,
+      y: 0,
+    });
+
     setZoom(1);
+    setCroppedAreaPixels(null);
 
     if (fileInputRef.current) {
       fileInputRef.current.value = null;
@@ -145,26 +314,108 @@ const Profile = () => {
       const croppedImageBlob = await getCroppedImg(preview, croppedAreaPixels);
 
       const formData = new FormData();
+
       formData.append("profile", croppedImageBlob, "profile.jpg");
 
       const { data: response } = await uploadPostMethod("/profile", formData);
+
       setUser(response);
 
       if (response) {
         handleOpenSnackbar({
-          message: "تصویر پروفایل تغییر کرد",
+          message: "تصویر پروفایل با موفقیت تغییر کرد",
         });
+      }
+
+      setCropOpen(false);
+      setPreview(null);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = null;
       }
     } catch (ex) {
       console.error(ex);
+
       handleOpenSnackbar({
         severity: "error",
-        message: ex?.response?.data?.message,
+        message: ex?.response?.data?.message || "خطا در تغییر تصویر پروفایل",
       });
     } finally {
       setLoadingProfileButton(true);
     }
   };
+
+  // =========================================================
+  // Form Handlers
+  // =========================================================
+
+  const handleFirstNameChange = (e) => {
+    const value = e.target.value;
+
+    const persianLettersOnly = /^[\u0600-\u06FF\s]*$/;
+
+    if (!persianLettersOnly.test(value)) return;
+
+    setFirstName(value);
+
+    setFirstNameError(value.length === 0 ? "تکمیل گزینه نام الزامی است" : "");
+  };
+
+  const handleLastNameChange = (e) => {
+    const value = e.target.value;
+
+    const persianLettersOnly = /^[\u0600-\u06FF\s]*$/;
+
+    if (!persianLettersOnly.test(value)) return;
+
+    setLastName(value);
+
+    setLastNameError(
+      value.length === 0 ? "تکمیل گزینه نام خانوادگی الزامی است" : "",
+    );
+  };
+
+  const handleProvinceChange = (e) => {
+    const value = e.target.value;
+
+    setProvince(value);
+    setCity("");
+
+    setProvinceError(!value ? "تکمیل گزینه استان الزامی است" : "");
+  };
+
+  const handleCityChange = (e) => {
+    const value = e.target.value;
+
+    setCity(value);
+
+    setCityError(!value ? "تکمیل گزینه شهر الزامی است" : "");
+  };
+
+  const handleAddressChange = (e) => {
+    const value = e.target.value;
+
+    setAddress(value);
+
+    setAddressError(!value ? "تکمیل گزینه آدرس الزامی است" : "");
+  };
+
+  const handleZipCodeChange = (e) => {
+    const value = persian2english(e.target.value);
+
+    setZipCode(value);
+
+    setZipCodeError(!value ? "تکمیل گزینه کد پستی الزامی است" : "");
+  };
+
+  const handleBiographyChange = (e) => {
+    setBiography(e.target.value);
+    setBiographyError("");
+  };
+
+  // =========================================================
+  // Update
+  // =========================================================
 
   const handleUpdate = async () => {
     setLoadingUpdateButton(false);
@@ -175,12 +426,13 @@ const Profile = () => {
         last_name: lastName,
         province_id: province,
         city_id: city,
-        address: address,
+        address,
         zip_code: zipCode,
         biography: biography?.length > 0 ? biography : null,
       };
 
       const { data: response } = await postMethod("/users/update", obj);
+
       setUser(response);
 
       if (response) {
@@ -189,14 +441,16 @@ const Profile = () => {
         });
       }
     } catch (ex) {
-      if (ex.response && ex.response.status === 404) {
+      if (ex?.response?.status === 404) {
         handleOpenSnackbar({
           severity: "error",
           message: "کاربر قبلاً حذف شده است",
         });
       }
-      if (ex.response && ex.response?.status === 422) {
+
+      if (ex?.response?.status === 422) {
         const errors = ex.response.data.errors;
+
         const errorMapping = {
           first_name: setFirstNameError,
           last_name: setLastNameError,
@@ -204,395 +458,949 @@ const Profile = () => {
           zip_code: setZipCodeError,
           biography: setBiographyError,
         };
+
         handleValidationErrors(errors, errorMapping);
       }
-    }
-
-    setLoadingUpdateButton(true);
-  };
-
-  const handleFirstNameChange = (e) => {
-    const currentValue = e.target.value;
-
-    // جلوگیری از ورود حروف انگلیسی
-    const persianLettersOnly = /^[\u0600-\u06FF\s]*$/;
-    if (!persianLettersOnly.test(currentValue)) {
-      return;
-    }
-
-    setFirstName(currentValue);
-    if (currentValue?.length === 0) {
-      setFirstNameError("تکمیل گزینه نام الزامی است");
-    } else {
-      setFirstNameError("");
+    } finally {
+      setLoadingUpdateButton(true);
     }
   };
 
-  const handleLastNameChange = (e) => {
-    const currentValue = e.target.value;
+  // =========================================================
+  // Shared Styles
+  // =========================================================
 
-    // جلوگیری از ورود حروف انگلیسی
-    const persianLettersOnly = /^[\u0600-\u06FF\s]*$/;
-    if (!persianLettersOnly.test(currentValue)) {
-      return;
-    }
+  const softCardSx = {
+    border: "1px solid",
+    borderColor: "divider",
 
-    setLastName(currentValue);
-    if (currentValue?.length === 0) {
-      setLastNameError("تکمیل گزینه نام خانوادگی الزامی است");
-    } else {
-      setLastNameError("");
-    }
+    borderRadius: 4,
+
+    backgroundColor: "background.paper",
+
+    boxShadow: (theme) =>
+      theme.palette.mode === "light"
+        ? "0 10px 35px rgba(0, 0, 0, 0.045)"
+        : "0 10px 35px rgba(0, 0, 0, 0.22)",
+
+    overflow: "hidden",
   };
 
-  const handleProvinceChange = (e) => {
-    const currentValue = e.target.value;
-    setProvince(currentValue);
-    if (currentValue?.length === 0) {
-      setProvinceError("تکمیل گزینه استان الزامی است");
-    } else {
-      setProvinceError("");
-    }
+  const inputSx = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 2.5,
+
+      backgroundColor: "background.paper",
+
+      transition: "box-shadow .2s ease, border-color .2s ease",
+
+      "&:hover": {
+        boxShadow: "0 4px 15px rgba(0,0,0,.04)",
+      },
+
+      "&.Mui-focused": {
+        boxShadow: "0 5px 20px rgba(0,0,0,.06)",
+      },
+    },
+
+    "& .MuiInputLabel-root": {
+      fontWeight: 500,
+    },
   };
 
-  const handleCityChange = (e) => {
-    const currentValue = e.target.value;
-    setCity(currentValue);
-    if (currentValue?.length === 0) {
-      setCityError("تکمیل گزینه شهر الزامی است");
-    } else {
-      setCityError("");
-    }
+  const sectionIconSx = {
+    width: 44,
+    height: 44,
+
+    borderRadius: 2.5,
+
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+
+    bgcolor: "primary.main",
+    color: "primary.contrastText",
+
+    flexShrink: 0,
   };
 
-  const handleAddressChange = (e) => {
-    const currentValue = e.target.value;
-    setAddress(currentValue);
-    if (currentValue?.length === 0) {
-      setAddressError("تکمیل گزینه آدرس الزامی است");
-    } else {
-      setAddressError("");
-    }
-  };
-
-  const handleZipCodeChange = (e) => {
-    const currentValue = e.target.value;
-    setZipCode(persian2english(currentValue));
-    if (currentValue?.length === 0) {
-      setZipCodeError("تکمیل گزینه کد پستی الزامی است");
-    } else {
-      setZipCodeError("");
-    }
-  };
-
-  const handleBiographyChange = (e) => {
-    const currentValue = e.target.value;
-    setFaBiography(currentValue);
-  };
+  // =========================================================
+  // Render
+  // =========================================================
 
   return (
-    <>
-      <Grid container rowSpacing={3} columnSpacing={2}>
-        <Grid size={{ xs: 12, sm: 12, md: 12, lg: 4, xl: 4 }}>
-          <Grid
-            container
-            rowSpacing={1}
-            columnSpacing={1}
-            sx={{ marginBottom: "20px" }}
-          >
-            <Grid
-              size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}
-              container
-              sx={{ justifyContent: "center" }}
-            >
-              <Box
-                sx={{
-                  width: 300,
-                  height: 300,
-                  borderRadius: 2,
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                {preview ? (
-                  <>
-                    <Cropper
-                      image={preview}
-                      crop={crop}
-                      zoom={zoom}
-                      aspect={1}
-                      cropShape="round"
-                      showGrid={false}
-                      onCropChange={setCrop}
-                      onZoomChange={setZoom}
-                      onCropComplete={onCropComplete}
-                      cropSize={{ width: 300, height: 300 }}
-                      objectFit="horizontal-cover"
-                    />
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: 1600,
+        mx: "auto",
+        direction: "ltr",
+        pb: 4,
+      }}
+    >
+      {/* =====================================================
+          Main Layout
+      ====================================================== */}
 
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
+        {/* ===================================================
+            PROFILE SUMMARY
+        ==================================================== */}
+
+        <Grid
+          size={{
+            xs: 12,
+            md: 4,
+            lg: 3,
+          }}
+        >
+          <Card sx={softCardSx}>
+            <CardContent
+              sx={{
+                p: {
+                  xs: 3,
+                  sm: 3.5,
+                },
+              }}
+            >
+              <Stack spacing={2} sx={{ alignItems: "center" }}>
+                {/* Avatar */}
+
+                <Box
+                  sx={{
+                    position: "relative",
+                  }}
+                >
+                  <Avatar
+                    src={currentProfileImage || undefined}
+                    alt={`${firstName} ${lastName}`}
+                    sx={{
+                      width: {
+                        xs: 120,
+                        sm: 145,
+                      },
+
+                      height: {
+                        xs: 120,
+                        sm: 145,
+                      },
+
+                      fontSize: "2.5rem",
+                      fontWeight: 800,
+
+                      bgcolor: "primary.main",
+                      color: "primary.contrastText",
+
+                      border: "5px solid",
+                      borderColor: "background.paper",
+
+                      boxShadow: (theme) =>
+                        theme.palette.mode === "light"
+                          ? "0 12px 35px rgba(0,0,0,.10)"
+                          : "0 12px 35px rgba(0,0,0,.35)",
+                    }}
+                  >
+                    {!currentProfileImage && firstName?.charAt(0)}
+                  </Avatar>
+
+                  <Tooltip title="تغییر تصویر">
                     <IconButton
-                      onClick={handleRemoveImage}
-                      size="small"
+                      onClick={handleOpenFilePicker}
                       sx={{
                         position: "absolute",
-                        top: 8,
-                        right: 8,
-                        bgcolor: "rgba(0,0,0,0.5)",
-                        color: "#fff",
-                        "&:hover": { bgcolor: "rgba(0,0,0,1)" },
+                        bottom: 3,
+                        left: 3,
+
+                        width: 40,
+                        height: 40,
+
+                        bgcolor: "background.paper",
+
+                        color: "primary.main",
+
+                        border: "2px solid",
+                        borderColor: "divider",
+
+                        boxShadow: "0 5px 15px rgba(0,0,0,.12)",
+
+                        "&:hover": {
+                          bgcolor: "primary.main",
+                          color: "primary.contrastText",
+                        },
                       }}
                     >
-                      <Close fontSize="small" />
+                      <CameraAltOutlined fontSize="small" />
                     </IconButton>
-                  </>
-                ) : (
-                  <Button
-                    variant="outlined"
-                    fullWidth
-                    sx={{ height: "100%", borderRadius: 2 }}
-                    onClick={() => fileInputRef.current.click()}
+                  </Tooltip>
+                </Box>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  style={{ display: "none" }}
+                  onChange={handleImageSelect}
+                />
+
+                {/* Name */}
+
+                <Box
+                  sx={{
+                    textAlign: "center",
+                  }}
+                >
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      fontWeight: 800,
+                    }}
                   >
-                    <Typography>{profile_avatar}</Typography>
-                  </Button>
-                )}
+                    {firstName || "نام"} {lastName || "کاربر"}
+                  </Typography>
+
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{
+                      mt: 0.5,
+                    }}
+                  >
+                    {user?.role?.name || user?.role_name || "کاربر سیستم"}
+                  </Typography>
+                </Box>
+
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  startIcon={<EditOutlined />}
+                  onClick={handleOpenFilePicker}
+                  sx={{
+                    borderRadius: 2.5,
+                    py: 1.1,
+                    fontWeight: 700,
+                  }}
+                >
+                  ویرایش تصویر
+                </Button>
+              </Stack>
+
+              <Divider sx={{ my: 3 }} />
+
+              {/* Completion */}
+
+              <Box>
+                <Stack
+                  direction="row"
+                  sx={{
+                    mb: 1,
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                    تکمیل پروفایل
+                  </Typography>
+
+                  <Typography
+                    variant="body2"
+                    color="primary.main"
+                    sx={{
+                      fontWeight: 800,
+                    }}
+                  >
+                    {profileCompletion}%
+                  </Typography>
+                </Stack>
+
+                <LinearProgress
+                  variant="determinate"
+                  value={profileCompletion}
+                  sx={{
+                    height: 8,
+                    borderRadius: 10,
+
+                    bgcolor: "action.hover",
+
+                    "& .MuiLinearProgress-bar": {
+                      borderRadius: 10,
+                    },
+                  }}
+                />
               </Box>
-            </Grid>
-            <Grid
-              size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}
-              container
-              sx={{ justifyContent: "center" }}
-            >
-              {/* فایل اینپوت */}
-              <input
-                type="file"
-                accept="image/*"
-                ref={fileInputRef}
-                style={{ display: "none" }}
-                onChange={handleImageSelect}
-              />
-              <Button
-                variant="contained"
-                size="large"
-                loadingPosition="start"
-                loading={!loadingProfileButton}
-                disabled={!preview}
-                onClick={handleProfile}
-              >
-                ویرایش تصویر آواتار
-              </Button>
-              <Box sx={{ mt: 2 }}>
-                <UploadProgressBar />
-              </Box>
-            </Grid>
-          </Grid>
+
+              <Divider sx={{ my: 3 }} />
+
+              {/* Account info */}
+
+              <Stack spacing={2}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  sx={{ alignItems: "center" }}
+                >
+                  <Box
+                    sx={{
+                      width: 38,
+                      height: 38,
+                      borderRadius: 2,
+
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+
+                      bgcolor: "action.hover",
+
+                      color: "primary.main",
+                    }}
+                  >
+                    <PersonOutlineOutlined fontSize="small" />
+                  </Box>
+
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      نام کامل
+                    </Typography>
+
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontWeight: 700,
+                      }}
+                    >
+                      {firstName || "-"} {lastName || ""}
+                    </Typography>
+                  </Box>
+                </Stack>
+
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  sx={{ alignItems: "center" }}
+                >
+                  <Box
+                    sx={{
+                      width: 38,
+                      height: 38,
+                      borderRadius: 2,
+
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+
+                      bgcolor: "action.hover",
+
+                      color: "primary.main",
+                    }}
+                  >
+                    <LocationOnOutlined fontSize="small" />
+                  </Box>
+
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      شهر
+                    </Typography>
+
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontWeight: 700,
+                      }}
+                    >
+                      {cities?.find((item) => String(item.id) === String(city))
+                        ?.name || "-"}
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Stack>
+            </CardContent>
+          </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 12, md: 12, lg: 8, xl: 8 }}>
-          <Card>
-            <CardContent>
-              <Grid container rowSpacing={3} columnSpacing={2}>
-                <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
+
+        {/* ===================================================
+            FORM
+        ==================================================== */}
+
+        <Grid
+          size={{
+            xs: 12,
+            md: 8,
+            lg: 9,
+          }}
+        >
+          {/* =================================================
+              Personal Information
+          ================================================== */}
+
+          <Card
+            sx={{
+              ...softCardSx,
+              mb: 3,
+            }}
+          >
+            <CardContent
+              sx={{
+                p: {
+                  xs: 2.5,
+                  sm: 3,
+                  md: 3.5,
+                },
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{ mb: 3, alignItems: "center" }}
+              >
+                <Box sx={sectionIconSx}>
+                  <BadgeOutlined />
+                </Box>
+
+                <Box>
+                  <Typography
+                    sx={{
+                      fontWeight: 800,
+                      fontSize: "1.05rem",
+                    }}
+                  >
+                    اطلاعات شخصی
+                  </Typography>
+
+                  <Typography variant="caption" color="text.secondary">
+                    اطلاعات هویتی خود را وارد کنید.
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Grid container spacing={2.5}>
+                <Grid
+                  size={{
+                    xs: 12,
+                    sm: 6,
+                  }}
+                >
                   <TextField
-                    value={firstName ?? ""}
-                    type="text"
+                    value={firstName}
                     onChange={handleFirstNameChange}
                     required
-                    autoComplete="off"
                     fullWidth
                     label="نام"
                     placeholder="نام را وارد کنید"
-                    variant="outlined"
-                    inputProps={{
-                      min: 0,
-                      style: { textAlign: "center" },
-                    }}
                     error={Boolean(firstNameError)}
                     helperText={firstNameError}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
-                  <TextField
-                    value={lastName ?? ""}
-                    type="text"
-                    onChange={handleLastNameChange}
-                    required
                     autoComplete="off"
-                    fullWidth
-                    label="نام خانوادگی"
-                    placeholder="نام خانوادگی را وارد کنید"
-                    variant="outlined"
-                    inputProps={{
-                      min: 0,
-                      style: { textAlign: "center" },
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <PersonOutlineOutlined fontSize="small" />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
-                    error={Boolean(lastNameError)}
-                    helperText={lastNameError}
+                    sx={inputSx}
                   />
                 </Grid>
 
-                {isIran && (
-                  <>
-                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
-                      <FormControl
-                        required
-                        fullWidth
-                        error={Boolean(provinceError)}
-                      >
-                        <InputLabel id="province-label">استان</InputLabel>
-                        {allProvinces?.loading ? (
-                          <Select value="">
-                            <MenuItem>
-                              <CircularProgress />
-                            </MenuItem>
-                          </Select>
-                        ) : (
-                          <Select
-                            labelId="province-label"
-                            value={
-                              allProvinces?.status === 200 && province
-                                ? province
-                                : ""
-                            }
-                            label={typography_province}
-                            onChange={handleProvinceChange}
-                          >
-                            {allProvinces?.allProvinces?.map((item) => (
-                              <MenuItem key={item?.id} value={item?.id}>
-                                {item?.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                        <FormHelperText>{provinceError}</FormHelperText>
-                      </FormControl>
-                    </Grid>
-                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
-                      <FormControl
-                        required
-                        fullWidth
-                        error={Boolean(cityError)}
-                        disabled={!province}
-                      >
-                        <InputLabel id="city-label">شهر</InputLabel>
-                        {citiesLoading ? (
-                          <Select value="">
-                            <MenuItem>
-                              <CircularProgress />
-                            </MenuItem>
-                          </Select>
-                        ) : (
-                          <Select
-                            labelId="city-label"
-                            value={cities && city ? city : ""}
-                            label="شهر"
-                            onChange={handleCityChange}
-                          >
-                            {cities?.map((item, index) => (
-                              <MenuItem key={index} value={item?.id}>
-                                {item?.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        )}
-                        <FormHelperText sx={{ textAlign: "justify" }}>
-                          {cityError
-                            ? cityError
-                            : "چنانچه شهر مورد نظر در لیست نباشد آن را در بخش آدرس بنویسید"}
-                        </FormHelperText>
-                      </FormControl>
-                    </Grid>
-                  </>
-                )}
-                <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
+                <Grid
+                  size={{
+                    xs: 12,
+                    sm: 6,
+                  }}
+                >
                   <TextField
-                    value={address ?? ""}
-                    type="text"
-                    onChange={handleAddressChange}
+                    value={lastName}
+                    onChange={handleLastNameChange}
                     required
-                    autoComplete="off"
                     fullWidth
-                    label="آدرس"
-                    placeholder="آدرس را وارد کنید"
-                    variant="outlined"
-                    inputProps={{
-                      min: 0,
-                      style: { textAlign: "center" },
-                    }}
-                    error={Boolean(addressError)}
-                    helperText={addressError}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
-                  <TextField
-                    value={zipCode ?? ""}
-                    type="text"
-                    onChange={handleZipCodeChange}
-                    required
+                    label="نام خانوادگی"
+                    placeholder="نام خانوادگی را وارد کنید"
+                    error={Boolean(lastNameError)}
+                    helperText={lastNameError}
                     autoComplete="off"
-                    fullWidth
-                    label="کد پستی"
-                    placeholder="کد پستی را وارد کنید"
-                    variant="outlined"
-                    inputProps={{
-                      min: 0,
-                      style: { textAlign: "center" },
-                      maxLength: 10,
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <BadgeOutlined fontSize="small" />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
-                    error={Boolean(zipCodeError)}
-                    helperText={zipCodeError}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
-                  <TextField
-                    fullWidth
-                    variant="outlined"
-                    type="text"
-                    value={biography ?? ""}
-                    onChange={handleBiographyChange}
-                    autoComplete="off"
-                    label="زندگی‌نامه"
-                    multiline
-                    rows={9}
-                    inputProps={{
-                      style: { textAlign: "justify" },
-                      maxLength: 1000,
-                    }}
-                    error={Boolean(biographyError)}
-                    helperText={
-                      biographyError
-                        ? biographyError
-                        : `${biography?.length ?? 0}/1000`
-                    }
+                    sx={inputSx}
                   />
                 </Grid>
               </Grid>
             </CardContent>
-            <CardActions
+          </Card>
+
+          {/* =================================================
+              Location
+          ================================================== */}
+
+          <Card
+            sx={{
+              ...softCardSx,
+              mb: 3,
+            }}
+          >
+            <CardContent
               sx={{
-                justifyContent: "flex-end",
+                p: {
+                  xs: 2.5,
+                  sm: 3,
+                  md: 3.5,
+                },
               }}
             >
-              <Button
-                variant="outlined"
-                size="large"
-                loadingPosition="start"
-                loading={!loadingUpdateButton}
-                disabled={
-                  !firstName ||
-                  !lastName ||
-                  (user?.country_id === 100 && (!province || !city)) ||
-                  !address ||
-                  !zipCode
-                }
-                startIcon={<SaveOutlined />}
-                onClick={handleUpdate}
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{ mb: 3, alignItems: "center" }}
               >
-                ثبت
-              </Button>
-            </CardActions>
+                <Box sx={sectionIconSx}>
+                  <LocationOnOutlined />
+                </Box>
+
+                <Box>
+                  <Typography
+                    sx={{
+                      fontWeight: 800,
+                      fontSize: "1.05rem",
+                    }}
+                  >
+                    اطلاعات محل سکونت
+                  </Typography>
+
+                  <Typography variant="caption" color="text.secondary">
+                    اطلاعات محل سکونت خود را مشخص کنید.
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Grid container spacing={2.5}>
+                {/* Province */}
+
+                <Grid
+                  size={{
+                    xs: 12,
+                    sm: 6,
+                  }}
+                >
+                  <FormControl
+                    required
+                    fullWidth
+                    error={Boolean(provinceError)}
+                  >
+                    <InputLabel id="province-label">استان</InputLabel>
+
+                    {allProvinces?.loading ? (
+                      <Select
+                        value=""
+                        label="استان"
+                        disabled
+                        sx={{
+                          borderRadius: 2.5,
+                        }}
+                      >
+                        <MenuItem value="">
+                          <CircularProgress size={20} />
+                        </MenuItem>
+                      </Select>
+                    ) : (
+                      <Select
+                        labelId="province-label"
+                        value={province || ""}
+                        label="استان"
+                        onChange={handleProvinceChange}
+                        sx={{
+                          borderRadius: 2.5,
+                        }}
+                      >
+                        {allProvinces?.data?.map((item) => (
+                          <MenuItem key={item.id} value={item.id}>
+                            {item.name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    )}
+
+                    <FormHelperText>{provinceError}</FormHelperText>
+                  </FormControl>
+                </Grid>
+
+                {/* City */}
+
+                <Grid
+                  size={{
+                    xs: 12,
+                    sm: 6,
+                  }}
+                >
+                  <FormControl
+                    required
+                    fullWidth
+                    disabled={!province}
+                    error={Boolean(cityError)}
+                  >
+                    <InputLabel id="city-label">شهر</InputLabel>
+
+                    {citiesLoading ? (
+                      <Select
+                        value=""
+                        label="شهر"
+                        disabled
+                        sx={{
+                          borderRadius: 2.5,
+                        }}
+                      >
+                        <MenuItem value="">
+                          <CircularProgress size={20} />
+                        </MenuItem>
+                      </Select>
+                    ) : (
+                      <Select
+                        labelId="city-label"
+                        value={city || ""}
+                        label="شهر"
+                        onChange={handleCityChange}
+                        sx={{
+                          borderRadius: 2.5,
+                        }}
+                      >
+                        {cities?.map((item) => (
+                          <MenuItem key={item.id} value={item.id}>
+                            {item.name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    )}
+
+                    <FormHelperText
+                      sx={{
+                        lineHeight: 1.8,
+                      }}
+                    >
+                      {cityError ||
+                        "چنانچه شهر مورد نظر در لیست نباشد، آن را در بخش آدرس بنویسید."}
+                    </FormHelperText>
+                  </FormControl>
+                </Grid>
+
+                {/* Address */}
+
+                <Grid
+                  size={{
+                    xs: 12,
+                    md: 8,
+                  }}
+                >
+                  <TextField
+                    value={address}
+                    onChange={handleAddressChange}
+                    required
+                    fullWidth
+                    label="آدرس"
+                    placeholder="آدرس کامل محل سکونت را وارد کنید"
+                    error={Boolean(addressError)}
+                    helperText={addressError}
+                    autoComplete="off"
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment
+                            position="start"
+                            sx={{
+                              alignSelf: "flex-start",
+                              mt: 1.5,
+                            }}
+                          >
+                            <HomeOutlined fontSize="small" />
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                    sx={inputSx}
+                  />
+                </Grid>
+
+                {/* Zip Code */}
+
+                <Grid
+                  size={{
+                    xs: 12,
+                    md: 4,
+                  }}
+                >
+                  <TextField
+                    value={zipCode}
+                    onChange={handleZipCodeChange}
+                    required
+                    fullWidth
+                    label="کد پستی"
+                    placeholder="10 رقمی"
+                    error={Boolean(zipCodeError)}
+                    helperText={zipCodeError}
+                    autoComplete="off"
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <MarkunreadMailboxOutlined fontSize="small" />
+                          </InputAdornment>
+                        ),
+                      },
+                      htmlInput: {
+                        maxLength: 10,
+                        inputMode: "numeric",
+                      },
+                    }}
+                    sx={inputSx}
+                  />
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          {/* =================================================
+              Save Card
+          ================================================== */}
+
+          <Card
+            sx={{
+              ...softCardSx,
+
+              backgroundColor: "background.paper",
+            }}
+          >
+            <CardContent
+              sx={{
+                p: {
+                  xs: 2.5,
+                  sm: 3,
+                },
+              }}
+            >
+              <Stack
+                direction={{
+                  xs: "column",
+                  sm: "row",
+                }}
+                spacing={2}
+                sx={{
+                  alignItems: {
+                    xs: "stretch",
+                    sm: "center",
+                  },
+                  justifyContent: "space-between",
+                }}
+              >
+                <Box>
+                  <Typography
+                    sx={{
+                      fontWeight: 800,
+                      mb: 0.5,
+                    }}
+                  >
+                    ذخیره تغییرات
+                  </Typography>
+
+                  <Typography variant="body2" color="text.secondary">
+                    اطلاعات وارد شده را ذخیره کنید.
+                  </Typography>
+                </Box>
+
+                <Button
+                  variant="contained"
+                  size="large"
+                  loadingPosition="start"
+                  loading={!loadingUpdateButton}
+                  disabled={
+                    !firstName ||
+                    !lastName ||
+                    !province ||
+                    !city ||
+                    !address ||
+                    !zipCode
+                  }
+                  startIcon={<SaveOutlined />}
+                  onClick={handleUpdate}
+                  sx={{
+                    minWidth: {
+                      xs: "100%",
+                      sm: 180,
+                    },
+
+                    borderRadius: 2.5,
+                    py: 1.3,
+
+                    fontWeight: 800,
+
+                    boxShadow: "0 8px 20px rgba(0,0,0,.10)",
+
+                    "&:hover": {
+                      boxShadow: "0 10px 25px rgba(0,0,0,.15)",
+                    },
+                  }}
+                >
+                  ذخیره تغییرات
+                </Button>
+              </Stack>
+            </CardContent>
           </Card>
         </Grid>
       </Grid>
-    </>
+
+      {/* =====================================================
+          Cropper Dialog
+      ====================================================== */}
+
+      <Dialog
+        open={cropOpen}
+        onClose={handleCloseCropper}
+        fullWidth
+        maxWidth="sm"
+        PaperProps={{
+          sx: {
+            borderRadius: 4,
+            overflow: "hidden",
+            direction: "rtl",
+          },
+        }}
+      >
+        <DialogTitle
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            fontWeight: 800,
+          }}
+        >
+          ویرایش تصویر پروفایل
+          <IconButton
+            onClick={handleCloseCropper}
+            disabled={!loadingProfileButton}
+          >
+            <Close />
+          </IconButton>
+        </DialogTitle>
+
+        <DialogContent
+          sx={{
+            p: 0,
+            bgcolor: "background.default",
+          }}
+        >
+          <Box
+            sx={{
+              position: "relative",
+              width: "100%",
+
+              height: {
+                xs: 340,
+                sm: 450,
+              },
+
+              bgcolor: "common.black",
+            }}
+          >
+            {preview && (
+              <Cropper
+                image={preview}
+                crop={crop}
+                zoom={zoom}
+                aspect={1}
+                cropShape="round"
+                showGrid={false}
+                onCropChange={setCrop}
+                onZoomChange={setZoom}
+                onCropComplete={onCropComplete}
+                objectFit="horizontal-cover"
+              />
+            )}
+          </Box>
+        </DialogContent>
+
+        <DialogActions
+          sx={{
+            p: 2.5,
+            flexDirection: "column",
+            alignItems: "stretch",
+            gap: 2,
+          }}
+        >
+          {/* Zoom */}
+
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{ px: 1, alignItems: "center" }}
+          >
+            <ZoomOutOutlined fontSize="small" />
+
+            <Box sx={{ flex: 1 }}>
+              <input
+                type="range"
+                min={1}
+                max={3}
+                step={0.1}
+                value={zoom}
+                onChange={(e) => setZoom(Number(e.target.value))}
+                style={{
+                  width: "100%",
+                  cursor: "pointer",
+                }}
+              />
+            </Box>
+
+            <ZoomInOutlined fontSize="small" />
+          </Stack>
+
+          <Stack
+            direction={{
+              xs: "column",
+              sm: "row",
+            }}
+            spacing={1.5}
+          >
+            <Button
+              variant="contained"
+              fullWidth
+              loadingPosition="start"
+              loading={!loadingProfileButton}
+              disabled={!preview || !croppedAreaPixels}
+              startIcon={<CheckCircleOutlined />}
+              onClick={handleProfile}
+              sx={{
+                borderRadius: 2.5,
+                py: 1.25,
+                fontWeight: 800,
+              }}
+            >
+              ذخیره تصویر
+            </Button>
+
+            <Button
+              variant="outlined"
+              fullWidth
+              disabled={!loadingProfileButton}
+              startIcon={<Close />}
+              onClick={handleCloseCropper}
+              sx={{
+                borderRadius: 2.5,
+                py: 1.25,
+                fontWeight: 700,
+              }}
+            >
+              انصراف
+            </Button>
+          </Stack>
+
+          <Box sx={{ width: "100%" }}>
+            <UploadProgressBar />
+          </Box>
+        </DialogActions>
+      </Dialog>
+    </Box>
   );
 };
 

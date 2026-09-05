@@ -203,8 +203,10 @@ const Home = () => {
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ mb: 1 }}
+              sx={{
+                mb: 1,
+                alignItems: "center",
+              }}
             >
               <Typography
                 sx={{
@@ -251,8 +253,10 @@ const Home = () => {
 
             <Stack
               direction="row"
-              justifyContent="space-between"
-              sx={{ mt: 1 }}
+              sx={{
+                mt: 1,
+                justifyContent: "space-between",
+              }}
             >
               <Typography
                 sx={{
@@ -575,7 +579,11 @@ function PlanCard({ plan, yearly, current }) {
         {/* Price */}
         {price ? (
           <Box sx={{ mb: 2.5 }}>
-            <Stack direction="row" alignItems="baseline" spacing={0.7}>
+            <Stack
+              direction="row"
+              spacing={0.7}
+              sx={{ alignItems: "baseline" }}
+            >
               <Typography
                 sx={{
                   fontSize: {
@@ -686,7 +694,9 @@ function PlanCard({ plan, yearly, current }) {
               key={index}
               direction="row"
               spacing={1}
-              alignItems="flex-start"
+              sx={{
+                alignItems: "flex-start",
+              }}
             >
               <CheckRounded
                 sx={{
@@ -781,7 +791,7 @@ function Stat({ icon, title, value }) {
         p: 1,
       }}
     >
-      <Stack direction="row" spacing={0.7} alignItems="center">
+      <Stack direction="row" spacing={0.7} sx={{ alignItems: "center" }}>
         <Box
           sx={{
             color: "primary.main",

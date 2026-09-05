@@ -6,7 +6,7 @@ import {
   Typography,
   TextField,
   Stack,
-  Grid
+  Grid,
 } from "@mui/material";
 import { DoneAll } from "@mui/icons-material";
 
@@ -43,7 +43,11 @@ const ShowContact = () => {
             variant="outlined"
             type="text"
             value={contact?.contact?.full_name ?? ""}
-            inputProps={{ readOnly: true }}
+            slotProps={{
+              htmlInput: {
+                readOnly: true,
+              },
+            }}
           />
         </Grid>
         <Grid size={{ xs: 6, sm: 6, md: 6, lg: 6, xl: 6 }}>
@@ -63,7 +67,11 @@ const ShowContact = () => {
             variant="outlined"
             type="text"
             value={contact?.contact?.email ?? ""}
-            inputProps={{ readOnly: true }}
+            slotProps={{
+              htmlInput: {
+                readOnly: true,
+              },
+            }}
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
@@ -83,7 +91,11 @@ const ShowContact = () => {
             variant="outlined"
             type="text"
             value={contact?.contact?.subject ?? ""}
-            inputProps={{ readOnly: true }}
+            slotProps={{
+              htmlInput: {
+                readOnly: true,
+              },
+            }}
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
@@ -106,7 +118,12 @@ const ShowContact = () => {
             multiline
             rows={6}
             sx={{ mb: "20px" }}
-            inputProps={{ style: { textAlign: "justify" }, readOnly: true }}
+            slotProps={{
+              htmlInput: {
+                readOnly: true,
+                textAlign: "justify",
+              },
+            }}
           />
         </Grid>
       </Grid>

@@ -46,8 +46,6 @@ const Login = () => {
   const navigate = useNavigate();
   const theme = useTheme();
 
-  const countryId = 100;
-
   const [showPassword, setShowPassword] = useState(false);
 
   const [remember, setRemember] = useState(
@@ -82,7 +80,7 @@ const Login = () => {
     setLoadingLoginButton(false);
 
     try {
-      await login(countryId, username, password, remember);
+      await login(username, password, remember);
 
       localStorage.setItem("remember", remember);
     } catch (ex) {
@@ -423,12 +421,14 @@ const Login = () => {
                           </Typography>
                         </InputAdornment>
                       }
-                      inputProps={{
-                        maxLength: 10,
-                        inputMode: "numeric",
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
+                      slotProps={{
+                        htmlInput: {
+                          maxLength: 10,
+                          inputMode: "numeric",
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
                         },
                       }}
                     />
@@ -487,10 +487,12 @@ const Login = () => {
                           </IconButton>
                         </InputAdornment>
                       }
-                      inputProps={{
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
+                      slotProps={{
+                        htmlInput: {
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
                         },
                       }}
                     />
@@ -629,11 +631,11 @@ const Login = () => {
               >
                 <Stack
                   direction="row"
-                  justifyContent="center"
-                  alignItems="center"
                   spacing={0.7}
                   sx={{
                     mt: 3,
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <Typography variant="body2" color="text.secondary">

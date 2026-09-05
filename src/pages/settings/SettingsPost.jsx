@@ -251,12 +251,14 @@ const SettingsPost = () => {
                 label="لوگو"
                 onChange={handleLogoChange}
                 accept="image/*"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <CloudUpload />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <CloudUpload />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 error={Boolean(logoError)}
                 helperText={logoError ? logoError : "1280px × 550px"}
@@ -269,12 +271,14 @@ const SettingsPost = () => {
                 label="آیکن محبوب"
                 onChange={handleFaviconChange}
                 accept="image/*"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <CloudUpload />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <CloudUpload />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 error={Boolean(faviconError)}
                 helperText={faviconError ? faviconError : "51px × 51px"}
@@ -287,17 +291,17 @@ const SettingsPost = () => {
                 label="تصویر ویدیو"
                 onChange={handleVideoCoverChange}
                 accept="image/*"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <CloudUpload />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <CloudUpload />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 error={Boolean(videoCoverError)}
-                helperText={
-                  videoCoverError ? videoCoverError : "810px × 450px"
-                }
+                helperText={videoCoverError ? videoCoverError : "810px × 450px"}
               />
             </Grid>
             <Grid size={{ xs: 12, sm: 12, md: 6, lg: 3, xl: 3 }}>
@@ -307,12 +311,14 @@ const SettingsPost = () => {
                 label="آدرس ویدیو"
                 onChange={handleVideoUrlChange}
                 accept="video/mp4,video/x-m4v,video/*"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <CloudUpload />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <CloudUpload />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 error={Boolean(videoUrlError)}
                 helperText={videoUrlError}
@@ -325,12 +331,14 @@ const SettingsPost = () => {
                 label="تصویر پشت زمینه"
                 onChange={handleMainBackgroundChange}
                 accept="image/*"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <CloudUpload />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <CloudUpload />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
                 error={Boolean(mainBackgroundError)}
                 helperText={
@@ -347,7 +355,11 @@ const SettingsPost = () => {
                 onChange={handleSloganChange}
                 autoComplete="off"
                 label="شعار"
-                inputProps={{ maxLength: 150 }}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 150,
+                  },
+                }}
                 error={Boolean(sloganError)}
                 helperText={
                   sloganError ? sloganError : `${slogan?.length ?? 0}/150`
@@ -363,9 +375,11 @@ const SettingsPost = () => {
                 onChange={handleInstagramChange}
                 autoComplete="off"
                 label="اینستاگرام"
-                inputProps={{
-                  maxLength: 50,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 50,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(instagramError)}
                 helperText={instagramError}
@@ -380,9 +394,11 @@ const SettingsPost = () => {
                 onChange={handleLinkedinChange}
                 autoComplete="off"
                 label="لینکدین"
-                inputProps={{
-                  maxLength: 50,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 50,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(linkedinError)}
                 helperText={linkedinError}
@@ -397,12 +413,14 @@ const SettingsPost = () => {
                 onChange={handleAddressChange}
                 autoComplete="off"
                 label="آدرس"
-                inputProps={{ maxLength: 400 }}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 400,
+                  },
+                }}
                 error={Boolean(addressError)}
                 helperText={
-                  addressError
-                    ? addressError
-                    : `${address?.length ?? 0}/400`
+                  addressError ? addressError : `${address?.length ?? 0}/400`
                 }
               />
             </Grid>
@@ -415,9 +433,11 @@ const SettingsPost = () => {
                 onChange={handleGoogleMapEmbedCodeChange}
                 autoComplete="off"
                 label="گوگل مپ"
-                inputProps={{
-                  maxLength: 1000,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 1000,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(googleMapEmbedCodeError)}
                 helperText={googleMapEmbedCodeError}
@@ -432,9 +452,11 @@ const SettingsPost = () => {
                 onChange={handlePhone1Change}
                 autoComplete="off"
                 label="همراه (فوتر)"
-                inputProps={{
-                  maxLength: 20,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 20,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(phone1Error)}
                 helperText={phone1Error}
@@ -449,9 +471,11 @@ const SettingsPost = () => {
                 onChange={handlePhone2Change}
                 autoComplete="off"
                 label="همراه (تماس با ما)"
-                inputProps={{
-                  maxLength: 20,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 20,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(phone2Error)}
                 helperText={phone2Error}
@@ -466,9 +490,11 @@ const SettingsPost = () => {
                 onChange={handleTelChange}
                 autoComplete="off"
                 label="تلفن"
-                inputProps={{
-                  maxLength: 20,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 20,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(telError)}
                 helperText={telError}
@@ -483,9 +509,11 @@ const SettingsPost = () => {
                 onChange={handleEmail1Change}
                 autoComplete="off"
                 label="ایمیل 1"
-                inputProps={{
-                  maxLength: 50,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 50,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(email1Error)}
                 helperText={email1Error}
@@ -500,9 +528,11 @@ const SettingsPost = () => {
                 onChange={handleEmail2Change}
                 autoComplete="off"
                 label="ایمیل 2"
-                inputProps={{
-                  maxLength: 50,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 50,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(email2Error)}
                 helperText={email2Error}
@@ -517,9 +547,11 @@ const SettingsPost = () => {
                 onChange={handleContactRowsChange}
                 autoComplete="off"
                 label="نمایش تعداد سطرهای تماس با ما"
-                inputProps={{
-                  maxLength: 5,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 5,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(contactRowsError)}
                 helperText={contactRowsError}
@@ -534,9 +566,11 @@ const SettingsPost = () => {
                 onChange={handleUserRowsChange}
                 autoComplete="off"
                 label="نمایش تعداد سطر کاربران"
-                inputProps={{
-                  maxLength: 5,
-                  style: { direction: "ltr", textAlign: "left" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 5,
+                    style: { direction: "ltr", textAlign: "left" },
+                  },
                 }}
                 error={Boolean(userRowsError)}
                 helperText={userRowsError}

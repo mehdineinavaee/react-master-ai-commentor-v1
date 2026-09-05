@@ -211,11 +211,6 @@ const TemporaryCode = () => {
 
         return;
       }
-
-      handleOpenSnackbar({
-        severity: "error",
-        message: "چیزی اشتباه پیش رفت!",
-      });
     } catch (ex) {
       if (ex.response?.status === 404) {
         handleOpenSnackbar({
@@ -588,7 +583,7 @@ const TemporaryCode = () => {
 
                         fontFamily: "inherit",
 
-                        color:"primary.main",
+                        color: "primary.main",
 
                         transition: "opacity 0.2s ease",
 
@@ -677,10 +672,12 @@ const TemporaryCode = () => {
                             </IconButton>
                           </InputAdornment>
                         }
-                        inputProps={{
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
+                        slotProps={{
+                          htmlInput: {
+                            style: {
+                              direction: "ltr",
+                              textAlign: "center",
+                            },
                           },
                         }}
                       />
@@ -744,10 +741,12 @@ const TemporaryCode = () => {
                           </IconButton>
                         </InputAdornment>
                       }
-                      inputProps={{
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
+                      slotProps={{
+                        htmlInput: {
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
                         },
                       }}
                     />

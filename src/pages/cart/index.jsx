@@ -469,7 +469,7 @@ const PaymentSummary = ({
     >
       <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
         {/* Header */}
-        <Stack direction="row" spacing={1} alignItems="center" mb={2}>
+        <Stack direction="row" spacing={1} mb={2} sx={{ alignItems: "center" }}>
           <Avatar
             variant="rounded"
             sx={{
@@ -758,13 +758,15 @@ const Cart = () => {
           xs: "column",
           sm: "row",
         }}
-        alignItems={{
-          xs: "flex-start",
-          sm: "center",
-        }}
-        justifyContent="space-between"
         spacing={1}
         mb={3}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: {
+            xs: "flex-start",
+            sm: "center",
+          },
+        }}
       >
         {hasItems && (
           <Chip
@@ -783,7 +785,9 @@ const Cart = () => {
           xs: 2,
           md: 3,
         }}
-        alignItems="flex-start"
+        sx={{
+          alignItems: "flex-start",
+        }}
       >
         {/* Cart */}
         <Grid

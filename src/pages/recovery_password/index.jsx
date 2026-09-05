@@ -405,12 +405,14 @@ const RecoveryPassword = () => {
                           </Typography>
                         </InputAdornment>
                       }
-                      inputProps={{
-                        maxLength: 10,
-                        inputMode: "numeric",
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
+                      slotProps={{
+                        htmlInput: {
+                          maxLength: 10,
+                          inputMode: "numeric",
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
                         },
                       }}
                     />

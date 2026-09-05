@@ -40,7 +40,7 @@ const CreateRoles = () => {
     // handlers
     handleRoleNameChange,
     handleRoleKeyChange,
-    handleRolePriorityChange
+    handleRolePriorityChange,
   } = useRoles();
 
   const handleStore = async () => {
@@ -58,7 +58,7 @@ const CreateRoles = () => {
       if (response?.status >= 200 && response?.status <= 206) {
         getRoles();
         handleOpenSnackbar({
-          message: "نقش با موفقیت ثبت شد"
+          message: "نقش با موفقیت ثبت شد",
         });
         handleCloseDialog();
       }
@@ -75,7 +75,7 @@ const CreateRoles = () => {
       if (ex.response?.data?.errors?.popup) {
         handleOpenSnackbar({
           severity: "error",
-          message: ex.response.data.errors.popup[0]
+          message: ex.response.data.errors.popup[0],
         });
       }
     } finally {
@@ -99,9 +99,14 @@ const CreateRoles = () => {
                   autoComplete="off"
                   label="نام نقش"
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "center" },
-                    maxLength: 100,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "rtl",
+                        textAlign: "center",
+                      },
+                      maxLength: 100,
+                    },
                   }}
                   error={Boolean(roleNameError)}
                   helperText={roleNameError}
@@ -117,9 +122,14 @@ const CreateRoles = () => {
                   autoComplete="off"
                   label="شناسه نقش"
                   required
-                  inputProps={{
-                    style: { direction: "ltr", textAlign: "center" },
-                    maxLength: 100,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "ltr",
+                        textAlign: "center",
+                      },
+                      maxLength: 100,
+                    },
                   }}
                   error={Boolean(roleKeyError)}
                   helperText={roleKeyError}
@@ -135,9 +145,14 @@ const CreateRoles = () => {
                   autoComplete="off"
                   label="اولویت نقش"
                   required
-                  inputProps={{
-                    style: { direction: "ltr", textAlign: "center" },
-                    maxLength: 2,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "ltr",
+                        textAlign: "center",
+                      },
+                      maxLength: 2,
+                    },
                   }}
                   error={Boolean(rolePriorityError)}
                   helperText={rolePriorityError}

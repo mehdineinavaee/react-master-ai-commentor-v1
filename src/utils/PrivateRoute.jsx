@@ -19,6 +19,7 @@ const PrivateRoute = () => {
 
   // هیچ مجوز خاصی نمی‌خواد، فقط کافی است کاربر لاگین باشد
   const staticAllowedPaths = [
+    "/dashboard",
     "/profile",
     "/profile/password"
   ];

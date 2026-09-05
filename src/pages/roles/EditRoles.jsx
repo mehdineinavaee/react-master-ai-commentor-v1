@@ -43,7 +43,7 @@ const EditRoles = (props) => {
     // handlers
     handleRoleNameChange,
     handleRoleKeyChange,
-    handleRolePriorityChange
+    handleRolePriorityChange,
   } = useRoles();
 
   useEffect(() => {
@@ -68,7 +68,7 @@ const EditRoles = (props) => {
         handleOpenSnackbar({
           severity: "warning",
           // message: "شناسه نقش یافت نشد"
-          message: role_id_not_found
+          message: role_id_not_found,
         });
         return;
       }
@@ -76,7 +76,7 @@ const EditRoles = (props) => {
       const obj = {
         role_name: roleName,
         role_key: roleKey,
-        priority: rolePriority
+        priority: rolePriority,
       };
 
       const response = await putMethod(`/roles/${props?.params.id}`, obj);
@@ -84,7 +84,7 @@ const EditRoles = (props) => {
       if (response?.status >= 200 && response?.status <= 206) {
         getRoles();
         handleOpenSnackbar({
-          message: "نقش با موفقیت ویرایش شد"
+          message: "نقش با موفقیت ویرایش شد",
         });
         handleCloseDialog();
       }
@@ -119,9 +119,11 @@ const EditRoles = (props) => {
                   autoComplete="off"
                   label="نام نقش"
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "center" },
-                    maxLength: 100,
+                  slotProps={{
+                    htmlInput: {
+                      style: { direction: "rtl", textAlign: "center" },
+                      maxLength: 100,
+                    },
                   }}
                   error={Boolean(roleNameError)}
                   helperText={roleNameError}
@@ -137,9 +139,11 @@ const EditRoles = (props) => {
                   autoComplete="off"
                   label="شناسه نقش"
                   required
-                  inputProps={{
-                    style: { direction: "ltr", textAlign: "center" },
-                    maxLength: 100,
+                  slotProps={{
+                    htmlInput: {
+                      style: { direction: "ltr", textAlign: "center" },
+                      maxLength: 100,
+                    },
                   }}
                   error={Boolean(roleKeyError)}
                   helperText={roleKeyError}
@@ -155,9 +159,11 @@ const EditRoles = (props) => {
                   autoComplete="off"
                   label="اولویت نقش"
                   required
-                  inputProps={{
-                    style: { direction: "ltr", textAlign: "center" },
-                    maxLength: 2,
+                  slotProps={{
+                    htmlInput: {
+                      style: { direction: "ltr", textAlign: "center" },
+                      maxLength: 2,
+                    },
                   }}
                   error={Boolean(rolePriorityError)}
                   helperText={rolePriorityError}

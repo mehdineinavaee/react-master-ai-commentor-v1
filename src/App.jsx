@@ -10,9 +10,10 @@ import BackToTop from "./components/BackToTop";
 import SnackBarComponent from "./components/SnackBarComponent";
 import { createEmotionCache } from "./config/emotionCache";
 
+const cache = createEmotionCache("rtl");
+
 function App() {
   const { user } = useContext(AuthContext);
-  const cache = createEmotionCache("rtl");
 
   return (
     <CacheProvider value={cache}>

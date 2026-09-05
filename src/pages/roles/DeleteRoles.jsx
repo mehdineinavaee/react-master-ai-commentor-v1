@@ -114,9 +114,11 @@ const DeleteRoles = (props) => {
                         variant="outlined"
                         type="text"
                         value={props?.params?.role_name ?? ""}
-                        inputProps={{
-                          style: { direction: "rtl", textAlign: "center" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            style: { direction: "rtl", textAlign: "center" },
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
@@ -137,9 +139,11 @@ const DeleteRoles = (props) => {
                         variant="outlined"
                         type="text"
                         value={props?.params?.role_key ?? ""}
-                        inputProps={{
-                          style: { direction: "ltr", textAlign: "center" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            style: { direction: "ltr", textAlign: "center" },
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
@@ -160,9 +164,11 @@ const DeleteRoles = (props) => {
                         variant="outlined"
                         type="text"
                         value={props?.params?.priority ?? ""}
-                        inputProps={{
-                          style: { direction: "ltr", textAlign: "center" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            style: { direction: "ltr", textAlign: "center" },
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>

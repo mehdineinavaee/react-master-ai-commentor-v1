@@ -26,6 +26,17 @@ export const MenuContextProvider = ({ children }) => {
   const pages = [
     {
       id: 1,
+      isPublic: false,
+      onlyWhenLoggedIn: true,
+      permissionKey: "",
+      icon: <DashboardOutlined fontSize="small" />,
+      badge: "",
+      title: "داشبورد",
+      path: "dashboard",
+      children: [],
+    },
+    {
+      id: 2,
       isPublic: true,
       permissionKey: "",
       icon: <GavelOutlined fontSize="small" />,
@@ -35,7 +46,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 2,
+      id: 3,
       isPublic: true,
       onlyWhenLoggedOut: true,
       permissionKey: "",
@@ -46,7 +57,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 3,
+      id: 4,
       isPublic: true,
       permissionKey: "",
       icon: <ShoppingCartOutlined fontSize="small" />,
@@ -56,7 +67,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 4,
+      id: 5,
       isPublic: false,
       permissionKey: "users.manage",
       icon: <GroupOutlined fontSize="small" />,
@@ -66,7 +77,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 5,
+      id: 6,
       isPublic: false,
       permissionKey: "contact.manage",
       icon: <InfoRounded fontSize="small" />,
@@ -76,7 +87,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 6,
+      id: 7,
       isPublic: false,
       permissionKey: "faqs.manage",
       icon: <HelpOutlineOutlined fontSize="small" />,
@@ -86,7 +97,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 7,
+      id: 8,
       isPublic: false,
       permissionKey: "privacies.manage",
       icon: <GavelOutlined fontSize="small" />,
@@ -96,7 +107,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 8,
+      id: 9,
       isPublic: false,
       permissionKey: "settings.manage",
       icon: <SettingsRounded fontSize="small" />,
@@ -106,7 +117,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 9,
+      id: 10,
       isPublic: false,
       permissionKey: "roles.manage",
       icon: <SecurityOutlined fontSize="small" />,
@@ -116,7 +127,7 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
     {
-      id: 10,
+      id: 11,
       isPublic: true,
       permissionKey: null,
       icon: <Instagram fontSize="small" />,
@@ -125,7 +136,7 @@ export const MenuContextProvider = ({ children }) => {
       path: null,
       children: [
         {
-          id: 10.1,
+          id: 11.1,
           isPublic: true,
           permissionKey: "instagram.triggers.manage",
           icon: <GavelOutlined fontSize="small" />,
@@ -135,7 +146,7 @@ export const MenuContextProvider = ({ children }) => {
           children: [],
         },
         {
-          id: 10.2,
+          id: 11.2,
           isPublic: true,
           permissionKey: "instagram.dm_flow.manage",
           icon: <DashboardOutlined fontSize="small" />,
@@ -145,7 +156,7 @@ export const MenuContextProvider = ({ children }) => {
           children: [],
         },
         {
-          id: 10.3,
+          id: 11.3,
           isPublic: true,
           permissionKey: "instagram.conversations.read",
           icon: <TextsmsOutlined fontSize="small" />,
@@ -153,7 +164,7 @@ export const MenuContextProvider = ({ children }) => {
           title: "تنظیمات",
           path: "/settings",
           children: [],
-        }
+        },
       ],
     },
   ];

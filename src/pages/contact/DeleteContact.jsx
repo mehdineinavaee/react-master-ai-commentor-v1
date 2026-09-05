@@ -109,13 +109,16 @@ const DeleteContact = (props) => {
                           نام و نام خانوادگی:
                         </Typography>
                       </Stack>
+
                       <TextField
                         fullWidth
                         variant="outlined"
                         type="text"
                         value={props?.params?.full_name ?? ""}
-                        inputProps={{
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
@@ -136,8 +139,10 @@ const DeleteContact = (props) => {
                         variant="outlined"
                         type="text"
                         value={props?.params?.email ?? ""}
-                        inputProps={{
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
@@ -158,8 +163,10 @@ const DeleteContact = (props) => {
                         variant="outlined"
                         type="text"
                         value={props?.params?.subject ?? ""}
-                        inputProps={{
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>

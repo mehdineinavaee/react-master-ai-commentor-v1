@@ -128,14 +128,6 @@ const ShowUserInfo = () => {
               <UserInfo title="آدرس:" value={user?.user?.address} />
               <UserInfo title="کد پستی:" value={user?.user?.zip_code} />
               <UserInfo title="نام کاربری:" value={user?.user?.username} />
-              <UserInfo
-                title={username_value}
-                value={
-                  user?.user?.country?.iso_code && user?.user?.username
-                    ? `+${user?.user.country.iso_code}${user?.user.username}`
-                    : null
-                }
-              />
             </Stack>
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>

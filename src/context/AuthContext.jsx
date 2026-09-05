@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useSnackbarContext } from "./SnackbarContext";
 
-const baseURL = '/api/v1';
+const baseURL = "/api/v1";
 const accessTokenKey = "access_token";
 const refreshTokenKey = "refresh_token";
 
@@ -15,16 +15,17 @@ export default AuthContext;
 export const AuthContextProvider = ({ children }) => {
   const navigate = useNavigate();
   const { handleOpenSnackbar } = useSnackbarContext();
-  const [loading, setLoading] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [isSendingCode, setIsSendingCode] = useState(false);
   const [accessToken, setAccessToken] = useState(() =>
     localStorage.getItem(accessTokenKey)
       ? localStorage.getItem(accessTokenKey)
-      : null
+      : null,
   );
   const [refreshToken, setRefreshToken] = useState(() =>
     localStorage.getItem(refreshTokenKey)
       ? localStorage.getItem(refreshTokenKey)
-      : null
+      : null,
   );
   const [user, setUser] = useState(null);
   const [userRoles, setUserRoles] = useState(null);
@@ -33,14 +34,18 @@ export const AuthContextProvider = ({ children }) => {
 
   useEffect(() => {
     const init = async () => {
-      if (accessToken) {
-        await me();
-      } else {
-        setLoading(true);
+      if (!accessToken) {
         setUser(null);
         setUserRoles(null);
         setCurrentRole(null);
-        setLoading(false);
+        setAuthLoading(false);
+        return;
+      }
+
+      try {
+        await me();
+      } finally {
+        setAuthLoading(false);
       }
     };
 
@@ -48,7 +53,11 @@ export const AuthContextProvider = ({ children }) => {
   }, [accessToken]);
 
   const newActiveCode = async (username = null) => {
+    if (isSendingCode) return;
+
     try {
+      setIsSendingCode(true);
+
       const obj = {
         username: username,
       };
@@ -59,13 +68,16 @@ export const AuthContextProvider = ({ children }) => {
       if (data?.status === 200) {
         handleOpenSnackbar({ message: data.message });
         setSeconds(60);
-      } else {
-        alert("چیزی اشتباه پیش رفت!");
       }
     } catch (ex) {
       if (ex.response?.data?.errors?.popup) {
-        handleOpenSnackbar({ severity: "error", message: ex.response.data.errors.popup[0] });
+        handleOpenSnackbar({
+          severity: "error",
+          message: ex.response.data.errors.popup[0],
+        });
       }
+    } finally {
+      setIsSendingCode(false);
     }
   };
 
@@ -81,21 +93,18 @@ export const AuthContextProvider = ({ children }) => {
       if (data?.status === 200) {
         handleOpenSnackbar({ message: data.message });
         setSeconds(60);
-      } else {
-        alert("چیزی اشتباه پیش رفت!");
       }
     } catch (ex) {
       if (ex.response?.data?.errors?.popup) {
-        handleOpenSnackbar({ severity: "error", message: ex.response.data.errors.popup[0] });
+        handleOpenSnackbar({
+          severity: "error",
+          message: ex.response.data.errors.popup[0],
+        });
       }
     }
   };
 
-  const register = async (
-    username,
-    password,
-    confirmPassword
-  ) => {
+  const register = async (username, password, confirmPassword) => {
     const response = await axios.post(`${baseURL}/register`, {
       username: username,
       password: password,
@@ -107,8 +116,6 @@ export const AuthContextProvider = ({ children }) => {
     if (response?.status >= 200 && response?.status <= 206) {
       handleOpenSnackbar({ message: data.message });
       navigate(`/active-account/${username}`);
-    } else {
-      alert("چیزی اشتباه پیش رفت!");
     }
   };
 
@@ -127,17 +134,16 @@ export const AuthContextProvider = ({ children }) => {
         setRefreshToken(data.refresh_token);
         localStorage.setItem(accessTokenKey, data.access_token);
         localStorage.setItem(refreshTokenKey, data.refresh_token);
-      } else {
-        alert("چیزی اشتباه پیش رفت!");
       }
     } catch (error) {
-      handleOpenSnackbar({ severity: "error", message: error?.response?.data?.message });
+      handleOpenSnackbar({
+        severity: "error",
+        message: error?.response?.data?.message,
+      });
     }
   };
 
   const me = async () => {
-    setLoading(true);
-
     try {
       const response = await axios.get(`${baseURL}/me`, {
         headers: {
@@ -146,16 +152,14 @@ export const AuthContextProvider = ({ children }) => {
       });
 
       if (response?.status >= 200 && response?.status <= 206) {
-        setUser(response?.data?.user);
-        setUserRoles(response?.data?.user?.roles);
-        setCurrentRole(response?.data?.current_role);
+        setUser(response.data.user);
+        setUserRoles(response.data.user.roles);
+        setCurrentRole(response.data.current_role);
       }
     } catch (error) {
       console.error("Error in /me:", error);
-      logout();
+      await logout();
     }
-
-    setLoading(false);
   };
 
   const switchRole = async (role_id) => {
@@ -167,18 +171,19 @@ export const AuthContextProvider = ({ children }) => {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
-        }
+        },
       );
 
       if (response?.status >= 200 && response?.status <= 206) {
         handleOpenSnackbar({ message: response.data.message });
         await me();
         return true;
-      } else {
-        alert("چیزی اشتباه پیش رفت!");
       }
     } catch (error) {
-      handleOpenSnackbar({ severity: "error", message: error?.response?.data?.message });
+      handleOpenSnackbar({
+        severity: "error",
+        message: error?.response?.data?.message,
+      });
     }
   };
 
@@ -206,32 +211,34 @@ export const AuthContextProvider = ({ children }) => {
     baseURL,
     accessTokenKey,
     refreshTokenKey,
-    loading,
-    setLoading,
-    user: user,
-    setUser: setUser,
-    userRoles: userRoles,
-    setUserRoles: setUserRoles,
-    currentRole: currentRole,
-    setCurrentRole: setCurrentRole,
-    accessToken: accessToken,
-    setAccessToken: setAccessToken,
-    refreshToken: refreshToken,
-    setRefreshToken: setRefreshToken,
-    newActiveCode: newActiveCode,
-    newTemporaryCode: newTemporaryCode,
-    seconds: seconds,
-    setSeconds: setSeconds,
-    register: register,
-    login: login,
-    me: me,
+    authLoading,
+    setAuthLoading,
+    isSendingCode,
+    setIsSendingCode,
+    user,
+    setUser,
+    userRoles,
+    setUserRoles,
+    currentRole,
+    setCurrentRole,
+    accessToken,
+    setAccessToken,
+    refreshToken,
+    setRefreshToken,
+    newActiveCode,
+    newTemporaryCode,
+    seconds,
+    setSeconds,
+    register,
+    login,
+    me,
     switchRole,
-    logout: logout,
+    logout,
   };
 
   return (
     <AuthContext.Provider value={contextData}>
-      {loading ? null : children}
+      {authLoading ? null : children}
     </AuthContext.Provider>
   );
 };

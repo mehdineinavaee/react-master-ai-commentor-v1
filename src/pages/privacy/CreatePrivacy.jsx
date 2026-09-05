@@ -54,7 +54,7 @@ const CreatePrivacy = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: "قانون با موفقیت ثبت شد"
+          message: "قانون با موفقیت ثبت شد",
         });
       }
 
@@ -99,9 +99,14 @@ const CreatePrivacy = (props) => {
                   multiline
                   rows={2}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 200,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "rtl",
+                        textAlign: "justify",
+                      },
+                      maxLength: 200,
+                    },
                   }}
                   error={Boolean(titleError)}
                   helperText={
@@ -121,9 +126,14 @@ const CreatePrivacy = (props) => {
                   multiline
                   rows={3}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 500,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "rtl",
+                        textAlign: "justify",
+                      },
+                      maxLength: 500,
+                    },
                   }}
                   error={Boolean(policyTextError)}
                   helperText={

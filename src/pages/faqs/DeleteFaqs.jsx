@@ -115,9 +115,11 @@ const DeleteFaqs = (props) => {
                         value={props?.params?.question ?? ""}
                         multiline
                         rows={3}
-                        inputProps={{
-                          style: { textAlign: "justify" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            textAlign: "justify",
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
@@ -140,9 +142,11 @@ const DeleteFaqs = (props) => {
                         value={props?.params?.answer ?? ""}
                         multiline
                         rows={4}
-                        inputProps={{
-                          style: { textAlign: "justify" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            textAlign: "justify",
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>

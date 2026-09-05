@@ -4,14 +4,7 @@ import useServices from "../../utils/useServices";
 import { useSnackbarContext } from "../../context/SnackbarContext";
 import SettingsContext from "../../context/SettingsContext";
 import { handleValidationErrors } from "../../errors/HandleValidationErrors";
-import {
-  Box,
-  Button,
-  Grid,
-  Link,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Grid, Link, TextField, Typography } from "@mui/material";
 import { Phone, LocationOn, Email } from "@mui/icons-material";
 import { styled } from "@mui/system";
 
@@ -46,11 +39,11 @@ const StyledText = styled(Typography)(({ theme }) => ({
 
 const StyledLink = styled(Link)(({ theme }) => ({
   display: "block",
-  color: theme.palette.grey[700]
+  color: theme.palette.grey[700],
 }));
 
 const StyledTypography = styled(Typography)(({ theme }) => ({
-  color: theme.palette.grey[700]
+  color: theme.palette.grey[700],
 }));
 
 const ContactFormBox = styled(Box)({
@@ -237,9 +230,10 @@ const Contact = () => {
                 label="نام و نام خانوادگی"
                 placeholder="نام و نام خانوادگی را وارد کنید"
                 variant="outlined"
-                inputProps={{
-                  min: 0,
-                  style: { textAlign: "center" },
+                slotProps={{
+                  htmlInput: {
+                    textAlign: "center",
+                  },
                 }}
                 error={Boolean(fullNameError)}
                 helperText={fullNameError}
@@ -256,9 +250,10 @@ const Contact = () => {
                 label="ایمیل"
                 placeholder="ایمیل را وارد کنید"
                 variant="outlined"
-                inputProps={{
-                  min: 0,
-                  style: { textAlign: "center" },
+                slotProps={{
+                  htmlInput: {
+                    textAlign: "center",
+                  },
                 }}
                 error={Boolean(emailError)}
                 helperText={emailError}
@@ -292,9 +287,11 @@ const Contact = () => {
                 label="متن پیام"
                 placeholder="پیام خود را وارد کنید"
                 variant="outlined"
-                inputProps={{
-                  maxLength: 600,
-                  style: { textAlign: "justify" },
+                slotProps={{
+                  htmlInput: {
+                    maxLength: 600,
+                    textAlign: "justify",
+                  },
                 }}
                 error={Boolean(contactMessageError)}
                 helperText={contactMessageError}

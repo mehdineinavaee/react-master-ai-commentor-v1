@@ -58,7 +58,7 @@ const EditPrivacy = (props) => {
       if (!props?.params?.id) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه قانون یافت نشد"
+          message: "شناسه قانون یافت نشد",
         });
         return;
       }
@@ -74,7 +74,7 @@ const EditPrivacy = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: "قانون با موفقیت ویرایش شد"
+          message: "قانون با موفقیت ویرایش شد",
         });
       }
 
@@ -83,7 +83,7 @@ const EditPrivacy = (props) => {
       if (ex.response && ex.response.status === 404) {
         handleOpenSnackbar({
           severity: "error",
-          message: "رکورد مورد نظر قبلاً حذف شده است"
+          message: "رکورد مورد نظر قبلاً حذف شده است",
         });
       }
       if (ex.response && ex.response?.status === 422) {
@@ -117,9 +117,14 @@ const EditPrivacy = (props) => {
                   multiline
                   rows={2}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 200,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "rtl",
+                        textAlign: "justify",
+                      },
+                      maxLength: 200,
+                    },
                   }}
                   error={Boolean(titleError)}
                   helperText={
@@ -139,9 +144,14 @@ const EditPrivacy = (props) => {
                   multiline
                   rows={3}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 500,
+                  slotProps={{
+                    htmlInput: {
+                      style: {
+                        direction: "rtl",
+                        textAlign: "justify",
+                      },
+                      maxLength: 500,
+                    },
                   }}
                   error={Boolean(policyTextError)}
                   helperText={

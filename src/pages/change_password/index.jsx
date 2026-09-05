@@ -136,17 +136,20 @@ const ChangePassword = () => {
                   label="رمز فعلی"
                   placeholder="رمز فعلی را وارد کنید"
                   variant="outlined"
-                  InputProps={{
-                    ...{
+                  slotProps={{
+                    input: {
                       endAdornment: (
                         <InputAdornment position="start">
                           <Lock />
                         </InputAdornment>
                       ),
                     },
-                    inputProps: {
+                    htmlInput: {
                       min: 0,
-                      style: { direction: "ltr", textAlign: "center" },
+                      style: {
+                        direction: "ltr",
+                        textAlign: "center",
+                      },
                     },
                   }}
                   error={Boolean(currentPasswordError)}
@@ -173,28 +176,31 @@ const ChangePassword = () => {
                       onChange={handleNewPasswordChange}
                       autoComplete="off"
                       placeholder="رمز جدید را وارد کنید"
-                      inputProps={{
-                        min: 0,
-                        style: { direction: "ltr", textAlign: "center" },
+                      slotProps={{
+                        input: {
+                          min: 0,
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
+                        },
                       }}
                       type={showNewPassword ? "text" : "password"}
-                      {...{
-                        endAdornment: (
-                          <InputAdornment position="start">
-                            <IconButton
-                              aria-label="toggle new password visibility"
-                              onClick={handleShowNewPassword}
-                              edge="end"
-                            >
-                              {showNewPassword ? (
-                                <Visibility />
-                              ) : (
-                                <VisibilityOff />
-                              )}
-                            </IconButton>
-                          </InputAdornment>
-                        ),
-                      }}
+                      endAdornment={
+                        <InputAdornment position="start">
+                          <IconButton
+                            aria-label="toggle new password visibility"
+                            onClick={handleShowNewPassword}
+                            edge="end"
+                          >
+                            {showNewPassword ? (
+                              <Visibility />
+                            ) : (
+                              <VisibilityOff />
+                            )}
+                          </IconButton>
+                        </InputAdornment>
+                      }
                       label="رمز جدید"
                     />
                     {newPasswordError && (
@@ -218,28 +224,31 @@ const ChangePassword = () => {
                     onChange={handleConfirmPasswordChange}
                     autoComplete="off"
                     placeholder="تکرار رمز جدید را وارد کنید"
-                    inputProps={{
-                      min: 0,
-                      style: { direction: "ltr", textAlign: "center" },
-                    }}
                     type={showConfirmPassword ? "text" : "password"}
-                    {...{
-                      endAdornment: (
-                        <InputAdornment position="start">
-                          <IconButton
-                            aria-label="toggle password visibility"
-                            onClick={handleShowConfirmPassword}
-                            edge="end"
-                          >
-                            {showConfirmPassword ? (
-                              <Visibility />
-                            ) : (
-                              <VisibilityOff />
-                            )}
-                          </IconButton>
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      htmlInput: {
+                        min: 0,
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
+                        },
+                      },
                     }}
+                    endAdornment={
+                      <InputAdornment position="start">
+                        <IconButton
+                          aria-label="toggle password visibility"
+                          onClick={handleShowConfirmPassword}
+                          edge="end"
+                        >
+                          {showConfirmPassword ? (
+                            <Visibility />
+                          ) : (
+                            <VisibilityOff />
+                          )}
+                        </IconButton>
+                      </InputAdornment>
+                    }
                     label="تکرار رمز عبور"
                   />
                   {confirmPasswordError && (

@@ -16,6 +16,7 @@ const RecoveryPassword = lazy(() => import("../pages/recovery_password"));
 const TemporaryCode = lazy(
   () => import("../pages/recovery_password/TemporaryCode"),
 );
+const Dashboard = lazy(() => import("../pages/dashboard"));
 const HomeComponent = lazy(() => import("../pages/home"));
 const Privacy = lazy(() => import("../pages/privacy"));
 const Cart = lazy(() => import("../pages/cart"));
@@ -54,6 +55,7 @@ const AppRoutes = () => {
         />
         <Route path="/profile" element={<Profile />} />
         <Route path="/profile/password" element={<ChangePasswordPost />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Route>
       {/* End Private Routes */}
 

@@ -142,6 +142,9 @@ export default function Navbar() {
                 startIcon={<Logout />}
                 variant="contained"
                 size="small"
+                sx={{
+                  color: "common.white",
+                }}
                 onClick={handleLogout}
               >
                 خروج

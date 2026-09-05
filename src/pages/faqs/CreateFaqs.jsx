@@ -53,7 +53,7 @@ const CreateFaqs = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: "سوال و جواب با موفقیت ثبت شد"
+          message: "سوال و جواب با موفقیت ثبت شد",
         });
       }
 
@@ -98,9 +98,12 @@ const CreateFaqs = (props) => {
                   multiline
                   rows={2}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 200,
+                  slotProps={{
+                    htmlInput: {
+                      direction: "rtl",
+                      textAlign: "justify",
+                      maxLength: 200,
+                    },
                   }}
                   error={Boolean(questionError)}
                   helperText={
@@ -122,9 +125,12 @@ const CreateFaqs = (props) => {
                   multiline
                   rows={3}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 300,
+                  slotProps={{
+                    htmlInput: {
+                      direction: "rtl",
+                      textAlign: "justify",
+                      maxLength: 300,
+                    },
                   }}
                   error={Boolean(answerError)}
                   helperText={

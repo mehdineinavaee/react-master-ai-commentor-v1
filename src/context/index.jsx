@@ -7,6 +7,7 @@ import { PrivacyContextProvider } from "./PrivacyContext";
 import { ContactContextProvider } from "./ContactContext";
 import { MenuContextProvider } from "./MenuContext";
 import { NotificationsContextProvider } from "./NotificationsContext";
+import { ProvinceContextProvider } from "./ProvinceContext";
 
 const ContextProviderWrapper = ({ children }) => (
   <>
@@ -15,13 +16,15 @@ const ContextProviderWrapper = ({ children }) => (
         <RolesContextProvider>
           <UsersContextProvider>
             <CartContextProvider>
-              <FaqsContextProvider>
-                <PrivacyContextProvider>
-                  <ContactContextProvider>
-                    <MenuContextProvider>{children}</MenuContextProvider>
-                  </ContactContextProvider>
-                </PrivacyContextProvider>
-              </FaqsContextProvider>
+              <ProvinceContextProvider>
+                <FaqsContextProvider>
+                  <PrivacyContextProvider>
+                    <ContactContextProvider>
+                      <MenuContextProvider>{children}</MenuContextProvider>
+                    </ContactContextProvider>
+                  </PrivacyContextProvider>
+                </FaqsContextProvider>
+              </ProvinceContextProvider>
             </CartContextProvider>
           </UsersContextProvider>
         </RolesContextProvider>

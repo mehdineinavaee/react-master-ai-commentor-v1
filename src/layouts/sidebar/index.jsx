@@ -179,29 +179,30 @@ function Sidebar({ state, toggleDrawer }) {
                 />
               </List>
               <List dense>
-                {secondaryListItems.map((item) => {
-                  // if (item.path === "settings" && !secondarySettingsItem)
-                  //   return null;
+                {user === null &&
+                  secondaryListItems.map((item) => {
+                    // if (item.path === "settings" && !secondarySettingsItem)
+                    //   return null;
 
-                  return (
-                    <ListItem
-                      key={item.id}
-                      disablePadding
-                      sx={{ display: "block" }}
-                    >
-                      <ListItemButton
-                        selected={location.pathname === `/${item.path}`}
-                        onClick={() => {
-                          navigate(`/${item.path}`);
-                          toggleDrawer(anchor, false)();
-                        }}
+                    return (
+                      <ListItem
+                        key={item.id}
+                        disablePadding
+                        sx={{ display: "block" }}
                       >
-                        <ListItemIcon>{item.icon}</ListItemIcon>
-                        <ListItemText primary={item.title} />
-                      </ListItemButton>
-                    </ListItem>
-                  );
-                })}
+                        <ListItemButton
+                          selected={location.pathname === `/${item.path}`}
+                          onClick={() => {
+                            navigate(`/${item.path}`);
+                            toggleDrawer(anchor, false)();
+                          }}
+                        >
+                          <ListItemIcon>{item.icon}</ListItemIcon>
+                          <ListItemText primary={item.title} />
+                        </ListItemButton>
+                      </ListItem>
+                    );
+                  })}
               </List>
             </Stack>
             {user && (

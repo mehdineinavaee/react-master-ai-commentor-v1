@@ -40,7 +40,7 @@ const DeletePrivacy = (props) => {
       if (ex.response && ex.response.status === 404) {
         handleOpenSnackbar({
           severity: "error",
-          message: "رکورد مورد نظر قبلاً حذف شده است"
+          message: "رکورد مورد نظر قبلاً حذف شده است",
         });
       }
     } finally {
@@ -115,9 +115,13 @@ const DeletePrivacy = (props) => {
                         value={props?.params?.title ?? ""}
                         multiline
                         rows={3}
-                        inputProps={{
-                          style: { textAlign: "justify" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            style: {
+                              textAlign: "justify",
+                            },
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
@@ -140,15 +144,23 @@ const DeletePrivacy = (props) => {
                         value={props?.params?.policy_text ?? ""}
                         multiline
                         rows={4}
-                        inputProps={{
-                          style: { textAlign: "justify" },
-                          readOnly: true,
+                        slotProps={{
+                          htmlInput: {
+                            style: {
+                              textAlign: "justify",
+                            },
+                            readOnly: true,
+                          },
                         }}
                       />
                     </Grid>
                   </Grid>
                 ) : (
-                  <Stack direction="column" gap={2} sx={{ alignItems:"center" }}>
+                  <Stack
+                    direction="column"
+                    gap={2}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Slide triggerOnce={true}>
                       <DeleteForever />
                     </Slide>

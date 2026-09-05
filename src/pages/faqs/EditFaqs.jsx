@@ -58,7 +58,7 @@ const EditFaqs = (props) => {
       if (!props?.params.id) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه سوال و جواب یافت نشد"
+          message: "شناسه سوال و جواب یافت نشد",
         });
         return;
       }
@@ -74,7 +74,7 @@ const EditFaqs = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: "سوال و جواب با موفقیت ویرایش شد"
+          message: "سوال و جواب با موفقیت ویرایش شد",
         });
       }
 
@@ -83,7 +83,7 @@ const EditFaqs = (props) => {
       if (ex.response && ex.response.status === 404) {
         handleOpenSnackbar({
           severity: "error",
-          message: "رکورد مورد نظر قبلاً حذف شده است"
+          message: "رکورد مورد نظر قبلاً حذف شده است",
         });
       }
       if (ex.response && ex.response?.status === 422) {
@@ -117,9 +117,12 @@ const EditFaqs = (props) => {
                   multiline
                   rows={2}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 200,
+                  slotProps={{
+                    htmlInput: {
+                      direction: "rtl",
+                      textAlign: "justify",
+                      maxLength: 200,
+                    },
                   }}
                   error={Boolean(questionError)}
                   helperText={
@@ -141,9 +144,12 @@ const EditFaqs = (props) => {
                   multiline
                   rows={3}
                   required
-                  inputProps={{
-                    style: { direction: "rtl", textAlign: "justify" },
-                    maxLength: 300,
+                  slotProps={{
+                    htmlInput: {
+                      direction: "rtl",
+                      textAlign: "justify",
+                      maxLength: 300,
+                    },
                   }}
                   error={Boolean(answerError)}
                   helperText={

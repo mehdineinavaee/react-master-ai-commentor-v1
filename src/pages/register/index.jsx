@@ -424,12 +424,14 @@ const Register = () => {
                           </Typography>
                         </InputAdornment>
                       }
-                      inputProps={{
-                        maxLength: 10,
-                        inputMode: "numeric",
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
+                      slotProps={{
+                        htmlInput: {
+                          maxLength: 10,
+                          inputMode: "numeric",
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
                         },
                       }}
                     />
@@ -495,10 +497,12 @@ const Register = () => {
                             </IconButton>
                           </InputAdornment>
                         }
-                        inputProps={{
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
+                        slotProps={{
+                          htmlInput: {
+                            style: {
+                              direction: "ltr",
+                              textAlign: "center",
+                            },
                           },
                         }}
                       />
@@ -560,10 +564,12 @@ const Register = () => {
                           </IconButton>
                         </InputAdornment>
                       }
-                      inputProps={{
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
+                      slotProps={{
+                        htmlInput: {
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
+                          },
                         },
                       }}
                     />
@@ -706,11 +712,11 @@ const Register = () => {
               >
                 <Stack
                   direction="row"
-                  justifyContent="center"
-                  alignItems="center"
                   spacing={0.7}
                   sx={{
                     mt: 3,
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <Typography variant="body2" color="text.secondary">
