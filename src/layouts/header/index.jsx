@@ -128,7 +128,7 @@ export default function Navbar() {
                   variant="contained"
                   size="small"
                   sx={{
-                    color: "common.white",
+                    color: theme.palette.primary.contrastText,
                   }}
                 >
                   ورود
@@ -143,7 +143,7 @@ export default function Navbar() {
                 variant="contained"
                 size="small"
                 sx={{
-                  color: "common.white",
+                  color: theme.palette.primary.contrastText,
                 }}
                 onClick={handleLogout}
               >

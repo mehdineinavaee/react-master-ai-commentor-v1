@@ -397,7 +397,7 @@ const Login = () => {
                       onChange={handleUsernameChange}
                       sx={inputSx}
                       startAdornment={
-                        <InputAdornment position="start">
+                        <InputAdornment position="end">
                           <PhoneAndroid
                             sx={{
                               color: "text.secondary",
@@ -407,7 +407,7 @@ const Login = () => {
                         </InputAdornment>
                       }
                       endAdornment={
-                        <InputAdornment position="end">
+                        <InputAdornment position="start">
                           <Typography
                             variant="body2"
                             fontWeight={700}
@@ -421,14 +421,12 @@ const Login = () => {
                           </Typography>
                         </InputAdornment>
                       }
-                      slotProps={{
-                        htmlInput: {
-                          maxLength: 10,
-                          inputMode: "numeric",
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
+                      inputProps={{
+                        maxLength: 10,
+                        inputMode: "numeric",
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
                         },
                       }}
                     />
@@ -460,7 +458,7 @@ const Login = () => {
                       label="رمز عبور"
                       sx={inputSx}
                       startAdornment={
-                        <InputAdornment position="start">
+                        <InputAdornment position="end">
                           <LockOutlined
                             sx={{
                               color: "text.secondary",
@@ -470,7 +468,7 @@ const Login = () => {
                         </InputAdornment>
                       }
                       endAdornment={
-                        <InputAdornment position="end">
+                        <InputAdornment position="start">
                           <IconButton
                             aria-label={
                               showPassword
@@ -487,12 +485,11 @@ const Login = () => {
                           </IconButton>
                         </InputAdornment>
                       }
-                      slotProps={{
-                        htmlInput: {
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
+                      inputProps={{
+                        maxLength: 30,
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
                         },
                       }}
                     />
@@ -594,7 +591,7 @@ const Login = () => {
 
                       background: theme.palette.primary.main,
 
-                      color: "common.white",
+                      color: theme.palette.primary.contrastText,
 
                       boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
 

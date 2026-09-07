@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import {
   Box,
-  Container,
   Typography,
   Card,
   Button,
@@ -11,17 +10,14 @@ import {
   LinearProgress,
   Switch,
   Paper,
-  IconButton,
   useMediaQuery,
 } from "@mui/material";
 
 import {
   CheckRounded,
   AutoAwesomeRounded,
-  TrendingUpRounded,
   MessageRounded,
   Instagram,
-  CloseRounded,
 } from "@mui/icons-material";
 
 const plans = [
@@ -143,7 +139,7 @@ const Home = () => {
               md: 30,
             },
             fontWeight: 900,
-            color: "#171923",
+            color: "text.primary",
           }}
         >
           اشتراک و پلن‌ها
@@ -156,7 +152,7 @@ const Home = () => {
               xs: 13,
               sm: 14,
             },
-            color: "#718096",
+            color: "text.secondary",
           }}
         >
           پلن مناسب کسب‌وکار خود را انتخاب کنید
@@ -171,8 +167,9 @@ const Home = () => {
             xs: 2,
             md: 3,
           },
-          border: "1px solid #e6e8ef",
-          background: "#fff",
+          border: "1px solid",
+          borderColor: "divider",
+          backgroundColor: "background.paper",
           p: {
             xs: 2,
             sm: 2.5,
@@ -230,7 +227,7 @@ const Home = () => {
 
             <Typography
               sx={{
-                color: "#718096",
+                color: "text.secondary",
                 fontSize: 13,
                 mb: 2,
               }}
@@ -244,7 +241,8 @@ const Home = () => {
               sx={{
                 height: 7,
                 borderRadius: 10,
-                backgroundColor: "#edf0f5",
+                backgroundColor: "action.hover",
+
                 "& .MuiLinearProgress-bar": {
                   borderRadius: 10,
                 },
@@ -261,7 +259,7 @@ const Home = () => {
               <Typography
                 sx={{
                   fontSize: 12,
-                  color: "#718096",
+                  color: "text.secondary",
                 }}
               >
                 مصرف دایرکت
@@ -328,7 +326,7 @@ const Home = () => {
           <Typography
             sx={{
               fontSize: 12,
-              color: "#718096",
+              color: "text.secondary",
               mt: 0.5,
             }}
           >
@@ -341,9 +339,11 @@ const Home = () => {
           sx={{
             p: 0.5,
             borderRadius: 2,
-            border: "1px solid #e2e5ec",
+            border: "1px solid",
+            borderColor: "divider",
             display: "flex",
             alignItems: "center",
+            backgroundColor: "background.paper",
           }}
         >
           <Typography
@@ -435,9 +435,10 @@ const Home = () => {
           elevation={0}
           sx={{
             overflowX: "auto",
-            border: "1px solid #e6e8ef",
+            border: "1px solid",
+            borderColor: "divider",
             borderRadius: 3,
-            background: "#fff",
+            backgroundColor: "background.paper",
           }}
         >
           <Box
@@ -487,240 +488,292 @@ function PlanCard({ plan, yearly, current }) {
   const price = yearly ? (plan.price ? plan.price * 10 : null) : plan.price;
 
   return (
-    <Card
-      elevation={0}
+    <Box
       sx={{
         position: "relative",
         height: "100%",
-        borderRadius: {
-          xs: 2.5,
-          md: 3,
-        },
 
-        border: plan.popular ? "2px solid" : "1px solid",
+        // ==========================================
+        // HOVER روی Wrapper
+        // باعث می‌شود Card و Badge با هم حرکت کنند
+        // ==========================================
 
-        borderColor: plan.popular ? "primary.main" : "#e5e7ed",
-
-        backgroundColor: "#fff",
-
-        transition: "all .2s ease",
-
-        "&:hover": {
+        "&:hover .plan-card": {
           transform: {
             xs: "none",
             md: "translateY(-4px)",
           },
+
           boxShadow: {
             md: "0 12px 35px rgba(0,0,0,.08)",
           },
         },
+
+        "&:hover .popular-badge": {
+          transform: {
+            xs: "translateX(-50%)",
+            md: "translateX(-50%) translateY(-6px)",
+          },
+        },
       }}
     >
-      {/* Popular */}
+      {/* ==========================================
+          POPULAR BADGE
+          خارج از Card
+          ========================================== */}
+
       {plan.popular && (
-        <Box
+        <Chip
+          className="popular-badge"
+          icon={<AutoAwesomeRounded sx={{ fontSize: 15 }} />}
+          label="پیشنهاد ما"
+          color="primary"
+          size="small"
           sx={{
             position: "absolute",
-            top: -1,
-            left: 18,
-            right: 18,
-            display: "flex",
-            justifyContent: "center",
+
+            top: -30,
+            left: "50%",
+
+            transform: "translateX(-50%)",
+
+            zIndex: 10,
+
+            height: 30,
+            px: 1,
+
+            fontSize: 11,
+            fontWeight: 800,
+
+            borderRadius: "9px 9px 0 0",
+
+            boxShadow: "0 4px 12px rgba(0,0,0,.12)",
+
+            // انیمیشن Badge
+            transition: "transform .2s ease",
+
+            "& .MuiChip-icon": {
+              marginLeft: "4px",
+              marginRight: "-2px",
+            },
           }}
-        >
-          <Chip
-            icon={<AutoAwesomeRounded sx={{ fontSize: 15 }} />}
-            label="پیشنهاد ما"
-            color="primary"
-            size="small"
-            sx={{
-              fontSize: 11,
-              fontWeight: 800,
-              borderRadius: "0 0 8px 8px",
-            }}
-          />
-        </Box>
+        />
       )}
 
-      <Box
+      {/* ==========================================
+          CARD
+          ========================================== */}
+
+      <Card
+        className="plan-card"
+        elevation={0}
         sx={{
-          p: {
-            xs: 2,
-            sm: 2.5,
+          position: "relative",
+          height: "100%",
+
+          borderRadius: {
+            xs: 2.5,
             md: 3,
           },
+
+          border: plan.popular ? "2px solid" : "1px solid",
+
+          borderColor: plan.popular ? "primary.main" : "divider",
+
+          backgroundColor: "background.paper",
+
+          // انیمیشن Card
+          transition: "transform .2s ease, box-shadow .2s ease",
+
+          overflow: "visible",
         }}
       >
-        {/* Title */}
-        <Typography
+        <Box
           sx={{
-            fontSize: 20,
-            fontWeight: 900,
-            mt: plan.popular ? 1.5 : 0,
+            p: {
+              xs: 2,
+              sm: 2.5,
+              md: 3,
+            },
           }}
         >
-          {plan.name}
-        </Typography>
+          {/* TITLE */}
 
-        <Typography
-          sx={{
-            fontSize: 12,
-            color: "#718096",
-            mt: 0.5,
-            minHeight: 38,
-            lineHeight: 1.8,
-          }}
-        >
-          {plan.description}
-        </Typography>
+          <Typography
+            sx={{
+              fontSize: 20,
+              fontWeight: 900,
+              mt: 0,
+            }}
+          >
+            {plan.name}
+          </Typography>
 
-        <Divider sx={{ my: 2 }} />
+          <Typography
+            sx={{
+              fontSize: 12,
+              color: "text.secondary",
+              mt: 0.5,
+              minHeight: 38,
+              lineHeight: 1.8,
+            }}
+          >
+            {plan.description}
+          </Typography>
 
-        {/* Price */}
-        {price ? (
-          <Box sx={{ mb: 2.5 }}>
-            <Stack
-              direction="row"
-              spacing={0.7}
-              sx={{ alignItems: "baseline" }}
-            >
-              <Typography
+          <Divider sx={{ my: 2 }} />
+
+          {/* PRICE */}
+
+          {price ? (
+            <Box sx={{ mb: 2.5 }}>
+              <Stack
+                direction="row"
+                spacing={0.7}
                 sx={{
-                  fontSize: {
-                    xs: 25,
-                    md: 28,
-                  },
-                  fontWeight: 900,
+                  alignItems: "baseline",
                 }}
               >
-                {formatPrice(price)}
+                <Typography
+                  sx={{
+                    fontSize: {
+                      xs: 25,
+                      md: 28,
+                    },
+                    fontWeight: 900,
+                  }}
+                >
+                  {formatPrice(price)}
+                </Typography>
+
+                <Typography
+                  sx={{
+                    fontSize: 11,
+                    color: "text.secondary",
+                  }}
+                >
+                  تومان
+                </Typography>
+              </Stack>
+
+              <Typography
+                sx={{
+                  fontSize: 11,
+                  color: "text.disabled",
+                }}
+              >
+                {yearly ? "برای یک سال" : "برای یک ماه"}
+              </Typography>
+            </Box>
+          ) : (
+            <Box sx={{ mb: 2.5 }}>
+              <Typography
+                sx={{
+                  fontSize: 24,
+                  fontWeight: 900,
+                  py: 0.8,
+                }}
+              >
+                اختصاصی
               </Typography>
 
               <Typography
                 sx={{
                   fontSize: 11,
-                  color: "#718096",
+                  color: "text.disabled",
                 }}
               >
-                تومان
+                متناسب با نیاز شما
               </Typography>
-            </Stack>
+            </Box>
+          )}
 
-            <Typography
-              sx={{
-                fontSize: 11,
-                color: "#9aa1ad",
-              }}
-            >
-              {yearly ? "برای یک سال" : "برای یک ماه"}
-            </Typography>
+          {/* STATS */}
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 1,
+              mb: 2.5,
+            }}
+          >
+            <Stat
+              icon={<MessageRounded />}
+              title="دایرکت"
+              value={plan.messages}
+            />
+
+            <Stat icon={<Instagram />} title="پیج" value={plan.pages} />
           </Box>
-        ) : (
-          <Box sx={{ mb: 2.5 }}>
-            <Typography
-              sx={{
-                fontSize: 24,
-                fontWeight: 900,
-                py: 0.8,
-              }}
-            >
-              اختصاصی
-            </Typography>
 
-            <Typography
-              sx={{
-                fontSize: 11,
-                color: "#9aa1ad",
-              }}
-            >
-              متناسب با نیاز شما
-            </Typography>
-          </Box>
-        )}
+          {/* BUTTON */}
 
-        {/* Stats */}
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 1,
-            mb: 2.5,
-          }}
-        >
-          <Stat
-            icon={<MessageRounded />}
-            title="دایرکت"
-            value={plan.messages}
-          />
+          <Button
+            fullWidth
+            variant={plan.popular ? "contained" : "outlined"}
+            disabled={current}
+            sx={{
+              height: 44,
+              borderRadius: 2,
+              fontWeight: 800,
+              fontSize: 13,
+              mb: 2.5,
+            }}
+          >
+            {current
+              ? "پلن فعلی شما"
+              : plan.id === "enterprise"
+                ? "درخواست مشاوره"
+                : "انتخاب پلن"}
+          </Button>
 
-          <Stat icon={<Instagram />} title="پیج" value={plan.pages} />
+          {/* FEATURES */}
+
+          <Typography
+            sx={{
+              fontSize: 12,
+              fontWeight: 800,
+              mb: 1.5,
+            }}
+          >
+            امکانات:
+          </Typography>
+
+          <Stack spacing={1.15}>
+            {plan.features.map((feature, index) => (
+              <Stack
+                key={index}
+                direction="row"
+                spacing={1}
+                sx={{
+                  alignItems: "flex-start",
+                }}
+              >
+                <CheckRounded
+                  sx={{
+                    fontSize: 17,
+                    color: "success.main",
+                    mt: "2px",
+                    flexShrink: 0,
+                  }}
+                />
+
+                <Typography
+                  sx={{
+                    fontSize: 12,
+                    color: "text.primary",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  {feature}
+                </Typography>
+              </Stack>
+            ))}
+          </Stack>
         </Box>
-
-        {/* Button */}
-        <Button
-          fullWidth
-          variant={
-            plan.popular ? "contained" : current ? "outlined" : "outlined"
-          }
-          disabled={current}
-          sx={{
-            height: 44,
-            borderRadius: 2,
-            fontWeight: 800,
-            fontSize: 13,
-            mb: 2.5,
-          }}
-        >
-          {current
-            ? "پلن فعلی شما"
-            : plan.id === "enterprise"
-              ? "درخواست مشاوره"
-              : "انتخاب پلن"}
-        </Button>
-
-        <Typography
-          sx={{
-            fontSize: 12,
-            fontWeight: 800,
-            mb: 1.5,
-          }}
-        >
-          امکانات:
-        </Typography>
-
-        <Stack spacing={1.15}>
-          {plan.features.map((feature, index) => (
-            <Stack
-              key={index}
-              direction="row"
-              spacing={1}
-              sx={{
-                alignItems: "flex-start",
-              }}
-            >
-              <CheckRounded
-                sx={{
-                  fontSize: 17,
-                  color: "success.main",
-                  mt: "2px",
-                  flexShrink: 0,
-                }}
-              />
-
-              <Typography
-                sx={{
-                  fontSize: 12,
-                  color: "#4a5568",
-                  lineHeight: 1.7,
-                }}
-              >
-                {feature}
-              </Typography>
-            </Stack>
-          ))}
-        </Stack>
-      </Box>
-    </Card>
+      </Card>
+    </Box>
   );
 }
 
@@ -739,7 +792,10 @@ function UsageBox({ icon, title, value }) {
         px: 1.5,
         py: 1.2,
         borderRadius: 2,
-        backgroundColor: "#f7f8fc",
+
+        // بدون تغییر رنگ تم
+        backgroundColor: "action.hover",
+
         textAlign: "center",
       }}
     >
@@ -749,6 +805,7 @@ function UsageBox({ icon, title, value }) {
           display: "flex",
           justifyContent: "center",
           mb: 0.3,
+
           "& svg": {
             fontSize: 19,
           },
@@ -769,7 +826,7 @@ function UsageBox({ icon, title, value }) {
       <Typography
         sx={{
           fontSize: 10,
-          color: "#718096",
+          color: "text.secondary",
         }}
       >
         {title}
@@ -786,16 +843,23 @@ function Stat({ icon, title, value }) {
   return (
     <Box
       sx={{
-        backgroundColor: "#f7f8fc",
+        backgroundColor: "action.hover",
         borderRadius: 1.5,
         p: 1,
       }}
     >
-      <Stack direction="row" spacing={0.7} sx={{ alignItems: "center" }}>
+      <Stack
+        direction="row"
+        spacing={0.7}
+        sx={{
+          alignItems: "center",
+        }}
+      >
         <Box
           sx={{
             color: "primary.main",
             display: "flex",
+
             "& svg": {
               fontSize: 16,
             },
@@ -807,7 +871,7 @@ function Stat({ icon, title, value }) {
         <Typography
           sx={{
             fontSize: 10,
-            color: "#718096",
+            color: "text.secondary",
           }}
         >
           {title}
@@ -840,8 +904,11 @@ function ComparisonRow({ title, values, header = false }) {
         alignItems: "center",
         minHeight: 55,
         px: 2,
-        borderBottom: "1px solid #edf0f4",
-        backgroundColor: header ? "#fafbfc" : "#fff",
+
+        borderBottom: "1px solid",
+        borderColor: "divider",
+
+        backgroundColor: header ? "action.hover" : "background.paper",
       }}
     >
       <Typography

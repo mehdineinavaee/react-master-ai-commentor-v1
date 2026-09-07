@@ -15,7 +15,7 @@ export const palette = (mode, tokens) => {
 
       dark: isLight ? tokens.primary[400] : tokens.secondary[400],
 
-      contrastText: isLight ? tokens.black : tokens.white,
+      contrastText: tokens.white
     },
 
     // ==========================================
@@ -29,7 +29,7 @@ export const palette = (mode, tokens) => {
 
       dark: isLight ? tokens.secondary[400] : tokens.primary[400],
 
-      contrastText: isLight ? tokens.black : tokens.white,
+      contrastText: tokens.white
     },
 
     // ==========================================
@@ -75,28 +75,28 @@ export const palette = (mode, tokens) => {
       main: tokens.success.main,
       light: tokens.success.light,
       dark: tokens.success.dark,
-      contrastText: isLight ? tokens.black : tokens.white,
+      contrastText: tokens.white
     },
 
     warning: {
       main: tokens.warning.main,
       light: tokens.warning.light,
       dark: tokens.warning.dark,
-      contrastText: isLight ? tokens.black : tokens.white,
+      contrastText: tokens.white
     },
 
     error: {
       main: tokens.error.main,
       light: tokens.error.light,
       dark: tokens.error.dark,
-      contrastText: isLight ? tokens.black : tokens.white,
+      contrastText: tokens.white
     },
 
     info: {
       main: tokens.info.main,
       light: tokens.info.light,
       dark: tokens.info.dark,
-      contrastText: isLight ? tokens.black : tokens.white,
+      contrastText: tokens.white
     },
   };
 };

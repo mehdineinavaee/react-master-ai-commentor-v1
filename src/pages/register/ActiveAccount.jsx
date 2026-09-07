@@ -523,7 +523,7 @@ const ActiveAccount = () => {
                         ${theme.palette.primary.dark}
                       )`,
 
-                      color: "common.white",
+                      color: theme.palette.primary.contrastText,
 
                       boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
 

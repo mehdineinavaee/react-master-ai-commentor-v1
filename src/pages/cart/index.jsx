@@ -71,7 +71,11 @@ const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
         }}
       >
         {/* Expand */}
-        <TableCell width={50}>
+        <TableCell
+          sx={{
+            width: 50,
+          }}
+        >
           <IconButton
             size="small"
             onClick={toggleDetails}
@@ -91,7 +95,12 @@ const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
 
         {/* Image */}
         {!isMobile && (
-          <TableCell align="center" width={180}>
+          <TableCell
+            align="center"
+            sx={{
+              width: 180,
+            }}
+          >
             <Box
               component="img"
               src={`${baseImageUrl}${row?.cover}`}
@@ -115,8 +124,8 @@ const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
           <Stack spacing={0.7}>
             <Typography
               variant="subtitle1"
-              fontWeight={700}
               sx={{
+                fontWeight: 700,
                 lineHeight: 1.8,
               }}
             >
@@ -137,20 +146,33 @@ const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
         </TableCell>
 
         {/* Price */}
-        <TableCell align="center">
-          <Typography fontWeight={800} color="primary.main" whiteSpace="nowrap">
+        <TableCell
+          align="center"
+        >
+          <Typography
+            sx={{
+              whiteSpace: "nowrap",
+              fontWeight: 800,
+              color: "primary.main",
+            }}
+          >
             {formatPrice(row?.total)}
           </Typography>
         </TableCell>
 
         {/* Remove */}
-        <TableCell align="center" width={70}>
+        <TableCell
+          align="center"
+          sx={{
+            width: 70,
+          }}
+        >
           <Tooltip title="حذف از سبد خرید">
             <IconButton
-              color="error"
               onClick={() => onRemove(row?.id)}
               aria-label="حذف دوره"
               sx={{
+                color: "error.main",
                 "&:hover": {
                   backgroundColor: "error.lighter",
                 },
@@ -191,19 +213,43 @@ const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
                 <TableHead>
                   <TableRow>
                     <TableCell align="center">
-                      <Typography fontWeight={700}>دسته‌بندی</Typography>
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                        }}
+                      >
+                        دسته‌بندی
+                      </Typography>
                     </TableCell>
 
                     <TableCell align="center">
-                      <Typography fontWeight={700}>قیمت</Typography>
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                        }}
+                      >
+                        قیمت
+                      </Typography>
                     </TableCell>
 
                     <TableCell align="center">
-                      <Typography fontWeight={700}>تخفیف</Typography>
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                        }}
+                      >
+                        تخفیف
+                      </Typography>
                     </TableCell>
 
                     <TableCell align="center">
-                      <Typography fontWeight={700}>قیمت نهایی</Typography>
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                        }}
+                      >
+                        قیمت نهایی
+                      </Typography>
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -221,14 +267,21 @@ const CartItem = ({ row, onRemove, baseImageUrl, percent }) => {
                     <TableCell align="center">
                       <Chip
                         size="small"
-                        color="success"
                         variant="outlined"
                         label={`${row?.discount || 0} ${percent}`}
+                        sx={{
+                          color: "success.main",
+                        }}
                       />
                     </TableCell>
 
                     <TableCell align="center">
-                      <Typography fontWeight={700} color="primary.main">
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                          color: "primary.main",
+                        }}
+                      >
                         {formatPrice(row?.total)}
                       </Typography>
                     </TableCell>
@@ -274,24 +327,52 @@ const CartTable = ({ cartItems, onRemove, baseImageUrl, percent }) => {
               backgroundColor: "action.hover",
             }}
           >
-            <TableCell width={50} />
+            <TableCell
+              sx={{
+                width: 50,
+              }}
+            />
 
             {!isMobile && (
               <TableCell align="center">
-                <Typography fontWeight={800}>تصویر</Typography>
+                <Typography
+                  sx={{
+                    fontWeight: 800,
+                  }}
+                >
+                  تصویر
+                </Typography>
               </TableCell>
             )}
 
             <TableCell>
-              <Typography fontWeight={800}>دوره</Typography>
+              <Typography
+                sx={{
+                  fontWeight: 800,
+                }}
+              >
+                دوره
+              </Typography>
             </TableCell>
 
             <TableCell align="center">
-              <Typography fontWeight={800}>قیمت نهایی</Typography>
+              <Typography
+                sx={{
+                  fontWeight: 800,
+                }}
+              >
+                قیمت نهایی
+              </Typography>
             </TableCell>
 
             <TableCell align="center">
-              <Typography fontWeight={800}>حذف</Typography>
+              <Typography
+                sx={{
+                  fontWeight: 800,
+                }}
+              >
+                حذف
+              </Typography>
             </TableCell>
           </TableRow>
         </TableHead>
@@ -372,9 +453,9 @@ const EmptyCartState = () => {
         {/* عنوان */}
         <Typography
           variant="h6"
-          fontWeight={800}
-          color="text.primary"
           sx={{
+            fontWeight: 800,
+            color: "text.primary",
             mb: 0.75,
           }}
         >
@@ -384,8 +465,8 @@ const EmptyCartState = () => {
         {/* توضیح */}
         <Typography
           variant="body2"
-          color="text.secondary"
           sx={{
+            color: "text.secondary",
             maxWidth: 360,
             lineHeight: 2,
           }}
@@ -424,15 +505,23 @@ const SummaryItem = ({ icon, title, value, valueColor = "text.primary" }) => {
         {icon}
       </Avatar>
 
-      <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: "text.secondary",
+          flex: 1,
+        }}
+      >
         {title}
       </Typography>
 
       <Typography
         variant="body2"
-        fontWeight={700}
-        color={valueColor}
-        whiteSpace="nowrap"
+        sx={{
+          whiteSpace: "nowrap",
+          fontWeight: 700,
+          color: valueColor,
+        }}
       >
         {value}
       </Typography>
@@ -467,9 +556,23 @@ const PaymentSummary = ({
         },
       }}
     >
-      <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+      <CardContent
+        sx={{
+          p: {
+            xs: 2,
+            sm: 3,
+          },
+        }}
+      >
         {/* Header */}
-        <Stack direction="row" spacing={1} mb={2} sx={{ alignItems: "center" }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: "center",
+            mb: 2,
+          }}
+        >
           <Avatar
             variant="rounded"
             sx={{
@@ -483,11 +586,21 @@ const PaymentSummary = ({
           </Avatar>
 
           <Box>
-            <Typography variant="h6" fontWeight={800}>
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 800,
+              }}
+            >
               خلاصه پرداخت
             </Typography>
 
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               جزئیات سفارش شما
             </Typography>
           </Box>
@@ -523,15 +636,22 @@ const PaymentSummary = ({
             gap: 2,
           }}
         >
-          <Typography variant="subtitle1" fontWeight={800}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 800,
+            }}
+          >
             قابل پرداخت
           </Typography>
 
           <Typography
             variant="h6"
-            fontWeight={900}
-            color="primary.main"
-            whiteSpace="nowrap"
+            sx={{
+              whiteSpace: "nowrap",
+              fontWeight: 900,
+              color: "primary.main",
+            }}
           >
             {formatPrice(total)}
           </Typography>
@@ -568,10 +688,12 @@ const PaymentSummary = ({
         {cartItems.length > 0 && (
           <Typography
             variant="caption"
-            color="text.secondary"
-            textAlign="center"
-            display="block"
-            mt={1.5}
+            sx={{
+              color: "text.secondary",
+              textAlign: "center",
+              display: "block",
+              mt: 1.5,
+            }}
           >
             پرداخت شما از طریق درگاه امن بانکی انجام می‌شود.
           </Typography>
@@ -759,8 +881,8 @@ const Cart = () => {
           sm: "row",
         }}
         spacing={1}
-        mb={3}
         sx={{
+          mb: 3,
           justifyContent: "space-between",
           alignItems: {
             xs: "flex-start",

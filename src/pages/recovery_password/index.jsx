@@ -23,7 +23,7 @@ import {
   useTheme,
 } from "@mui/material";
 
-import { LockReset, PhoneAndroid } from "@mui/icons-material";
+import { ArrowBack, LockReset, PhoneAndroid } from "@mui/icons-material";
 
 import JamehMosque from "../../assets/images/Jameh-Mosque.jpg";
 
@@ -381,7 +381,7 @@ const RecoveryPassword = () => {
                       onChange={handleUsernameChange}
                       sx={inputSx}
                       startAdornment={
-                        <InputAdornment position="start">
+                        <InputAdornment position="end">
                           <PhoneAndroid
                             sx={{
                               color: "text.secondary",
@@ -391,7 +391,7 @@ const RecoveryPassword = () => {
                         </InputAdornment>
                       }
                       endAdornment={
-                        <InputAdornment position="end">
+                        <InputAdornment position="start">
                           <Typography
                             variant="body2"
                             fontWeight={700}
@@ -405,14 +405,12 @@ const RecoveryPassword = () => {
                           </Typography>
                         </InputAdornment>
                       }
-                      slotProps={{
-                        htmlInput: {
-                          maxLength: 10,
-                          inputMode: "numeric",
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
+                      inputProps={{
+                        maxLength: 10,
+                        inputMode: "numeric",
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
                         },
                       }}
                     />
@@ -434,6 +432,7 @@ const RecoveryPassword = () => {
                     loading={!loadingRecoveryButton}
                     disabled={!username}
                     onClick={handleRecovery}
+                    endIcon={loadingRecoveryButton ? <ArrowBack /> : null}
                     sx={{
                       minHeight: 54,
 
@@ -486,12 +485,11 @@ const RecoveryPassword = () => {
               >
                 <Typography
                   variant="body2"
-                  color="primary.main"
                   fontWeight={800}
                   onClick={() => navigate("/login")}
                   sx={{
                     cursor: "pointer",
-
+                    color: "primary.main",
                     transition: "opacity 0.2s ease",
 
                     "&:hover": {

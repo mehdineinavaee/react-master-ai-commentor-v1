@@ -24,6 +24,7 @@ import {
   IconButton,
   FormHelperText,
   useTheme,
+  CircularProgress,
 } from "@mui/material";
 
 import {
@@ -50,7 +51,7 @@ const TemporaryCode = () => {
 
   const { baseImageUrl, settings } = useContext(SettingsContext);
 
-  const { newTemporaryCode, seconds } = useContext(AuthContext);
+  const { isSendingCode, newTemporaryCode, seconds } = useContext(AuthContext);
 
   const { handleOpenSnackbar } = useSnackbarContext();
 
@@ -566,21 +567,18 @@ const TemporaryCode = () => {
                       component="button"
                       variant="body2"
                       onClick={() => newTemporaryCode(username)}
+                      disabled={isSendingCode}
                       sx={{
                         display: "block",
-
                         mx: "auto",
-
                         mt: 1,
 
                         border: 0,
-
                         background: "transparent",
 
-                        cursor: "pointer",
+                        cursor: isSendingCode ? "default" : "pointer",
 
                         fontWeight: 800,
-
                         fontFamily: "inherit",
 
                         color: "primary.main",
@@ -588,11 +586,34 @@ const TemporaryCode = () => {
                         transition: "opacity 0.2s ease",
 
                         "&:hover": {
-                          opacity: 0.75,
+                          opacity: isSendingCode ? 1 : 0.75,
+                        },
+
+                        "&:disabled": {
+                          color: "primary.main",
+                          opacity: 0.7,
                         },
                       }}
                     >
-                      ارسال مجدد رمز موقت
+                      {isSendingCode ? (
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 1,
+                          }}
+                        >
+                          <CircularProgress
+                            size={16}
+                            thickness={5}
+                            color="inherit"
+                          />
+                          در حال ارسال...
+                        </Box>
+                      ) : (
+                        "ارسال مجدد رمز موقت"
+                      )}
                     </Typography>
                   </Box>
                 </Grid>
@@ -645,7 +666,7 @@ const TemporaryCode = () => {
                         label="رمز جدید"
                         sx={inputSx}
                         startAdornment={
-                          <InputAdornment position="start">
+                          <InputAdornment position="end">
                             <LockReset
                               sx={{
                                 color: "text.secondary",
@@ -655,7 +676,7 @@ const TemporaryCode = () => {
                           </InputAdornment>
                         }
                         endAdornment={
-                          <InputAdornment position="end">
+                          <InputAdornment position="start">
                             <IconButton
                               aria-label="نمایش رمز جدید"
                               onClick={handleShowNewPassword}
@@ -672,12 +693,11 @@ const TemporaryCode = () => {
                             </IconButton>
                           </InputAdornment>
                         }
-                        slotProps={{
-                          htmlInput: {
-                            style: {
-                              direction: "ltr",
-                              textAlign: "center",
-                            },
+                        inputProps={{
+                          maxLength: 30,
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
                           },
                         }}
                       />
@@ -714,7 +734,7 @@ const TemporaryCode = () => {
                       label="تکرار رمز جدید"
                       sx={inputSx}
                       startAdornment={
-                        <InputAdornment position="start">
+                        <InputAdornment position="end">
                           <LockReset
                             sx={{
                               color: "text.secondary",
@@ -724,7 +744,7 @@ const TemporaryCode = () => {
                         </InputAdornment>
                       }
                       endAdornment={
-                        <InputAdornment position="end">
+                        <InputAdornment position="start">
                           <IconButton
                             aria-label="نمایش تکرار رمز جدید"
                             onClick={handleShowConfirmPassword}
@@ -741,12 +761,11 @@ const TemporaryCode = () => {
                           </IconButton>
                         </InputAdornment>
                       }
-                      slotProps={{
-                        htmlInput: {
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
+                      inputProps={{
+                        maxLength: 30,
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
                         },
                       }}
                     />
@@ -793,7 +812,7 @@ const TemporaryCode = () => {
                           ${theme.palette.primary.dark}
                         )`,
 
-                      color: "common.white",
+                      color: theme.palette.primary.contrastText,
 
                       boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
 

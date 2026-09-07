@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button, Typography, useTheme } from "@mui/material";
 import ErrorPage from "./ErrorPage";
 import { errorConfig } from "./errorConfig";
 
@@ -15,6 +15,7 @@ const ErrorIndex = () => {
   const { code: urlCode } = useParams();
   const code = errorConfig[urlCode] ? urlCode : "404";
   const navigate = useNavigate();
+  const theme = useTheme();
 
   const error = errorConfig[code];
 
@@ -48,7 +49,7 @@ const ErrorIndex = () => {
             justifyContent: "center",
           }}
         >
-          <Button variant="contained" sx={{color: "common.white"}} onClick={() => navigate("/")}>
+          <Button variant="contained" sx={{color: theme.palette.primary.contrastText}} onClick={() => navigate("/")}>
             بازگشت
           </Button>
         </Box>

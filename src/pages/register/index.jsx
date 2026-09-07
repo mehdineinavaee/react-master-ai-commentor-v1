@@ -398,9 +398,17 @@ const Register = () => {
                       label="شماره موبایل"
                       autoComplete="tel"
                       placeholder="9999999999"
+                      inputProps={{
+                        maxLength: 10,
+                        inputMode: "numeric",
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
+                        },
+                      }}
                       sx={inputSx}
                       startAdornment={
-                        <InputAdornment position="start">
+                        <InputAdornment position="end">
                           <PhoneAndroid
                             sx={{
                               color: "text.secondary",
@@ -410,7 +418,7 @@ const Register = () => {
                         </InputAdornment>
                       }
                       endAdornment={
-                        <InputAdornment position="end">
+                        <InputAdornment position="start">
                           <Typography
                             variant="body2"
                             fontWeight={700}
@@ -424,16 +432,6 @@ const Register = () => {
                           </Typography>
                         </InputAdornment>
                       }
-                      slotProps={{
-                        htmlInput: {
-                          maxLength: 10,
-                          inputMode: "numeric",
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
-                        },
-                      }}
                     />
 
                     {usernameError && (
@@ -470,7 +468,7 @@ const Register = () => {
                         label="رمز عبور"
                         sx={inputSx}
                         startAdornment={
-                          <InputAdornment position="start">
+                          <InputAdornment position="end">
                             <LockOutlined
                               sx={{
                                 color: "text.secondary",
@@ -480,7 +478,7 @@ const Register = () => {
                           </InputAdornment>
                         }
                         endAdornment={
-                          <InputAdornment position="end">
+                          <InputAdornment position="start">
                             <IconButton
                               aria-label="نمایش رمز عبور"
                               onClick={handleShowPassword}
@@ -497,12 +495,11 @@ const Register = () => {
                             </IconButton>
                           </InputAdornment>
                         }
-                        slotProps={{
-                          htmlInput: {
-                            style: {
-                              direction: "ltr",
-                              textAlign: "center",
-                            },
+                        inputProps={{
+                          maxLength: 30,
+                          style: {
+                            direction: "ltr",
+                            textAlign: "center",
                           },
                         }}
                       />
@@ -537,7 +534,7 @@ const Register = () => {
                       label="تکرار رمز عبور"
                       sx={inputSx}
                       startAdornment={
-                        <InputAdornment position="start">
+                        <InputAdornment position="end">
                           <LockOutlined
                             sx={{
                               color: "text.secondary",
@@ -547,7 +544,7 @@ const Register = () => {
                         </InputAdornment>
                       }
                       endAdornment={
-                        <InputAdornment position="end">
+                        <InputAdornment position="start">
                           <IconButton
                             aria-label="نمایش تکرار رمز عبور"
                             onClick={handleShowConfirmPassword}
@@ -564,12 +561,11 @@ const Register = () => {
                           </IconButton>
                         </InputAdornment>
                       }
-                      slotProps={{
-                        htmlInput: {
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
+                      inputProps={{
+                        maxLength: 30,
+                        style: {
+                          direction: "ltr",
+                          textAlign: "center",
                         },
                       }}
                     />
@@ -675,7 +671,7 @@ const Register = () => {
                         ${theme.palette.primary.dark}
                       )`,
 
-                      color: "common.white",
+                      color: theme.palette.primary.contrastText,
 
                       boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
 

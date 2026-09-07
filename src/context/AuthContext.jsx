@@ -82,7 +82,11 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   const newTemporaryCode = async (username = null) => {
+    if (isSendingCode) return;
+
     try {
+      setIsSendingCode(true);
+
       const obj = {
         username: username,
       };
@@ -101,6 +105,8 @@ export const AuthContextProvider = ({ children }) => {
           message: ex.response.data.errors.popup[0],
         });
       }
+    } finally {
+      setIsSendingCode(false);
     }
   };
 
