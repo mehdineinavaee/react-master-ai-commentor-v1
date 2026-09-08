@@ -2,65 +2,46 @@ import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import AuthContext from "../../context/AuthContext";
-import SettingsContext from "../../context/SettingsContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
 
 import useLogin from "../../hooks/useLogin";
 import { handleValidationErrors } from "../../errors/HandleValidationErrors";
 
+import AuthLayout from "../../layouts/auth/AuthLayout";
+import AuthHeader from "../../layouts/auth/AuthHeader";
+import PasswordInput from "../../layouts/auth/PasswordInput";
+import AuthButton from "../../layouts/auth/AuthButton";
+
 import {
   Box,
-  Button,
   Checkbox,
-  Divider,
   FormControl,
   FormControlLabel,
   FormHelperText,
   Grid,
-  IconButton,
   InputAdornment,
   InputLabel,
   OutlinedInput,
-  Paper,
   Stack,
   Typography,
-  Avatar,
-  useTheme,
 } from "@mui/material";
 
 import {
-  ArrowBack,
   LockOutlined,
-  PhoneAndroid,
-  Visibility,
-  VisibilityOff,
+  PhoneAndroid
 } from "@mui/icons-material";
-
-import JamehMosque from "../../assets/images/Jameh-Mosque.jpg";
 
 const Login = () => {
   const { login } = useContext(AuthContext);
   const { handleOpenSnackbar } = useSnackbarContext();
-  const { baseImageUrl, settings } = useContext(SettingsContext);
 
   const navigate = useNavigate();
-  const theme = useTheme();
-
-  const [showPassword, setShowPassword] = useState(false);
 
   const [remember, setRemember] = useState(
     JSON.parse(localStorage.getItem("remember")) ?? false,
   );
 
   const [loadingLoginButton, setLoadingLoginButton] = useState(true);
-
-  const handleClickShowPassword = () => {
-    setShowPassword((show) => !show);
-  };
-
-  const coverImage = settings?.login_image
-    ? `${baseImageUrl}/${settings.login_image}`
-    : JamehMosque;
 
   const {
     username,
@@ -128,541 +109,227 @@ const Login = () => {
   };
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        px: {
-          xs: 1.5,
-          sm: 2,
-          md: 0,
-        },
+    <AuthLayout>
+      {/* ========================================
+        HEADER
+      ======================================== */}
 
-        py: {
-          xs: 2,
-          sm: 3,
-          md: 4,
-        },
-      }}
-    >
-      <Paper
-        elevation={0}
+      <AuthHeader
+        icon={<LockOutlined sx={{ fontSize: 34 }} />}
+        title="ورود به حساب کاربری"
+      />
+
+      {/* ========================================
+        FORM
+      ======================================== */}
+
+      <Box
         sx={{
-          width: "100%",
-          maxWidth: 1200,
-
-          position: "relative",
-          display: "flex",
-
-          flexDirection: {
-            xs: "column",
-            md: "row",
+          px: {
+            xs: 3,
+            sm: 5,
           },
 
-          // برای اتصال تصویر موبایل به گردی Paper
-          overflow: "hidden",
-
-          borderRadius: {
-            xs: 4,
+          py: {
+            xs: 3,
             sm: 4,
-            md: 5,
           },
-
-          // Glass effect
-          background:
-            theme.palette.mode === "dark"
-              ? "linear-gradient(135deg, rgba(35, 38, 50, 0.72), rgba(18, 20, 28, 0.58))"
-              : "linear-gradient(135deg, rgba(255,255,255,0.72), rgba(245,248,255,0.58))",
-
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-
-          border:
-            theme.palette.mode === "dark"
-              ? "1px solid rgba(255,255,255,0.12)"
-              : "1px solid rgba(255,255,255,0.75)",
-
-          boxShadow:
-            theme.palette.mode === "dark"
-              ? `
-            0 40px 100px rgba(0,0,0,0.45),
-            0 15px 35px rgba(0,0,0,0.25),
-            inset 0 1px 0 rgba(255,255,255,0.08)
-          `
-              : `
-            0 40px 100px rgba(20,30,60,0.16),
-            0 15px 35px rgba(20,30,60,0.08),
-            inset 0 1px 0 rgba(255,255,255,0.9)
-          `,
         }}
       >
-        {/* =============================================
-            MOBILE HEADER BACKGROUND
-            فقط در موبایل تا Divider
-        ============================================= */}
+        <Grid container spacing={2.2}>
+          {/* MOBILE */}
 
-        <Box
-          sx={{
-            display: {
-              xs: "block",
-              md: "none",
-            },
-
-            position: "absolute",
-
-            top: 0,
-            left: 0,
-            right: 0,
-
-            // ارتفاع تصویر موبایل
-            height: 185,
-
-            backgroundImage: `url("${coverImage}")`,
-            backgroundPosition: "center top",
-            backgroundSize: "cover",
-            backgroundRepeat: "no-repeat",
-
-            opacity: {
-              xs: 0.48,
-              sm: 0.42,
-            },
-
-            transform: "scale(1.04)",
-
-            pointerEvents: "none",
-
-            zIndex: 0,
-          }}
-        />
-
-        {/* =============================================
-            DESKTOP COVER
-        ============================================= */}
-
-        <Box
-          sx={{
-            position: "relative",
-
-            width: "50%",
-
-            minHeight: 600,
-
-            display: {
-              xs: "none",
-              md: "flex",
-            },
-
-            alignItems: "center",
-            justifyContent: "center",
-
-            overflow: "hidden",
-
-            background: `url("${coverImage}") center/cover no-repeat`,
-
-            zIndex: 1,
-          }}
-        />
-
-        {/* =============================================
-            LOGIN FORM
-        ============================================= */}
-
-        <Box
-          sx={{
-            position: "relative",
-
-            width: {
-              xs: "100%",
-              md: "50%",
-            },
-
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-
-            px: {
-              xs: 2.5,
-              sm: 4,
-              md: 5,
-              lg: 6,
-            },
-
-            py: {
-              xs: 4,
-              sm: 5,
-              md: 5,
-            },
-
-            boxSizing: "border-box",
-
-            zIndex: 1,
-          }}
-        >
-          <Box
-            sx={{
-              width: "100%",
-              maxWidth: 520,
-            }}
-          >
-            {/* ========================================
-                HEADER
-            ======================================== */}
-
-            <Box
-              sx={{
-                position: "relative",
-
-                textAlign: "center",
-
-                pt: {
-                  xs: 1,
-                  sm: 2,
-                },
-
-                pb: 3,
-              }}
+          <Grid size={{ xs: 12 }}>
+            <FormControl
+              fullWidth
+              variant="outlined"
+              error={Boolean(usernameError)}
+              required
             >
-              <Avatar
-                sx={{
-                  width: 68,
-                  height: 68,
+              <InputLabel htmlFor="username">شماره موبایل</InputLabel>
 
-                  mx: "auto",
-                  mb: 2,
-
-                  background: `linear-gradient(
-                135deg,
-                ${theme.palette.primary.main},
-                ${theme.palette.secondary.main}
-              )`,
-
-                  color: "#fff",
-
-                  boxShadow: `0 10px 30px ${theme.palette.primary.main}40`,
-                }}
-              >
-                <LockOutlined sx={{ fontSize: 34 }} />
-              </Avatar>
-
-              <Typography
-                component="h1"
-                variant="h5"
-                fontWeight={800}
-                color="text.primary"
-                sx={{
-                  mb: 2,
-                }}
-              >
-                ورود به حساب کاربری
-              </Typography>
-            </Box>
-
-            {/* ========================================
-                FORM
-            ======================================== */}
-
-            <Box
-              sx={{
-                px: {
-                  xs: 3,
-                  sm: 5,
-                },
-
-                py: {
-                  xs: 3,
-                  sm: 4,
-                },
-              }}
-            >
-              <Grid container spacing={2.2}>
-                {/* MOBILE */}
-
-                <Grid size={{ xs: 12 }}>
-                  <FormControl
-                    fullWidth
-                    variant="outlined"
-                    error={Boolean(usernameError)}
-                    required
-                  >
-                    <InputLabel htmlFor="username">شماره موبایل</InputLabel>
-
-                    <OutlinedInput
-                      id="username"
-                      type="tel"
-                      label="شماره موبایل"
-                      autoComplete="tel"
-                      placeholder="9999999999"
-                      onChange={handleUsernameChange}
-                      sx={inputSx}
-                      startAdornment={
-                        <InputAdornment position="end">
-                          <PhoneAndroid
-                            sx={{
-                              color: "text.secondary",
-                              fontSize: 21,
-                            }}
-                          />
-                        </InputAdornment>
-                      }
-                      endAdornment={
-                        <InputAdornment position="start">
-                          <Typography
-                            variant="body2"
-                            fontWeight={700}
-                            sx={{
-                              direction: "rtl",
-                              color: "primary.main",
-                              pl: 1,
-                            }}
-                          >
-                            +98
-                          </Typography>
-                        </InputAdornment>
-                      }
-                      inputProps={{
-                        maxLength: 10,
-                        inputMode: "numeric",
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
-                        },
-                      }}
-                    />
-
-                    {usernameError && (
-                      <FormHelperText>{usernameError}</FormHelperText>
-                    )}
-                  </FormControl>
-                </Grid>
-
-                {/* PASSWORD */}
-
-                <Grid size={{ xs: 12 }}>
-                  <FormControl
-                    fullWidth
-                    variant="outlined"
-                    error={Boolean(passwordError)}
-                    required
-                  >
-                    <InputLabel htmlFor="password">رمز عبور</InputLabel>
-
-                    <OutlinedInput
-                      id="password"
-                      value={password ?? ""}
-                      onChange={handlePasswordChange}
-                      autoComplete="current-password"
-                      placeholder="رمز عبور"
-                      type={showPassword ? "text" : "password"}
-                      label="رمز عبور"
-                      sx={inputSx}
-                      startAdornment={
-                        <InputAdornment position="end">
-                          <LockOutlined
-                            sx={{
-                              color: "text.secondary",
-                              fontSize: 21,
-                            }}
-                          />
-                        </InputAdornment>
-                      }
-                      endAdornment={
-                        <InputAdornment position="start">
-                          <IconButton
-                            aria-label={
-                              showPassword
-                                ? "مخفی کردن رمز عبور"
-                                : "نمایش رمز عبور"
-                            }
-                            onClick={handleClickShowPassword}
-                            edge="end"
-                            sx={{
-                              borderRadius: 2,
-                            }}
-                          >
-                            {showPassword ? <VisibilityOff /> : <Visibility />}
-                          </IconButton>
-                        </InputAdornment>
-                      }
-                      inputProps={{
-                        maxLength: 30,
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
-                        },
-                      }}
-                    />
-
-                    {passwordError && (
-                      <FormHelperText>{passwordError}</FormHelperText>
-                    )}
-                  </FormControl>
-                </Grid>
-
-                {/* REMEMBER + FORGOT PASSWORD */}
-
-                <Grid size={{ xs: 12 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-
-                      gap: {
-                        xs: 1.5,
-                        sm: 0,
-                      },
-
-                      width: "100%",
-                    }}
-                  >
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          size="small"
-                          checked={remember}
-                          onChange={(event) =>
-                            setRemember(event.target.checked)
-                          }
-                          sx={{
-                            color: "text.disabled",
-
-                            "&.Mui-checked": {
-                              color: "primary.main",
-                            },
-
-                            mr: "3px",
-                          }}
-                        />
-                      }
-                      label={
-                        <Typography variant="body2" color="text.secondary">
-                          مرا به خاطر بسپار
-                        </Typography>
-                      }
+              <OutlinedInput
+                id="username"
+                type="tel"
+                label="شماره موبایل"
+                autoComplete="tel"
+                placeholder="9999999999"
+                onChange={handleUsernameChange}
+                sx={inputSx}
+                startAdornment={
+                  <InputAdornment position="end">
+                    <PhoneAndroid
                       sx={{
-                        m: 0,
+                        color: "text.secondary",
+                        fontSize: 21,
                       }}
                     />
-
+                  </InputAdornment>
+                }
+                endAdornment={
+                  <InputAdornment position="start">
                     <Typography
                       variant="body2"
-                      color="primary.main"
                       fontWeight={700}
                       sx={{
-                        cursor: "pointer",
-
-                        transition: "opacity 0.2s ease",
-
-                        "&:hover": {
-                          opacity: 0.75,
-                        },
+                        direction: "rtl",
+                        color: "primary.main",
+                        pl: 1,
                       }}
-                      onClick={() => navigate("/recovery-password")}
                     >
-                      رمز عبور را فراموش کردم
+                      +98
                     </Typography>
-                  </Box>
-                </Grid>
-
-                {/* LOGIN BUTTON */}
-
-                <Grid size={{ xs: 12 }}>
-                  <Button
-                    variant="contained"
-                    fullWidth
-                    size="large"
-                    loadingPosition="start"
-                    loading={!loadingLoginButton}
-                    disabled={!username || !password}
-                    onClick={handleLogin}
-                    endIcon={loadingLoginButton ? <ArrowBack /> : null}
-                    sx={{
-                      minHeight: 54,
-
-                      mt: 0.5,
-
-                      borderRadius: 3,
-
-                      fontSize: "1rem",
-
-                      fontWeight: 800,
-
-                      background: theme.palette.primary.main,
-
-                      color: theme.palette.primary.contrastText,
-
-                      boxShadow: `0 10px 25px ${theme.palette.primary.main}35`,
-
-                      transition: "transform 0.2s ease, box-shadow 0.2s ease",
-
-                      "&:hover": {
-                        transform: "translateY(-2px)",
-
-                        boxShadow: `0 14px 30px ${theme.palette.primary.main}45`,
-                      },
-
-                      "&:active": {
-                        transform: "translateY(0)",
-                      },
-
-                      "&.Mui-disabled": {
-                        boxShadow: "none",
-                      },
-                    }}
-                  >
-                    ورود به حساب
-                  </Button>
-                </Grid>
-              </Grid>
-
-              {/* REGISTER LINK */}
-
-              <Box
-                sx={{
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "center",
+                  </InputAdornment>
+                }
+                inputProps={{
+                  maxLength: 10,
+                  inputMode: "numeric",
+                  style: {
+                    direction: "ltr",
+                    textAlign: "center",
+                  },
                 }}
-              >
-                <Stack
-                  direction="row"
-                  spacing={0.7}
-                  sx={{
-                    mt: 3,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Typography variant="body2" color="text.secondary">
-                    هنوز ثبت‌نام نکرده‌اید؟
-                  </Typography>
+              />
 
-                  <Typography
-                    component="span"
-                    variant="body2"
-                    fontWeight={800}
-                    onClick={() => navigate("/register")}
+              {usernameError && (
+                <FormHelperText>{usernameError}</FormHelperText>
+              )}
+            </FormControl>
+          </Grid>
+
+          {/* PASSWORD */}
+
+          <Grid size={{ xs: 12 }}>
+            <PasswordInput
+              id="password"
+              label="رمز عبور"
+              value={password}
+              error={passwordError}
+              onChange={handlePasswordChange}
+              autoComplete="current-password"
+            />
+          </Grid>
+
+          {/* REMEMBER + FORGOT PASSWORD */}
+
+          <Grid size={{ xs: 12 }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+
+                gap: {
+                  xs: 1.5,
+                  sm: 0,
+                },
+
+                width: "100%",
+              }}
+            >
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    size="small"
+                    checked={remember}
+                    onChange={(event) => setRemember(event.target.checked)}
                     sx={{
-                      cursor: "pointer",
-                      color: "primary.main",
-                      transition: "opacity 0.2s ease",
+                      color: "text.disabled",
 
-                      "&:hover": {
-                        opacity: 0.75,
+                      "&.Mui-checked": {
+                        color: "primary.main",
                       },
+
+                      mr: "3px",
                     }}
-                  >
-                    ایجاد حساب کاربری
+                  />
+                }
+                label={
+                  <Typography variant="body2" color="text.secondary">
+                    مرا به خاطر بسپار
                   </Typography>
-                </Stack>
-              </Box>
+                }
+                sx={{
+                  m: 0,
+                }}
+              />
+
+              <Typography
+                variant="body2"
+                color="primary.main"
+                fontWeight={700}
+                sx={{
+                  cursor: "pointer",
+
+                  transition: "opacity 0.2s ease",
+
+                  "&:hover": {
+                    opacity: 0.75,
+                  },
+                }}
+                onClick={() => navigate("/recovery-password")}
+              >
+                رمز عبور را فراموش کردم
+              </Typography>
             </Box>
-          </Box>
+          </Grid>
+
+          {/* LOGIN BUTTON */}
+
+          <Grid size={{ xs: 12 }}>
+            <AuthButton
+              loading={!loadingLoginButton}
+              disabled={!username || !password}
+              onClick={handleLogin}
+            >
+              ورود به حساب
+            </AuthButton>
+          </Grid>
+        </Grid>
+
+        {/* REGISTER LINK */}
+
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <Stack
+            direction="row"
+            spacing={0.7}
+            sx={{
+              mt: 3,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Typography variant="body2" color="text.secondary">
+              هنوز ثبت‌نام نکرده‌اید؟
+            </Typography>
+
+            <Typography
+              component="span"
+              variant="body2"
+              fontWeight={800}
+              onClick={() => navigate("/register")}
+              sx={{
+                cursor: "pointer",
+                color: "primary.main",
+                transition: "opacity 0.2s ease",
+
+                "&:hover": {
+                  opacity: 0.75,
+                },
+              }}
+            >
+              ایجاد حساب کاربری
+            </Typography>
+          </Stack>
         </Box>
-      </Paper>
-    </Box>
+      </Box>
+    </AuthLayout>
   );
 };
 

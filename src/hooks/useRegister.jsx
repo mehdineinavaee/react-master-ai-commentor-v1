@@ -6,10 +6,8 @@ const useRegister = () => {
     const [usernameError, setUsernameError] = useState("");
     const [password, setPassword] = useState("");
     const [passwordError, setPasswordError] = useState("");
-    const [showPassword, setShowPassword] = useState(false);
     const [confirmPassword, setConfirmPassword] = useState("");
     const [confirmPasswordError, setConfirmPasswordError] = useState("");
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [tooltipOpen, setTooltipOpen] = useState(false);
 
     const handleUsernameChange = (e) => {
@@ -50,18 +48,11 @@ const useRegister = () => {
         setTooltipOpen(false);
     };
 
-    const handleShowPassword = () => setShowPassword((showPass) => !showPass);
-
-    const handleShowConfirmPassword = () =>
-        setShowConfirmPassword((showPassConfirm) => !showPassConfirm);
-
     return {
         // values
         username,
         password,
-        showPassword,
         confirmPassword,
-        showConfirmPassword,
         tooltipOpen,
 
         // error messages
@@ -72,9 +63,7 @@ const useRegister = () => {
         // setters if needed elsewhere
         setUsername,
         setPassword,
-        setShowPassword,
         setConfirmPassword,
-        setShowConfirmPassword,
         setTooltipOpen,
         setUsernameError,
         setPasswordError,
@@ -86,8 +75,6 @@ const useRegister = () => {
         handleConfirmPasswordChange,
         handleFocus,
         handleBlur,
-        handleShowPassword,
-        handleShowConfirmPassword,
     };
 };
 

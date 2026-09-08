@@ -37,7 +37,7 @@ export default function OptionsMenu() {
   };
 
   const handleChangePassword = () => {
-    navigate("/profile/password");
+    navigate("/user/password");
     setAnchorEl(null);
   };
 

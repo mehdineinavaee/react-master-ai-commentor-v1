@@ -4,7 +4,7 @@ import PrivateRoute from "../utils/PrivateRoute";
 import AuthContext from "../context/AuthContext";
 import Loading from "../components/Loading";
 
-const ChangePasswordPost = lazy(
+const ChangePassword = lazy(
   () => import("../pages/change_password"),
 );
 const MngUsers = lazy(() => import("../pages/users/MngUsers"));
@@ -53,9 +53,9 @@ const AppRoutes = () => {
           path="/admin/roles/:roleId/permissions"
           element={<MngPermissions />}
         />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/profile/password" element={<ChangePasswordPost />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/user/password" element={<ChangePassword />} />
       </Route>
       {/* End Private Routes */}
 

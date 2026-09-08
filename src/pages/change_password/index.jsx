@@ -1,46 +1,111 @@
 import { useState } from "react";
-import useServices from "../../utils/useServices";
+
 import { useSnackbarContext } from "../../context/SnackbarContext";
+
+import useServices from "../../utils/useServices";
 import { persian2english } from "../../components/ConvertDigits";
 import { handleValidationErrors } from "../../errors/HandleValidationErrors";
 import CustomWidthTooltip from "../../styles/customWidthTooltip";
-import {
-  Box,
-  Button,
-  Container,
-  FormControl,
-  FormHelperText,
-  Grid,
-  IconButton,
-  InputAdornment,
-  InputLabel,
-  OutlinedInput,
-  TextField,
-  useTheme,
-} from "@mui/material";
-import { Visibility, Lock } from "@mui/icons-material";
-import formBoxStyle from "../../styles/formBoxStyle";
 import PasswordRules from "../../components/PasswordRules";
+
+import AuthLayout from "../../layouts/auth/AuthLayout";
+import AuthHeader from "../../layouts/auth/AuthHeader";
+import PasswordInput from "../../layouts/auth/PasswordInput";
+import AuthButton from "../../layouts/auth/AuthButton";
+
+import { Box, Grid, Stack, Typography, useTheme } from "@mui/material";
+
+import { LockOutlined } from "@mui/icons-material";
 
 const ChangePassword = () => {
   const { postMethod } = useServices();
   const { handleOpenSnackbar } = useSnackbarContext();
+
   const theme = useTheme();
+
+  // =========================================================
+  // STATE
+  // =========================================================
+
   const [loading, setLoading] = useState(true);
+
   const [currentPassword, setCurrentPassword] = useState("");
   const [currentPasswordError, setCurrentPasswordError] = useState("");
+
   const [newPassword, setNewPassword] = useState("");
   const [newPasswordError, setNewPasswordError] = useState("");
-  const [showNewPassword, setShowNewPassword] = useState(false);
+
   const [confirmPassword, setConfirmPassword] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [tooltipOpen, setTooltipOpen] = useState(false);
 
-  const handleShowNewPassword = () =>
-    setShowNewPassword((showNewPass) => !showNewPass);
-  const handleShowConfirmPassword = () =>
-    setShowConfirmPassword((showConfirmPass) => !showConfirmPass);
+  // =========================================================
+  // CURRENT PASSWORD
+  // =========================================================
+
+  const handleCurrentPasswordChange = (event) => {
+    const currentValue = event.target.value;
+    const value = persian2english(currentValue);
+
+    setCurrentPassword(value);
+
+    if (value.length === 0) {
+      setCurrentPasswordError("تکمیل گزینه رمز فعلی الزامی است");
+    } else {
+      setCurrentPasswordError("");
+    }
+  };
+
+  // =========================================================
+  // NEW PASSWORD
+  // =========================================================
+
+  const handleNewPasswordChange = (event) => {
+    const currentValue = event.target.value;
+    const value = persian2english(currentValue);
+
+    setNewPassword(value);
+
+    if (value.length === 0) {
+      setNewPasswordError("تکمیل گزینه رمز جدید الزامی است");
+    } else {
+      setNewPasswordError("");
+    }
+  };
+
+  // =========================================================
+  // CONFIRM PASSWORD
+  // =========================================================
+
+  const handleConfirmPasswordChange = (event) => {
+    const currentValue = event.target.value;
+    const value = persian2english(currentValue);
+
+    setConfirmPassword(value);
+
+    if (value.length === 0) {
+      setConfirmPasswordError("تکمیل گزینه تکرار رمز جدید الزامی است");
+    } else {
+      setConfirmPasswordError("");
+    }
+  };
+
+  // =========================================================
+  // PASSWORD RULES TOOLTIP
+  // =========================================================
+
+  const handlePasswordFocus = () => {
+    setTooltipOpen(true);
+  };
+
+  const handlePasswordBlur = () => {
+    setTooltipOpen(false);
+  };
+
+  // =========================================================
+  // CHANGE PASSWORD
+  // =========================================================
 
   const handleChangePassword = async () => {
     setLoading(false);
@@ -56,226 +121,182 @@ const ChangePassword = () => {
 
       if (response) {
         handleOpenSnackbar({
+          severity: "success",
           message: "رمز عبور با موفقیت تغییر کرد",
         });
       }
     } catch (ex) {
-      if (ex.response && ex.response?.status === 422) {
+      if (ex.response?.status === 422) {
         const errors = ex.response.data.errors;
+
         const errorMapping = {
           current_password: setCurrentPasswordError,
           new_password: setNewPasswordError,
           confirm_password: setConfirmPasswordError,
         };
+
         handleValidationErrors(errors, errorMapping);
+      }
+
+      if (ex.response?.data?.errors?.popup) {
+        handleOpenSnackbar({
+          severity: "error",
+          message: ex.response.data.errors.popup[0],
+        });
       }
     }
 
     setLoading(true);
   };
 
-  const handleCurrentPasswordChange = (e) => {
-    const currentValue = e.target.value;
-    setCurrentPassword(persian2english(currentValue));
-    if (currentValue?.length === 0) {
-      setCurrentPasswordError("تکمیل گزینه رمز فعلی الزامی است");
-    } else {
-      setCurrentPasswordError("");
-    }
-  };
-
-  const handleNewPasswordChange = (e) => {
-    const currentValue = e.target.value;
-    setNewPassword(persian2english(currentValue));
-    if (currentValue?.length === 0) {
-      setNewPasswordError("تکمیل گزینه رمز جدید الزامی است");
-    } else {
-      setNewPasswordError("");
-    }
-  };
-
-  const handleConfirmPasswordChange = (e) => {
-    const currentValue = e.target.value;
-    setConfirmPassword(persian2english(currentValue));
-    if (currentValue?.length === 0) {
-      setConfirmPasswordError("تکمیل گزینه تکرار رمز جدید الزامی است");
-    } else {
-      setConfirmPasswordError("");
-    }
-  };
-
-  const handleFocus = () => {
-    setTooltipOpen(true);
-  };
-
-  const handleBlur = () => {
-    setTooltipOpen(false);
-  };
-
   return (
-    <Box
-      sx={{
-        height: "85vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Box sx={formBoxStyle(theme)} borderRadius="20px">
-        <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
-          <Container>
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
-                <TextField
-                  value={currentPassword ?? ""}
-                  type="text"
-                  onChange={handleCurrentPasswordChange}
-                  required
-                  autoComplete="off"
-                  fullWidth
-                  label="رمز فعلی"
-                  placeholder="رمز فعلی را وارد کنید"
-                  variant="outlined"
-                  slotProps={{
-                    input: {
-                      endAdornment: (
-                        <InputAdornment position="start">
-                          <Lock />
-                        </InputAdornment>
-                      ),
-                    },
-                    htmlInput: {
-                      min: 0,
-                      style: {
-                        direction: "ltr",
-                        textAlign: "center",
-                      },
-                    },
-                  }}
-                  error={Boolean(currentPasswordError)}
-                  helperText={currentPasswordError}
-                />
-              </Grid>
-              <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
-                <CustomWidthTooltip
-                  title={<PasswordRules />}
-                  open={tooltipOpen}
-                  placement="top-end"
-                >
-                  <FormControl
-                    fullWidth
-                    variant="outlined"
-                    error={Boolean(newPasswordError)}
-                    required
-                    onFocus={handleFocus}
-                    onBlur={handleBlur}
-                  >
-                    <InputLabel htmlFor="newPassword">رمز جدید</InputLabel>
-                    <OutlinedInput
-                      value={newPassword ?? ""}
-                      onChange={handleNewPasswordChange}
-                      autoComplete="off"
-                      placeholder="رمز جدید را وارد کنید"
-                      slotProps={{
-                        input: {
-                          min: 0,
-                          style: {
-                            direction: "ltr",
-                            textAlign: "center",
-                          },
-                        },
-                      }}
-                      type={showNewPassword ? "text" : "password"}
-                      endAdornment={
-                        <InputAdornment position="start">
-                          <IconButton
-                            aria-label="toggle new password visibility"
-                            onClick={handleShowNewPassword}
-                            edge="end"
-                          >
-                            {showNewPassword ? (
-                              <Visibility />
-                            ) : (
-                              <VisibilityOff />
-                            )}
-                          </IconButton>
-                        </InputAdornment>
-                      }
-                      label="رمز جدید"
-                    />
-                    {newPasswordError && (
-                      <FormHelperText>{newPasswordError}</FormHelperText>
-                    )}
-                  </FormControl>
-                </CustomWidthTooltip>
-              </Grid>
-              <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
-                <FormControl
-                  fullWidth
-                  variant="outlined"
-                  error={Boolean(confirmPasswordError)}
-                  required
-                >
-                  <InputLabel htmlFor="confirmPassword">
-                    تکرار رمز جدید
-                  </InputLabel>
-                  <OutlinedInput
-                    value={confirmPassword ?? ""}
-                    onChange={handleConfirmPasswordChange}
-                    autoComplete="off"
-                    placeholder="تکرار رمز جدید را وارد کنید"
-                    type={showConfirmPassword ? "text" : "password"}
-                    slotProps={{
-                      htmlInput: {
-                        min: 0,
-                        style: {
-                          direction: "ltr",
-                          textAlign: "center",
-                        },
-                      },
-                    }}
-                    endAdornment={
-                      <InputAdornment position="start">
-                        <IconButton
-                          aria-label="toggle password visibility"
-                          onClick={handleShowConfirmPassword}
-                          edge="end"
-                        >
-                          {showConfirmPassword ? (
-                            <Visibility />
-                          ) : (
-                            <VisibilityOff />
-                          )}
-                        </IconButton>
-                      </InputAdornment>
-                    }
-                    label="تکرار رمز عبور"
-                  />
-                  {confirmPasswordError && (
-                    <FormHelperText>{confirmPasswordError}</FormHelperText>
-                  )}
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
-                <Button
-                  variant="contained"
-                  size="large"
-                  fullWidth
-                  loadingPosition="start"
-                  loading={!loading}
-                  disabled={
-                    !currentPassword || !newPassword || !confirmPassword
-                  }
-                  onClick={handleChangePassword}
-                >
-                  ثبت
-                </Button>
-              </Grid>
-            </Grid>
-          </Container>
+    <AuthLayout>
+      {/* =================================================
+        HEADER
+      ================================================= */}
+
+      <AuthHeader
+        icon={<LockOutlined sx={{ fontSize: 34 }} />}
+        title="تغییر رمز عبور"
+      />
+
+      {/* =================================================
+        FORM
+      ================================================= */}
+
+      <Box
+        sx={{
+          px: {
+            xs: 3,
+            sm: 5,
+          },
+
+          py: {
+            xs: 3,
+            sm: 4,
+          },
+        }}
+      >
+        <Grid container spacing={2.2}>
+          {/* =================================================
+            CURRENT PASSWORD
+          ================================================= */}
+
+          <Grid size={{ xs: 12 }}>
+            <PasswordInput
+              id="currentPassword"
+              label="رمز فعلی"
+              value={currentPassword}
+              error={currentPasswordError}
+              onChange={handleCurrentPasswordChange}
+              autoComplete="current-password"
+            />
+          </Grid>
+
+          {/* =================================================
+            NEW PASSWORD
+          ================================================= */}
+
+          <Grid size={{ xs: 12 }}>
+            <CustomWidthTooltip
+              title={<PasswordRules />}
+              open={tooltipOpen}
+              placement="top-end"
+            >
+              <PasswordInput
+                id="newPassword"
+                label="رمز جدید"
+                value={newPassword}
+                error={newPasswordError}
+                onChange={handleNewPasswordChange}
+                autoComplete="new-password"
+                onFocus={handlePasswordFocus}
+                onBlur={handlePasswordBlur}
+              />
+            </CustomWidthTooltip>
+          </Grid>
+
+          {/* =================================================
+            CONFIRM PASSWORD
+          ================================================= */}
+
+          <Grid size={{ xs: 12 }}>
+            <PasswordInput
+              id="confirmPassword"
+              label="تکرار رمز جدید"
+              value={confirmPassword}
+              error={confirmPasswordError}
+              onChange={handleConfirmPasswordChange}
+              autoComplete="new-password"
+            />
+          </Grid>
+
+          {/* =================================================
+            CHANGE PASSWORD BUTTON
+          ================================================= */}
+
+          <Grid size={{ xs: 12 }}>
+            <AuthButton
+              loading={!loading}
+              disabled={!currentPassword || !newPassword || !confirmPassword}
+              onClick={handleChangePassword}
+            >
+              تغییر رمز عبور
+            </AuthButton>
+          </Grid>
         </Grid>
+
+        {/* =================================================
+          FOOTER
+        ================================================= */}
+
+        <Box
+          sx={{
+            width: "100%",
+
+            display: "flex",
+
+            justifyContent: "center",
+          }}
+        >
+          <Stack
+            direction="row"
+            spacing={0.7}
+            sx={{
+              mt: 3,
+
+              alignItems: "center",
+
+              justifyContent: "center",
+            }}
+          >
+            <Typography variant="body2" color="text.secondary">
+              رمز عبور خود را به خاطر دارید؟
+            </Typography>
+
+            <Typography
+              component="span"
+              variant="body2"
+              fontWeight={800}
+              onClick={() => window.history.back()}
+              sx={{
+                cursor: "pointer",
+
+                color: "primary.main",
+
+                transition: "opacity 0.2s ease",
+
+                "&:hover": {
+                  opacity: 0.75,
+                },
+              }}
+            >
+              بازگشت
+            </Typography>
+          </Stack>
+        </Box>
       </Box>
-    </Box>
+    </AuthLayout>
   );
 };
 
