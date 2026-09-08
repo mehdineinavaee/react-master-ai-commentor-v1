@@ -21,7 +21,7 @@ const PrivateRoute = () => {
   const staticAllowedPaths = [
     "/dashboard",
     "/profile",
-    "/user/password"
+    "/user/reset/password"
   ];
 
   // به مجوز نیاز دارند و پارامتری هستند

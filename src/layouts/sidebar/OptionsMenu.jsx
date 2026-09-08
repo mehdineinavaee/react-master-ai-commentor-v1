@@ -12,6 +12,7 @@ import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import MenuButton from "./MenuButton";
 import AuthContext from "../../context/AuthContext";
+import MenuContext from "../../context/MenuContext";
 
 const MenuItem = styled(MuiMenuItem)({
   margin: "2px 0",
@@ -19,9 +20,14 @@ const MenuItem = styled(MuiMenuItem)({
 
 export default function OptionsMenu() {
   const { logout } = React.useContext(AuthContext);
+  const { pages } = React.useContext(MenuContext);
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+
+  const userAccountMenu = pages.find((item) => item.id === "user-account");
+
+  const accountItems = userAccountMenu?.children || [];
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -37,7 +43,7 @@ export default function OptionsMenu() {
   };
 
   const handleChangePassword = () => {
-    navigate("/user/password");
+    navigate("/user/reset/password");
     setAnchorEl(null);
   };
 
@@ -76,13 +82,29 @@ export default function OptionsMenu() {
           },
         }}
       >
-        <MenuItem onClick={handleProfile}>پروفایل</MenuItem>
-        <MenuItem onClick={handleClose}>حساب من</MenuItem>
+        {accountItems.map((item) => (
+          <MenuItem
+            key={item.id}
+            onClick={() => {
+              navigate(item.path);
+              handleClose();
+            }}
+          >
+            {item.icon && <ListItemIcon>{item.icon}</ListItemIcon>}
+
+            <ListItemText primary={item.title} />
+          </MenuItem>
+        ))}
+
         <Divider />
-        <MenuItem onClick={handleChangePassword}>تغییر رمز عبور</MenuItem>
-        <Divider />
-        <MenuItem onClick={async () => await logout()}>
-          <ListItemText>خروج</ListItemText>
+        <MenuItem
+          onClick={async () => {
+            handleClose();
+            await logout();
+          }}
+        >
+          <ListItemText primary="خروج" />
+
           <ListItemIcon>
             <LogoutRoundedIcon fontSize="small" />
           </ListItemIcon>

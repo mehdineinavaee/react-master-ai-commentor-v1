@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import AuthContext from "./AuthContext";
+
 import {
   HelpOutlineOutlined,
   LockResetOutlined,
@@ -12,6 +13,9 @@ import {
   Instagram,
   DashboardOutlined,
   TextsmsOutlined,
+  AccountCircleOutlined,
+  PersonOutlineOutlined,
+  ManageAccountsOutlined,
 } from "@mui/icons-material";
 
 const MenuContext = createContext();
@@ -21,202 +25,286 @@ export default MenuContext;
 
 export const MenuContextProvider = ({ children }) => {
   const { user, currentRole } = useContext(AuthContext);
+
   const [displayMenu, setDisplayMenu] = useState([]);
+  const [mobileMenu, setMobileMenu] = useState([]);
   const [secondarySettingsItem, setSecondarySettingsItem] = useState(false);
+
+  /*
+   * ============================================================
+   * Navigation Menu Definition
+   * ============================================================
+   *
+   * type:
+   *   page  => دارای route است
+   *   group => فقط گروهی برای نمایش children است
+   *
+   * auth:
+   *   any        => همه کاربران
+   *   required   => فقط کاربران واردشده
+   *   guest      => فقط کاربران واردنشده
+   *
+   * permission:
+   *   null       => مجوز خاصی لازم نیست
+   *   "xxx.xxx"  => کاربر باید این مجوز را داشته باشد
+   */
+
   const pages = [
     {
-      id: 1,
-      isPublic: false,
-      onlyWhenLoggedIn: true,
-      permissionKey: "",
+      id: "dashboard",
+      type: "page",
+      title: "داشبورد",
+      path: "/dashboard",
       icon: <DashboardOutlined fontSize="small" />,
       badge: "",
-      title: "داشبورد",
-      path: "dashboard",
+      auth: "required",
+      permission: null,
       children: [],
     },
+
     {
-      id: 2,
-      isPublic: true,
-      permissionKey: "",
-      icon: <GavelOutlined fontSize="small" />,
-      badge: "",
-      title: "قوانین و مقررات",
-      path: "privacy",
-      children: [],
-    },
-    {
-      id: 3,
-      isPublic: true,
-      onlyWhenLoggedOut: true,
-      permissionKey: "",
-      icon: <LockResetOutlined fontSize="small" />,
-      badge: "",
-      title: "بازیابی رمز عبور",
-      path: "recovery-password",
-      children: [],
-    },
-    {
-      id: 4,
-      isPublic: true,
-      permissionKey: "",
+      id: "cart",
+      type: "page",
+      title: "سبد خرید",
+      path: "/cart",
       icon: <ShoppingCartOutlined fontSize="small" />,
       badge: "",
-      title: "سبد خرید",
-      path: "cart",
+      auth: "any",
+      permission: null,
       children: [],
     },
+
     {
-      id: 5,
-      isPublic: false,
-      permissionKey: "users.manage",
-      icon: <GroupOutlined fontSize="small" />,
-      badge: "",
-      title: "مدیریت کاربران",
-      path: "admin/users",
-      children: [],
-    },
-    {
-      id: 6,
-      isPublic: false,
-      permissionKey: "contact.manage",
-      icon: <InfoRounded fontSize="small" />,
-      badge: "",
-      title: "مدیریت تماس با ما",
-      path: "admin/contacts",
-      children: [],
-    },
-    {
-      id: 7,
-      isPublic: false,
-      permissionKey: "faqs.manage",
-      icon: <HelpOutlineOutlined fontSize="small" />,
-      badge: "",
-      title: "مدیریت پرسش‌های متداول",
-      path: "admin/faqs",
-      children: [],
-    },
-    {
-      id: 8,
-      isPublic: false,
-      permissionKey: "privacies.manage",
-      icon: <GavelOutlined fontSize="small" />,
-      badge: "",
-      title: "مدیریت قوانین و مقررات",
-      path: "admin/privacies",
-      children: [],
-    },
-    {
-      id: 9,
-      isPublic: false,
-      permissionKey: "settings.manage",
-      icon: <SettingsRounded fontSize="small" />,
-      badge: "",
-      title: "مدیریت تنظیمات",
-      path: "admin/settings",
-      children: [],
-    },
-    {
-      id: 10,
-      isPublic: false,
-      permissionKey: "roles.manage",
-      icon: <SecurityOutlined fontSize="small" />,
-      badge: "",
-      title: "نقش‌ها و مجوزها",
-      path: "admin/roles",
-      children: [],
-    },
-    {
-      id: 11,
-      isPublic: true,
-      permissionKey: null,
-      icon: <Instagram fontSize="small" />,
-      badge: "",
-      title: "زیر منوی آزمایشی",
+      id: "user-account",
+      type: "group",
+      title: "حساب کاربری",
       path: null,
+      icon: <AccountCircleOutlined fontSize="small" />,
+      badge: "",
+      auth: "required",
+      permission: null,
+
+      // در موبایل داخل Sidebar نمایش داده نشود
+      mobile: false,
+
       children: [
         {
-          id: 11.1,
-          isPublic: true,
-          permissionKey: "instagram.triggers.manage",
+          id: "profile",
+          type: "page",
+          title: "پروفایل",
+          path: "/profile",
+          icon: <PersonOutlineOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "account",
+          type: "page",
+          title: "حساب من",
+          path: "/account",
+          icon: <ManageAccountsOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "change-password",
+          type: "page",
+          title: "تغییر رمز عبور",
+          path: "/user/reset/password",
+          icon: <LockResetOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+      ],
+    },
+
+    {
+      id: "site-information",
+      type: "group",
+      title: "اطلاعات سایت",
+      path: null,
+      icon: <InfoRounded fontSize="small" />,
+      badge: "",
+      auth: "any",
+      permission: null,
+      children: [
+        {
+          id: "privacy",
+          type: "page",
+          title: "قوانین و مقررات",
+          path: "/privacy",
           icon: <GavelOutlined fontSize="small" />,
           badge: "",
-          title: "پرسش‌های متداول",
-          path: "faqs",
+          auth: "any",
+          permission: null,
           children: [],
         },
+
         {
-          id: 11.2,
-          isPublic: true,
-          permissionKey: "instagram.dm_flow.manage",
-          icon: <DashboardOutlined fontSize="small" />,
+          id: "faqs",
+          type: "page",
+          title: "پرسش‌های متداول",
+          path: "/faqs",
+          icon: <HelpOutlineOutlined fontSize="small" />,
           badge: "",
+          auth: "any",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "contact",
+          type: "page",
           title: "تماس با ما",
           path: "/contact",
+          icon: <InfoRounded fontSize="small" />,
+          badge: "",
+          auth: "any",
+          permission: null,
           children: [],
         },
+      ],
+    },
+
+    {
+      id: "system-management",
+      type: "group",
+      title: "مدیریت سامانه",
+      path: null,
+      icon: <SettingsRounded fontSize="small" />,
+      badge: "",
+      auth: "required",
+      permission: null,
+      children: [
         {
-          id: 11.3,
-          isPublic: true,
-          permissionKey: "instagram.conversations.read",
-          icon: <TextsmsOutlined fontSize="small" />,
+          id: "users",
+          type: "page",
+          title: "کاربران",
+          path: "/admin/users",
+          icon: <GroupOutlined fontSize="small" />,
           badge: "",
+          auth: "required",
+          permission: "users.manage",
+          children: [],
+        },
+
+        {
+          id: "roles",
+          type: "page",
+          title: "نقش‌ها و مجوزها",
+          path: "/admin/roles",
+          icon: <SecurityOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: "roles.manage",
+          children: [],
+        },
+
+        {
+          id: "settings",
+          type: "page",
           title: "تنظیمات",
-          path: "/settings",
+          path: "/admin/settings",
+          icon: <SettingsRounded fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: "settings.manage",
           children: [],
         },
       ],
     },
   ];
 
-  useEffect(() => {
-    if (!user) {
-      // فقط صفحات عمومی
-      const publicPages = pages.filter((page) => page.isPublic);
-      setDisplayMenu(publicPages);
-      setSecondarySettingsItem(false);
-    } else {
-      // صفحات براساس مجوزها
-      const filteredPages = filterPagesByPermissions();
-      setDisplayMenu(filteredPages);
-      // بررسی مجوز settings.read
-      const permissionKeys = currentRole?.permissions?.map((p) => p.key);
-      const hasSettingsPermission = permissionKeys?.includes("settings.read");
-      if (hasSettingsPermission) {
-        setSecondarySettingsItem(true);
-      } else {
-        setSecondarySettingsItem(false);
-      }
+  /*
+   * ============================================================
+   * Permission Keys
+   * ============================================================
+   */
+
+  const permissionKeys =
+    currentRole?.permissions?.map((permission) => permission.key) || [];
+
+  /*
+   * ============================================================
+   * Check Authentication
+   * ============================================================
+   */
+
+  const hasAuthAccess = (item) => {
+    switch (item.auth) {
+      case "required":
+        return !!user;
+
+      case "guest":
+        return !user;
+
+      case "any":
+      default:
+        return true;
     }
-    // eslint-disable-next-line
-  }, [user, currentRole]);
+  };
 
-  const filterPagesByPermissions = (items = pages) => {
-    const isLoggedIn = !!user;
+  /*
+   * ============================================================
+   * Check Permission
+   * ============================================================
+   */
 
-    const permissionKeys = currentRole?.permissions?.map((p) => p.key) || [];
+  const hasPermission = (item) => {
+    /*
+     * اگر Permission تعریف نشده باشد،
+     * نیازی به بررسی Permission نیست.
+     */
+    if (!item.permission) {
+      return true;
+    }
 
+    return permissionKeys.includes(item.permission);
+  };
+
+  /*
+   * ============================================================
+   * Filter Menu
+   * ============================================================
+   */
+
+  const filterPages = (items = [], mobile = false) => {
     return items
-      .map((page) => {
-        if (isLoggedIn && page.onlyWhenLoggedOut) {
+      .map((item) => {
+        // آیتم‌هایی که نباید در موبایل نمایش داده شوند
+        if (mobile && item.mobile === false) {
           return null;
         }
 
-        if (!isLoggedIn && page.onlyWhenLoggedIn) {
-          return null;
-        }
-
-        const filteredChildren = page.children?.length
-          ? filterPagesByPermissions(page.children)
+        const filteredChildren = item.children?.length
+          ? filterPages(item.children, mobile)
           : [];
 
-        const hasPermission =
-          page.isPublic ||
-          (page.permissionKey && permissionKeys.includes(page.permissionKey));
+        const authAccess = hasAuthAccess(item);
+        const permissionAccess = hasPermission(item);
 
-        if (hasPermission || filteredChildren.length > 0) {
+        if (item.type === "group") {
+          if (authAccess && filteredChildren.length > 0) {
+            return {
+              ...item,
+              children: filteredChildren,
+            };
+          }
+
+          return null;
+        }
+
+        if (authAccess && permissionAccess) {
           return {
-            ...page,
+            ...item,
             children: filteredChildren,
           };
         }
@@ -226,8 +314,44 @@ export const MenuContextProvider = ({ children }) => {
       .filter(Boolean);
   };
 
+  /*
+   * ============================================================
+   * Update Display Menu
+   * ============================================================
+   */
+
+  useEffect(() => {
+    const filteredPages = filterPages(pages, false);
+    const filteredMobilePages = filterPages(pages, true);
+
+    setDisplayMenu(filteredPages);
+    setMobileMenu(filteredMobilePages);
+
+    /*
+     * settings.read فقط برای secondary settings item
+     */
+    const hasSettingsPermission =
+      !!user && permissionKeys.includes("settings.read");
+
+    setSecondarySettingsItem(hasSettingsPermission);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, currentRole]);
+
+  /*
+   * ============================================================
+   * Context
+   * ============================================================
+   */
+
   return (
-    <MenuContext.Provider value={{ pages: displayMenu, secondarySettingsItem }}>
+    <MenuContext.Provider
+      value={{
+        pages: displayMenu,
+        mobilePages: mobileMenu,
+        secondarySettingsItem,
+      }}
+    >
       {children}
     </MenuContext.Provider>
   );

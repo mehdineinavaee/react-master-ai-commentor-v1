@@ -10,8 +10,9 @@ import {
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 
-export default function DesktopMenu({ items, navigate }) {
+export default function DesktopMenu({ items = [], navigate }) {
   const theme = useTheme();
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [activeMenu, setActiveMenu] = React.useState(null);
 
@@ -26,15 +27,26 @@ export default function DesktopMenu({ items, navigate }) {
   };
 
   const handleNavigate = (path) => {
+    if (!path) return;
+
     handleClose();
-    navigate(`/${path}`);
+    navigate(path);
   };
 
   return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 0.5,
+      }}
+    >
       {items.map((item) => {
         const hasChildren = item.children?.length > 0;
 
+        /*
+         * آیتم‌های معمولی
+         */
         if (!hasChildren) {
           return (
             <Typography
@@ -61,6 +73,9 @@ export default function DesktopMenu({ items, navigate }) {
           );
         }
 
+        /*
+         * آیتم‌های دارای زیرمنو
+         */
         return (
           <React.Fragment key={item.id}>
             <Box

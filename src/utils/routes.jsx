@@ -55,7 +55,7 @@ const AppRoutes = () => {
         />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/user/password" element={<ChangePassword />} />
+        <Route path="/user/reset/password" element={<ChangePassword />} />
       </Route>
       {/* End Private Routes */}
 

@@ -41,17 +41,6 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
 export default function Navbar() {
   const { pages } = React.useContext(MenuContext);
 
-  const toggleDrawer = (anchor, open) => (event) => {
-    if (
-      event.type === "keydown" &&
-      (event.key === "Tab" || event.key === "Shift")
-    ) {
-      return;
-    }
-
-    setState({ ...state, [anchor]: open });
-  };
-
   const navigate = useNavigate();
 
   const theme = useTheme();
@@ -67,6 +56,20 @@ export default function Navbar() {
     bottom: false,
     right: false,
   });
+
+  const toggleDrawer = (anchor, open) => (event) => {
+    if (
+      event?.type === "keydown" &&
+      (event.key === "Tab" || event.key === "Shift")
+    ) {
+      return;
+    }
+
+    setState((prev) => ({
+      ...prev,
+      [anchor]: open,
+    }));
+  };
 
   const handleLogout = async () => {
     setLoadingLogoutButton(false);
