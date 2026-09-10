@@ -1,21 +1,18 @@
-import { useContext } from "react";
-import UsersContext from "../context/UsersContext";
-import { useDialogContext } from "../context/DialogContext";
-import {
-  Stack,
-  Avatar,
-  Skeleton,
-  Grid,
-  Typography,
-  DialogTitle,
-  IconButton,
-} from "@mui/material";
-import { Close } from "@mui/icons-material";
-
 const ShowAvatar = ({ user }) => {
   const { baseProfileUrl } = useContext(UsersContext);
   const { handleCloseDialog } = useDialogContext();
-  const avatarStyle = { width: 300, height: 300, marginBottom: "20px" };
+
+  const avatarStyle = {
+    width: 300,
+    height: 300,
+    marginBottom: "20px",
+  };
+
+  const profileImage = user?.profile?.image?.trim();
+
+  const profileImageUrl = profileImage
+    ? `${baseProfileUrl}${profileImage}`
+    : undefined;
 
   return (
     <>
@@ -33,31 +30,32 @@ const ShowAvatar = ({ user }) => {
           <Close />
         </IconButton>
       </DialogTitle>
+
       <Grid container rowSpacing={3} columnSpacing={2}>
         <Grid size={{ xs: 12, sm: 12, md: 12, lg: 4, xl: 4 }}>
           <Grid
             container
             rowSpacing={1}
             columnSpacing={1}
-            sx={{ marginBottom: "20px", justifyContent: "center" }}
+            sx={{
+              marginBottom: "20px",
+              justifyContent: "center",
+            }}
           >
             <Stack direction="row" sx={{ justifyContent: "center" }}>
-              {user?.profile?.trim() ? (
+              {profileImage ? (
                 <Avatar
-                  src={baseProfileUrl + user.profile}
+                  src={profileImageUrl}
                   alt={user?.last_name}
                   sx={avatarStyle}
                 />
               ) : (
-                <Skeleton
-                  variant="circular"
-                  animation="wave"
-                  sx={avatarStyle}
-                />
+                <Avatar sx={avatarStyle}>{user?.last_name?.charAt(0)}</Avatar>
               )}
             </Stack>
           </Grid>
         </Grid>
+
         <Grid size={{ xs: 12, sm: 12, md: 12, lg: 8, xl: 8 }}>
           <Typography
             sx={{
@@ -77,7 +75,10 @@ const ShowAvatar = ({ user }) => {
           </Typography>
 
           <Typography
-            sx={{ padding: "10px 30px 20px 20px", textAlign: "justify" }}
+            sx={{
+              padding: "10px 30px 20px 20px",
+              textAlign: "justify",
+            }}
           >
             {user?.biography ?? (
               <>
@@ -93,5 +94,3 @@ const ShowAvatar = ({ user }) => {
     </>
   );
 };
-
-export default ShowAvatar;

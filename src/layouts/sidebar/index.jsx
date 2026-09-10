@@ -296,7 +296,7 @@ function Sidebar({ state, toggleDrawer }) {
             <IconButton onClick={handleOpenProfile}>
               <Avatar
                 alt={user?.last_name}
-                src={baseProfileUrl + user?.profile}
+                src={baseProfileUrl + user?.profile?.image.trim()}
                 sx={{
                   width: 56,
                   height: 56,

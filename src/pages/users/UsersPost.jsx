@@ -97,7 +97,7 @@ const UsersPost = ({ user }) => {
                                 ? colors.primary[500]
                                 : colors.secondary[500],
                           }}
-                          src={baseProfileUrl + user?.profile}
+                          src={baseProfileUrl + user?.profile?.image}
                         />
                       </StyledBadge>
                     </IconButton>

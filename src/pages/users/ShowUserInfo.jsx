@@ -94,7 +94,7 @@ const ShowUserInfo = () => {
               >
                 <Avatar
                   sx={{ width: "200px", height: "200px" }}
-                  src={baseProfileUrl + userDetails?.user?.profile}
+                  src={baseProfileUrl + userDetails?.user?.profile?.image}
                 />
               </IconButton>
             </Box>

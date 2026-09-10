@@ -17,7 +17,7 @@ export const UsersContextProvider = ({ children }) => {
   const { postMethodByPageId, getMethod } = useServices();
   const { settings } = useContext(SettingsContext);
 
-  const baseProfileUrl = "/storage/profiles/";
+  const baseProfileUrl = "/storage/profile_images/";
 
   // ==================================================
   // Users List
@@ -25,7 +25,7 @@ export const UsersContextProvider = ({ children }) => {
 
   const [users, setUsers] = useState({
     loading: false,
-    users: [],
+    data: [],
     status: 0,
     pagination: {
       page: 1,
@@ -84,7 +84,7 @@ export const UsersContextProvider = ({ children }) => {
         setUsers((prev) => ({
           ...prev,
           status,
-          users: data?.data ?? [],
+          data: data?.users ?? [],
           pagination: {
             ...prev.pagination,
             from: data?.from ?? 0,

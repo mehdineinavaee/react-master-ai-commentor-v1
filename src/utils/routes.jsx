@@ -87,10 +87,12 @@ const AppRoutes = () => {
           authLoading ? (
             <Loading />
           ) : user !== null ? (
-            !user?.first_name ||
-            !user?.last_name ||
-            !user?.address ||
-            !user?.zip_code ? (
+              !user?.first_name ||
+              !user?.last_name ||
+              !user?.profile?.province_id ||
+              !user?.profile?.city_id ||
+              !user?.profile?.address ||
+              !user?.profile?.zip_code ? (
               <Navigate to="/profile" />
             ) : location?.state?.from?.pathname ? (
               <Navigate to={location.state.from.pathname} />

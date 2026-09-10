@@ -10,6 +10,7 @@ import Cropper from "react-easy-crop";
 
 import useServices from "../../utils/useServices";
 import AuthContext from "../../context/AuthContext";
+import UsersContext from "../../context/UsersContext";
 import ProvinceContext from "../../context/ProvinceContext";
 import { useSnackbarContext } from "../../context/SnackbarContext";
 import UploadProgressBar from "../../components/UploadProgressBar";
@@ -46,7 +47,6 @@ import {
 import {
   CameraAltOutlined,
   Close,
-  EditOutlined,
   LocationOnOutlined,
   PersonOutlineOutlined,
   SaveOutlined,
@@ -59,8 +59,9 @@ import {
 } from "@mui/icons-material";
 
 const Profile = () => {
-  const { user, updateUser } = useContext(AuthContext);
+  const { user, updateUser, currentRole } = useContext(AuthContext);
   const { getAllProvinces, allProvinces } = useContext(ProvinceContext);
+  const { baseProfileUrl } = useContext(UsersContext);
 
   const { getMethod, postMethod, uploadPostMethod } = useServices();
 
@@ -221,12 +222,7 @@ const Profile = () => {
   // Current Profile Image
   // =========================================================
 
-  const currentProfileImage =
-    user?.profile_url ||
-    user?.profile ||
-    user?.avatar ||
-    user?.profile_image ||
-    null;
+  const currentProfileImage = user?.profile?.image.trim() || null;
 
   // =========================================================
   // Profile Completion
@@ -239,7 +235,7 @@ const Profile = () => {
       province,
       city,
       address,
-      zipCode,
+      zipCode.length === 10,
       currentProfileImage,
     ];
 
@@ -333,11 +329,14 @@ const Profile = () => {
 
       const formData = new FormData();
 
-      formData.append("profile", croppedImageBlob, "profile.jpg");
+      formData.append("image", croppedImageBlob, "profile.jpg");
 
-      const { data: response } = await uploadPostMethod("/profile", formData);
+      const { data: response } = await uploadPostMethod(
+        "/profile/image",
+        formData,
+      );
 
-      updateUser(response);
+      updateUser(response.user);
 
       if (response) {
         handleOpenSnackbar({
@@ -583,8 +582,8 @@ const Profile = () => {
                   }}
                 >
                   <Avatar
-                    src={currentProfileImage || undefined}
-                    alt={`${firstName} ${lastName}`}
+                    src={baseProfileUrl + currentProfileImage || undefined}
+                    alt={`${lastName}`}
                     sx={{
                       width: {
                         xs: 120,
@@ -611,7 +610,7 @@ const Profile = () => {
                           : "0 12px 35px rgba(0,0,0,.35)",
                     }}
                   >
-                    {!currentProfileImage && firstName?.charAt(0)}
+                    {!currentProfileImage && lastName?.charAt(0)}
                   </Avatar>
 
                   <Tooltip title="تغییر تصویر">
@@ -666,7 +665,7 @@ const Profile = () => {
                       fontWeight: 800,
                     }}
                   >
-                    {firstName || "نام"} {lastName || "کاربر"}
+                    {firstName || "-"} {lastName}
                   </Typography>
 
                   <Typography
@@ -676,23 +675,9 @@ const Profile = () => {
                       mt: 0.5,
                     }}
                   >
-                    {user?.role?.name || user?.role_name || "کاربر سیستم"}
+                    {currentRole?.role_name ?? "کاربر سیستم"}
                   </Typography>
                 </Box>
-
-                <Button
-                  fullWidth
-                  variant="outlined"
-                  startIcon={<EditOutlined />}
-                  onClick={handleOpenFilePicker}
-                  sx={{
-                    borderRadius: 2.5,
-                    py: 1.1,
-                    fontWeight: 700,
-                  }}
-                >
-                  ویرایش تصویر
-                </Button>
               </Stack>
 
               <Divider sx={{ my: 3 }} />
@@ -1243,7 +1228,7 @@ const Profile = () => {
                     !province ||
                     !city ||
                     !address ||
-                    !zipCode
+                    zipCode.length !== 10
                   }
                   startIcon={<SaveOutlined />}
                   onClick={handleUpdate}
@@ -1282,13 +1267,6 @@ const Profile = () => {
         onClose={handleCloseCropper}
         fullWidth
         maxWidth="sm"
-        PaperProps={{
-          sx: {
-            borderRadius: 4,
-            overflow: "hidden",
-            direction: "rtl",
-          },
-        }}
       >
         <DialogTitle
           sx={{
