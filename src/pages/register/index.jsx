@@ -210,30 +210,34 @@ const Register = () => {
               open={tooltipOpen}
               placement="top-end"
             >
-              <PasswordInput
-                id="password"
-                label="رمز عبور"
-                value={password}
-                error={passwordError}
-                onChange={handlePasswordChange}
-                autoComplete="new-password"
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-              />
+              <Box sx={{ width: "100%" }}>
+                <PasswordInput
+                  id="password"
+                  label="رمز عبور"
+                  value={password}
+                  error={passwordError}
+                  onChange={handlePasswordChange}
+                  autoComplete="new-password"
+                  onFocus={handleFocus}
+                  onBlur={handleBlur}
+                />
+              </Box>
             </CustomWidthTooltip>
           </Grid>
 
           {/* CONFIRM PASSWORD */}
 
           <Grid size={{ xs: 12 }}>
-            <PasswordInput
-              id="confirmPassword"
-              label="تکرار رمز عبور"
-              value={confirmPassword}
-              error={confirmPasswordError}
-              onChange={handleConfirmPasswordChange}
-              autoComplete="new-password"
-            />
+            <Box sx={{ width: "100%" }}>
+              <PasswordInput
+                id="confirmPassword"
+                label="تکرار رمز عبور"
+                value={confirmPassword}
+                error={confirmPasswordError}
+                onChange={handleConfirmPasswordChange}
+                autoComplete="new-password"
+              />
+            </Box>
           </Grid>
 
           {/* PRIVACY */}

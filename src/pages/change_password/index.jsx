@@ -117,7 +117,7 @@ const ChangePassword = () => {
         confirm_password: confirmPassword,
       };
 
-      const response = await postMethod("/password/change", obj);
+      const response = await postMethod("/password/reset", obj);
 
       if (response) {
         handleOpenSnackbar({
@@ -144,9 +144,9 @@ const ChangePassword = () => {
           message: ex.response.data.errors.popup[0],
         });
       }
+    } finally {
+      setLoading(true);
     }
-
-    setLoading(true);
   };
 
   return (
@@ -183,14 +183,16 @@ const ChangePassword = () => {
           ================================================= */}
 
           <Grid size={{ xs: 12 }}>
-            <PasswordInput
-              id="currentPassword"
-              label="رمز فعلی"
-              value={currentPassword}
-              error={currentPasswordError}
-              onChange={handleCurrentPasswordChange}
-              autoComplete="current-password"
-            />
+            <Box sx={{ width: "100%" }}>
+              <PasswordInput
+                id="currentPassword"
+                label="رمز فعلی"
+                value={currentPassword}
+                error={currentPasswordError}
+                onChange={handleCurrentPasswordChange}
+                autoComplete="current-password"
+              />
+            </Box>
           </Grid>
 
           {/* =================================================
@@ -203,16 +205,18 @@ const ChangePassword = () => {
               open={tooltipOpen}
               placement="top-end"
             >
-              <PasswordInput
-                id="newPassword"
-                label="رمز جدید"
-                value={newPassword}
-                error={newPasswordError}
-                onChange={handleNewPasswordChange}
-                autoComplete="new-password"
-                onFocus={handlePasswordFocus}
-                onBlur={handlePasswordBlur}
-              />
+              <Box sx={{ width: "100%" }}>
+                <PasswordInput
+                  id="newPassword"
+                  label="رمز جدید"
+                  value={newPassword}
+                  error={newPasswordError}
+                  onChange={handleNewPasswordChange}
+                  autoComplete="new-password"
+                  onFocus={handlePasswordFocus}
+                  onBlur={handlePasswordBlur}
+                />
+              </Box>
             </CustomWidthTooltip>
           </Grid>
 
@@ -221,14 +225,16 @@ const ChangePassword = () => {
           ================================================= */}
 
           <Grid size={{ xs: 12 }}>
-            <PasswordInput
-              id="confirmPassword"
-              label="تکرار رمز جدید"
-              value={confirmPassword}
-              error={confirmPasswordError}
-              onChange={handleConfirmPasswordChange}
-              autoComplete="new-password"
-            />
+            <Box sx={{ width: "100%" }}>
+              <PasswordInput
+                id="confirmPassword"
+                label="تکرار رمز جدید"
+                value={confirmPassword}
+                error={confirmPasswordError}
+                onChange={handleConfirmPasswordChange}
+                autoComplete="new-password"
+              />
+            </Box>
           </Grid>
 
           {/* =================================================

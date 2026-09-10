@@ -1,4 +1,11 @@
-import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Cropper from "react-easy-crop";
 
 import useServices from "../../utils/useServices";
@@ -46,14 +53,13 @@ import {
   BadgeOutlined,
   HomeOutlined,
   MarkunreadMailboxOutlined,
-  NotesOutlined,
   ZoomInOutlined,
   ZoomOutOutlined,
   CheckCircleOutlined,
 } from "@mui/icons-material";
 
 const Profile = () => {
-  const { user, setUser } = useContext(AuthContext);
+  const { user, updateUser } = useContext(AuthContext);
   const { getAllProvinces, allProvinces } = useContext(ProvinceContext);
 
   const { getMethod, postMethod, uploadPostMethod } = useServices();
@@ -110,48 +116,21 @@ const Profile = () => {
   const [zipCode, setZipCode] = useState("");
   const [zipCodeError, setZipCodeError] = useState("");
 
-  const [biography, setBiography] = useState("");
-  const [biographyError, setBiographyError] = useState("");
-
-  // =========================================================
-  // Initial Data
-  // =========================================================
-
-  useEffect(() => {
-    getAllProvinces();
-
-    // eslint-disable-next-line
-  }, []);
-
-  useEffect(() => {
-    getCitiesByProvinceId();
-
-    // eslint-disable-next-line
-  }, [province]);
-
-  useEffect(() => {
-    if (user) {
-      fillProfileItems();
-    }
-
-    // eslint-disable-next-line
-  }, [user]);
-
   // =========================================================
   // Fill Form
   // =========================================================
 
-  function fillProfileItems() {
+  const fillProfileItems = useCallback(() => {
+    const profile = user?.profile;
+
     setFirstName(user?.first_name ?? "");
     setLastName(user?.last_name ?? "");
 
-    setProvince(user?.province_id ?? "");
-    setCity(user?.city_id ?? "");
+    setProvince(profile?.province_id ?? "");
+    setCity(profile?.city_id ?? "");
 
-    setAddress(user?.address ?? "");
-    setZipCode(user?.zip_code ?? "");
-
-    setBiography(user?.biography ?? "");
+    setAddress(profile?.address ?? "");
+    setZipCode(profile?.zip_code ?? "");
 
     setFirstNameError("");
     setLastNameError("");
@@ -159,43 +138,84 @@ const Profile = () => {
     setCityError("");
     setAddressError("");
     setZipCodeError("");
-    setBiographyError("");
-  }
+  }, [user]);
 
   // =========================================================
   // Cities
   // =========================================================
 
-  async function getCitiesByProvinceId() {
-    if (!province) {
-      setCities([]);
-      setCitiesLoading(false);
-      return;
-    }
+  useEffect(() => {
+    let cancelled = false;
 
-    setCitiesLoading(true);
-
-    try {
-      const { data } = await getMethod(`/provinces/${province}/cities`);
-
-      setCities(data?.cities ?? []);
-
-      /*
-       * اگر شهر فعلی وجود نداشته باشد،
-       * پایتخت استان انتخاب می‌شود.
-       */
-      if (
-        data?.capital &&
-        !data?.cities?.some((item) => String(item.id) === String(city))
-      ) {
-        setCity(data.capital.id);
+    const loadCities = async () => {
+      if (!province) {
+        setCities([]);
+        setCity("");
+        setCitiesLoading(false);
+        return;
       }
-    } catch (ex) {
-      console.error("Error in getCitiesProvinceId:", ex);
-    } finally {
-      setCitiesLoading(false);
+
+      setCitiesLoading(true);
+
+      try {
+        const { data } = await getMethod(`/provinces/${province}/cities`);
+
+        const provinceCities = Array.isArray(data?.cities) ? data.cities : [];
+
+        if (cancelled) return;
+
+        setCities(provinceCities);
+
+        // مرکز استان را به صورت پیش‌فرض انتخاب کن
+        const capitalCityId = data?.capital?.id;
+
+        if (capitalCityId) {
+          const capitalExists = provinceCities.some(
+            (item) => String(item.id) === String(capitalCityId),
+          );
+
+          if (capitalExists) {
+            setCity(capitalCityId);
+          } else {
+            setCity("");
+          }
+        } else {
+          setCity("");
+        }
+      } catch (ex) {
+        console.error("Error loading cities:", ex);
+
+        if (!cancelled) {
+          setCities([]);
+          setCity("");
+        }
+      } finally {
+        if (!cancelled) {
+          setCitiesLoading(false);
+        }
+      }
+    };
+
+    loadCities();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [province, getMethod]);
+
+  // =========================================================
+  // Initial Data
+  // =========================================================
+
+  useEffect(() => {
+    getAllProvinces();
+  }, [getAllProvinces]);
+
+  useEffect(() => {
+    if (user) {
+      fillProfileItems();
     }
-  }
+  }, [user, fillProfileItems]);
 
   // =========================================================
   // Current Profile Image
@@ -220,7 +240,6 @@ const Profile = () => {
       city,
       address,
       zipCode,
-      biography,
       currentProfileImage,
     ];
 
@@ -234,7 +253,6 @@ const Profile = () => {
     city,
     address,
     zipCode,
-    biography,
     currentProfileImage,
   ]);
 
@@ -319,7 +337,7 @@ const Profile = () => {
 
       const { data: response } = await uploadPostMethod("/profile", formData);
 
-      setUser(response);
+      updateUser(response);
 
       if (response) {
         handleOpenSnackbar({
@@ -408,11 +426,6 @@ const Profile = () => {
     setZipCodeError(!value ? "تکمیل گزینه کد پستی الزامی است" : "");
   };
 
-  const handleBiographyChange = (e) => {
-    setBiography(e.target.value);
-    setBiographyError("");
-  };
-
   // =========================================================
   // Update
   // =========================================================
@@ -428,12 +441,15 @@ const Profile = () => {
         city_id: city,
         address,
         zip_code: zipCode,
-        biography: biography?.length > 0 ? biography : null,
       };
 
       const { data: response } = await postMethod("/users/update", obj);
 
-      setUser(response);
+      if (!response?.user) {
+        throw new Error("اطلاعات کاربر در پاسخ سرور وجود ندارد.");
+      }
+
+      updateUser(response.user);
 
       if (response) {
         handleOpenSnackbar({
@@ -441,13 +457,6 @@ const Profile = () => {
         });
       }
     } catch (ex) {
-      if (ex?.response?.status === 404) {
-        handleOpenSnackbar({
-          severity: "error",
-          message: "کاربر قبلاً حذف شده است",
-        });
-      }
-
       if (ex?.response?.status === 422) {
         const errors = ex.response.data.errors;
 
@@ -456,7 +465,6 @@ const Profile = () => {
           last_name: setLastNameError,
           address: setAddressError,
           zip_code: setZipCodeError,
-          biography: setBiographyError,
         };
 
         handleValidationErrors(errors, errorMapping);
@@ -489,9 +497,7 @@ const Profile = () => {
   const inputSx = {
     "& .MuiOutlinedInput-root": {
       borderRadius: 2.5,
-
       backgroundColor: "background.paper",
-
       transition: "box-shadow .2s ease, border-color .2s ease",
 
       "&:hover": {
@@ -505,6 +511,11 @@ const Profile = () => {
 
     "& .MuiInputLabel-root": {
       fontWeight: 500,
+    },
+
+    // وسط‌چین کردن متن داخل Input
+    "& .MuiOutlinedInput-input": {
+      textAlign: "center",
     },
   };
 
@@ -884,7 +895,7 @@ const Profile = () => {
                     required
                     fullWidth
                     label="نام"
-                    placeholder="نام را وارد کنید"
+                    placeholder="نام"
                     error={Boolean(firstNameError)}
                     helperText={firstNameError}
                     autoComplete="off"
@@ -913,7 +924,7 @@ const Profile = () => {
                     required
                     fullWidth
                     label="نام خانوادگی"
-                    placeholder="نام خانوادگی را وارد کنید"
+                    placeholder="نام خانوادگی"
                     error={Boolean(lastNameError)}
                     helperText={lastNameError}
                     autoComplete="off"
@@ -934,7 +945,7 @@ const Profile = () => {
           </Card>
 
           {/* =================================================
-              Location
+            Location
           ================================================== */}
 
           <Card
@@ -1009,7 +1020,13 @@ const Profile = () => {
                     ) : (
                       <Select
                         labelId="province-label"
-                        value={province || ""}
+                        value={
+                          allProvinces?.data?.some(
+                            (item) => String(item.id) === String(province),
+                          )
+                            ? province
+                            : ""
+                        }
                         label="استان"
                         onChange={handleProvinceChange}
                         sx={{
@@ -1060,7 +1077,13 @@ const Profile = () => {
                     ) : (
                       <Select
                         labelId="city-label"
-                        value={city || ""}
+                        value={
+                          cities?.some(
+                            (item) => String(item.id) === String(city),
+                          )
+                            ? city
+                            : ""
+                        }
                         label="شهر"
                         onChange={handleCityChange}
                         sx={{
@@ -1137,7 +1160,7 @@ const Profile = () => {
                     required
                     fullWidth
                     label="کد پستی"
-                    placeholder="10 رقمی"
+                    placeholder="کد پستی 10 رقمی"
                     error={Boolean(zipCodeError)}
                     helperText={zipCodeError}
                     autoComplete="off"
@@ -1201,7 +1224,7 @@ const Profile = () => {
                       mb: 0.5,
                     }}
                   >
-                    ذخیره تغییرات
+                    ثبت اطلاعات
                   </Typography>
 
                   <Typography variant="body2" color="text.secondary">
@@ -1242,7 +1265,7 @@ const Profile = () => {
                     },
                   }}
                 >
-                  ذخیره تغییرات
+                  ثبت اطلاعات
                 </Button>
               </Stack>
             </CardContent>

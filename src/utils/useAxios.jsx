@@ -1,134 +1,291 @@
-import { useContext, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRef } from "react";
 import axios from "axios";
-import { jwtDecode } from "jwt-decode";
-import AuthContext from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
 import { useSnackbarContext } from "../context/SnackbarContext";
-import { errorConfig } from "../errors/errorConfig";
+import AuthContext from "../context/AuthContext";
+import { useContext } from "react";
 
 const useAxios = () => {
-  const navigate = useNavigate();
   const {
     baseURL,
-    accessTokenKey,
     accessToken,
-    setAccessToken,
-    refreshTokenKey,
     refreshToken,
+    setAccessToken,
     setRefreshToken,
     logout,
   } = useContext(AuthContext);
+
   const { handleOpenSnackbar } = useSnackbarContext();
+  const navigate = useNavigate();
 
-  const axiosInstance = axios.create({
-    baseURL,
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      Accept: "application/json",
-      // "Content-Type": "application/json",
-      "My-Selected-Language": "fa",
-    },
-  });
+  // --------------------------------------------------
+  // Refs
+  // --------------------------------------------------
 
-  const isRefreshing = useRef(false);
-  const failedQueue = useRef([]);
+  const accessTokenRef = useRef(accessToken);
+  const refreshTokenRef = useRef(refreshToken);
 
-  const processQueue = (error, token = null) => {
-    failedQueue.current.forEach((prom) => {
-      if (error) {
-        prom.reject(error);
-      } else {
-        prom.resolve(token);
-      }
+  const setAccessTokenRef = useRef(setAccessToken);
+  const setRefreshTokenRef = useRef(setRefreshToken);
+
+  const logoutRef = useRef(logout);
+  const navigateRef = useRef(navigate);
+  const snackbarRef = useRef(handleOpenSnackbar);
+
+  const isRefreshingRef = useRef(false);
+  const failedQueueRef = useRef([]);
+
+  // --------------------------------------------------
+  // Keep refs synchronized
+  // --------------------------------------------------
+
+  accessTokenRef.current = accessToken;
+  refreshTokenRef.current = refreshToken;
+
+  setAccessTokenRef.current = setAccessToken;
+  setRefreshTokenRef.current = setRefreshToken;
+
+  logoutRef.current = logout;
+  navigateRef.current = navigate;
+  snackbarRef.current = handleOpenSnackbar;
+
+  // --------------------------------------------------
+  // Axios instance
+  // --------------------------------------------------
+
+  const axiosInstanceRef = useRef(null);
+
+  if (!axiosInstanceRef.current) {
+    const instance = axios.create({
+      baseURL,
+      headers: {
+        Accept: "application/json",
+      },
     });
 
-    failedQueue.current = [];
-  };
+    // ------------------------------------------------
+    // Process failed requests after refresh
+    // ------------------------------------------------
 
-  axios.defaults.headers.common["My-Selected-Language"] = "fa";
-
-  axiosInstance.interceptors.request.use(
-    async (config) => {
-      if (accessToken) {
-        const { exp } = jwtDecode(accessToken);
-        const isExpired = exp * 1000 < Date.now();
-
-        if (isExpired) {
-          if (isRefreshing.current) {
-            return new Promise((resolve, reject) => {
-              failedQueue.current.push({
-                resolve: (token) => {
-                  config.headers.Authorization = `Bearer ${token}`;
-                  resolve(config);
-                },
-                reject: (err) => reject(err),
-              });
-            });
-          }
-
-          isRefreshing.current = true;
-
-          try {
-            const response = await axios.post(
-              `${baseURL}/access-token/refresh`,
-              {},
-              {
-                headers: { Authorization: `Bearer ${refreshToken}` },
-              },
-            );
-
-            const newAccessToken = response.data.access_token;
-            const newRefreshToken = response.data.refresh_token;
-
-            setAccessToken(newAccessToken);
-            setRefreshToken(newRefreshToken);
-            localStorage.setItem(accessTokenKey, newAccessToken);
-            localStorage.setItem(refreshTokenKey, newRefreshToken);
-
-            processQueue(null, newAccessToken);
-
-            config.headers.Authorization = `Bearer ${newAccessToken}`;
-            config.headers["My-Selected-Language"] = "fa";
-          } catch (e) {
-            processQueue(e, null);
-            logout();
-            throw e;
-          } finally {
-            isRefreshing.current = false;
-          }
+    const processQueue = (error, token = null) => {
+      failedQueueRef.current.forEach(({ resolve, reject }) => {
+        if (error) {
+          reject(error);
         } else {
-          config.headers.Authorization = `Bearer ${accessToken}`;
-          config.headers["My-Selected-Language"] = "fa";
+          resolve(token);
         }
-      }
-
-      return config;
-    },
-    (error) => Promise.reject(error),
-  );
-
-  axiosInstance.interceptors.response.use(
-    (response) => response,
-    (error) => {
-      const status = error.response?.status;
-
-      // خطاهایی که صفحه اختصاصی دارند
-      if (status && errorConfig[status]) {
-        navigate(`/errors/${status}`);
-        return Promise.reject(error);
-      }
-
-      // سایر خطاها
-      handleOpenSnackbar({
-        severity: "error",
-        message: error.response?.data?.message || error.message,
       });
 
-      return Promise.reject(error);
-    },
-  );
+      failedQueueRef.current = [];
+    };
 
-  return axiosInstance;
+    // ------------------------------------------------
+    // Request Interceptor
+    //
+    // IMPORTANT:
+    // This is installed synchronously when the instance
+    // is created, not inside useEffect.
+    // ------------------------------------------------
+
+    instance.interceptors.request.use(
+      (config) => {
+        const token = accessTokenRef.current;
+
+        if (token) {
+          config.headers = config.headers || {};
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+
+        return config;
+      },
+      (error) => Promise.reject(error),
+    );
+
+    // ------------------------------------------------
+    // Response Interceptor
+    // ------------------------------------------------
+
+    instance.interceptors.response.use(
+      (response) => response,
+
+      async (error) => {
+        const originalRequest = error?.config;
+        const status = error?.response?.status;
+
+        // --------------------------------------------
+        // No response from server
+        // --------------------------------------------
+
+        if (!error.response) {
+          return Promise.reject(error);
+        }
+
+        // --------------------------------------------
+        // Only handle 401
+        // --------------------------------------------
+
+        if (status !== 401) {
+          return Promise.reject(error);
+        }
+
+        // --------------------------------------------
+        // Prevent infinite refresh loop
+        // --------------------------------------------
+
+        if (originalRequest?._retry) {
+          return Promise.reject(error);
+        }
+
+        // --------------------------------------------
+        // Refresh token unavailable
+        // --------------------------------------------
+
+        const currentRefreshToken = refreshTokenRef.current;
+
+        if (!currentRefreshToken) {
+          try {
+            await logoutRef.current();
+          } catch (logoutError) {
+            console.error("Logout after 401 failed:", logoutError);
+          }
+
+          return Promise.reject(error);
+        }
+
+        // --------------------------------------------
+        // If refresh is already in progress
+        // wait for it
+        // --------------------------------------------
+
+        if (isRefreshingRef.current) {
+          return new Promise((resolve, reject) => {
+            failedQueueRef.current.push({
+              resolve,
+              reject,
+            });
+          })
+            .then((newToken) => {
+              originalRequest._retry = true;
+
+              originalRequest.headers = originalRequest.headers || {};
+
+              originalRequest.headers.Authorization = `Bearer ${newToken}`;
+
+              return instance(originalRequest);
+            })
+            .catch((queueError) => {
+              return Promise.reject(queueError);
+            });
+        }
+
+        // --------------------------------------------
+        // Start refresh
+        // --------------------------------------------
+
+        originalRequest._retry = true;
+        isRefreshingRef.current = true;
+
+        try {
+          const response = await axios.post(
+            `${baseURL}/refresh`,
+            {
+              refresh_token: currentRefreshToken,
+            },
+            {
+              headers: {
+                Accept: "application/json",
+              },
+            },
+          );
+
+          const data = response?.data;
+
+          const newAccessToken =
+            data?.access_token ?? data?.data?.access_token ?? null;
+
+          const newRefreshToken =
+            data?.refresh_token ??
+            data?.data?.refresh_token ??
+            currentRefreshToken;
+
+          // ------------------------------------------
+          // Refresh failed logically
+          // ------------------------------------------
+
+          if (!newAccessToken) {
+            throw new Error(
+              "Refresh token response did not contain an access token.",
+            );
+          }
+
+          // ------------------------------------------
+          // Update refs FIRST
+          //
+          // This is important because requests can
+          // start immediately after refresh.
+          // ------------------------------------------
+
+          accessTokenRef.current = newAccessToken;
+          refreshTokenRef.current = newRefreshToken;
+
+          // ------------------------------------------
+          // Update AuthContext
+          // ------------------------------------------
+
+          setAccessTokenRef.current(newAccessToken);
+
+          if (newRefreshToken) {
+            setRefreshTokenRef.current(newRefreshToken);
+          }
+
+          // ------------------------------------------
+          // Resolve queued requests
+          // ------------------------------------------
+
+          processQueue(null, newAccessToken);
+
+          // ------------------------------------------
+          // Retry original request
+          // ------------------------------------------
+
+          originalRequest.headers = originalRequest.headers || {};
+
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+
+          return instance(originalRequest);
+        } catch (refreshError) {
+          // ------------------------------------------
+          // Reject queued requests
+          // ------------------------------------------
+
+          processQueue(refreshError, null);
+
+          // ------------------------------------------
+          // Clear authentication
+          // ------------------------------------------
+
+          try {
+            await logoutRef.current();
+          } catch (logoutError) {
+            console.error("Logout after refresh failure failed:", logoutError);
+          }
+
+          return Promise.reject(refreshError);
+        } finally {
+          isRefreshingRef.current = false;
+        }
+      },
+    );
+
+    // ----------------------------------------------
+    // Save instance
+    // ----------------------------------------------
+
+    axiosInstanceRef.current = instance;
+  }
+
+  return axiosInstanceRef.current;
 };
 
 export default useAxios;

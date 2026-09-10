@@ -149,7 +149,7 @@ const TemporaryCode = () => {
         confirm_password: confirmPassword,
       };
 
-      const response = await postMethod("/password/reset", obj);
+      const response = await postMethod("/password/recovery", obj);
 
       const data = await response?.data;
 

@@ -1,4 +1,5 @@
-import { createContext, useState } from "react";
+import { createContext, useCallback, useRef, useState } from "react";
+
 import useServices from "../utils/useServices";
 
 const ProvinceContext = createContext(null);
@@ -15,32 +16,96 @@ export const ProvinceContextProvider = ({ children }) => {
     status: 0,
   });
 
-  async function getAllProvinces() {
-    setAllProvinces((prev) => ({ ...prev, loading: true }));
+  // =========================================================
+  // Cache / Request Guard
+  // =========================================================
 
-    try {
-      const response = await getMethod("/provinces");
-      const data = await response?.data;
-      const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setAllProvinces((prev) => ({ ...prev, status }));
+  const provincesLoadedRef = useRef(false);
+  const provincesRequestRef = useRef(null);
 
-      if (status >= 200 && status <= 206) {
+  // =========================================================
+  // Get All Provinces
+  // =========================================================
+
+  const getAllProvinces = useCallback(async () => {
+    /*
+     * اگر استان‌ها قبلاً با موفقیت دریافت شده‌اند،
+     * درخواست جدید ارسال نکن.
+     */
+    if (provincesLoadedRef.current) {
+      return;
+    }
+
+    /*
+     * اگر درخواست قبلی هنوز در حال اجراست،
+     * درخواست جدید ایجاد نکن.
+     *
+     * این قسمت مخصوصاً جلوی درخواست تکراری
+     * React StrictMode را می‌گیرد.
+     */
+    if (provincesRequestRef.current) {
+      return provincesRequestRef.current;
+    }
+
+    setAllProvinces((prev) => ({
+      ...prev,
+      loading: true,
+    }));
+
+    const request = (async () => {
+      try {
+        const response = await getMethod("/provinces");
+
+        const data = response?.data;
+        const status = response?.status ?? 0;
+
+        if (status >= 200 && status <= 206) {
+          const provinces = data?.provinces ?? [];
+
+          setAllProvinces({
+            loading: false,
+            data: provinces,
+            status,
+          });
+
+          /*
+           * فقط بعد از موفقیت، cache را معتبر کن.
+           */
+          provincesLoadedRef.current = true;
+        } else {
+          setAllProvinces((prev) => ({
+            ...prev,
+            loading: false,
+            status,
+          }));
+        }
+      } catch (ex) {
+        console.error("Error in getAllProvinces:", ex);
+
+        /*
+         * در صورت خطا loaded را true نمی‌کنیم
+         * تا درخواست بعدی بتواند دوباره تلاش کند.
+         */
         setAllProvinces((prev) => ({
           ...prev,
-          data: data?.provinces,
-          status: response?.status,
+          loading: false,
         }));
+      } finally {
+        provincesRequestRef.current = null;
       }
-    } catch (ex) {
-      console.error(ex);
-    } finally {
-      setAllProvinces((prev) => ({ ...prev, loading: false }));
-    }
-  }
+    })();
+
+    provincesRequestRef.current = request;
+
+    return request;
+  }, [getMethod]);
+
+  // =========================================================
+  // Context
+  // =========================================================
 
   const contextData = {
     allProvinces,
-    setAllProvinces,
     getAllProvinces,
   };
 

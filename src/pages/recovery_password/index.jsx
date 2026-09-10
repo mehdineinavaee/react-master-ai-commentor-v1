@@ -44,7 +44,7 @@ const RecoveryPassword = () => {
       };
 
       const { data: response } = await postMethod(
-        "/password/reset/request",
+        "/password/recovery/request",
         obj,
       );
 

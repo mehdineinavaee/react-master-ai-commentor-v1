@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { keyframes } from "@emotion/react";
 import { IconButton, useTheme } from "@mui/material";
 import { ExpandLess } from "@mui/icons-material";
@@ -31,91 +31,91 @@ const BackToTop = ({ showBelow = 100 }) => {
   const [show, setShow] = useState(false);
   const [strokeOffset, setStrokeOffset] = useState(100);
 
-  // وضعیت انیمیشن
   const isAnimatingRef = useRef(false);
-
-  // شناسه requestAnimationFrame
   const animationRef = useRef(null);
+  const previousScrollBehaviorRef = useRef("");
 
   const radius = 16;
   const circumference = 2 * Math.PI * radius;
 
   // ==========================================
-  // Scroll Handler
+  // Calculate Scroll Progress
   // ==========================================
 
-  const handleScroll = () => {
-    // وقتی BackToTop در حال اجراست،
-    // خود انیمیشن مسئول حلقه است.
-    if (isAnimatingRef.current) {
-      return;
-    }
-
+  const getScrollProgress = useCallback(() => {
     const scrollPosition = window.scrollY;
 
     const scrollHeight =
       document.documentElement.scrollHeight - window.innerHeight;
 
-    const scrolledPercentage =
-      scrollHeight > 0
-        ? Math.min(100, Math.max(0, (scrollPosition / scrollHeight) * 100))
-        : 0;
+    if (scrollHeight <= 0) {
+      return {
+        position: scrollPosition,
+        percentage: 0,
+      };
+    }
 
-    setStrokeOffset(100 - scrolledPercentage);
+    const percentage = Math.min(
+      100,
+      Math.max(0, (scrollPosition / scrollHeight) * 100),
+    );
 
-    setShow(scrollPosition > showBelow);
-  };
+    return {
+      position: scrollPosition,
+      percentage,
+    };
+  }, []);
+
+  // ==========================================
+  // Scroll Handler
+  // ==========================================
+
+  const handleScroll = useCallback(() => {
+    // در زمان انیمیشن، خود requestAnimationFrame
+    // وضعیت progress را کنترل می‌کند.
+    if (isAnimatingRef.current) {
+      return;
+    }
+
+    const { position, percentage } = getScrollProgress();
+
+    setStrokeOffset(100 - percentage);
+    setShow(position > showBelow);
+  }, [getScrollProgress, showBelow]);
 
   // ==========================================
   // Back To Top
   // ==========================================
 
-  const handleClick = () => {
-    // جلوگیری از اجرای همزمان دو انیمیشن
+  const handleClick = useCallback(() => {
     if (isAnimatingRef.current) {
       return;
     }
 
     const startPosition = window.scrollY;
 
-    // اگر همین الان بالای صفحه هستیم
+    // اگر از قبل بالای صفحه هستیم
     if (startPosition <= 0) {
       setStrokeOffset(100);
       setShow(false);
       return;
     }
 
-    // ========================================
-    // شروع انیمیشن
-    // ========================================
-
     isAnimatingRef.current = true;
-
-    // ========================================
-    // بسیار مهم:
-    // Smooth Scroll موجود در CSS را موقتاً خاموش می‌کنیم
-    // ========================================
 
     const html = document.documentElement;
 
-    const previousScrollBehavior = html.style.scrollBehavior;
+    // ذخیره وضعیت فعلی
+    previousScrollBehaviorRef.current = html.style.scrollBehavior;
 
+    // غیرفعال کردن smooth scroll
     html.style.scrollBehavior = "auto";
 
-    // ========================================
-    // مدت زمان حرکت
-    // ========================================
-
     const duration = 1400;
-
-    const startTime = performance.now();
+    const startTime = window.performance.now();
 
     // ========================================
     // Ease In Out
-    //
-    // ابتدا آرام
-    // وسط سریع
-    // انتها آرام
     // ========================================
 
     const easeInOut = (t) => {
@@ -130,27 +130,14 @@ const BackToTop = ({ showBelow = 100 }) => {
       const elapsed = currentTime - startTime;
 
       const progress = Math.min(elapsed / duration, 1);
-
       const easedProgress = easeInOut(progress);
 
-      // موقعیت فعلی صفحه
       const currentPosition = startPosition * (1 - easedProgress);
 
-      // ======================================
-      // حرکت واقعی صفحه
-      //
-      // بدون smooth
-      // ======================================
+      // حرکت صفحه
+      window.scrollTo(0, currentPosition);
 
-      window.scrollTo({
-        top: currentPosition,
-        behavior: "auto",
-      });
-
-      // ======================================
-      // محاسبه درصد اسکرول
-      // ======================================
-
+      // ارتفاع واقعی صفحه
       const scrollHeight =
         document.documentElement.scrollHeight - window.innerHeight;
 
@@ -159,49 +146,33 @@ const BackToTop = ({ showBelow = 100 }) => {
           ? Math.min(100, Math.max(0, (currentPosition / scrollHeight) * 100))
           : 0;
 
-      // ======================================
-      // خالی شدن حلقه
-      // ======================================
-
       setStrokeOffset(100 - scrolledPercentage);
 
-      // ======================================
-      // ادامه انیمیشن
-      // ======================================
-
+      // ادامه
       if (progress < 1) {
-        animationRef.current = requestAnimationFrame(animate);
+        animationRef.current = window.requestAnimationFrame(animate);
 
         return;
       }
 
-      // ======================================
-      // پایان کامل
-      // ======================================
+      // ========================================
+      // Animation Finished
+      // ========================================
 
-      // ابتدا مطمئن شو دقیقاً صفر هستیم
-      window.scrollTo({
-        top: 0,
-        behavior: "auto",
-      });
+      window.scrollTo(0, 0);
 
-      // حلقه کاملاً خالی
       setStrokeOffset(100);
-
-      // دکمه را مخفی کن
       setShow(false);
 
-      // پایان انیمیشن
       isAnimatingRef.current = false;
-
       animationRef.current = null;
 
-      // برگرداندن وضعیت قبلی scroll-behavior
-      html.style.scrollBehavior = previousScrollBehavior;
+      // برگرداندن scroll behavior
+      html.style.scrollBehavior = previousScrollBehaviorRef.current;
     };
 
-    animationRef.current = requestAnimationFrame(animate);
-  };
+    animationRef.current = window.requestAnimationFrame(animate);
+  }, []);
 
   // ==========================================
   // Scroll Listener
@@ -210,19 +181,26 @@ const BackToTop = ({ showBelow = 100 }) => {
   useEffect(() => {
     handleScroll();
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
 
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
+      // لغو animation
+      if (animationRef.current !== null) {
+        window.cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
       }
 
-      // در صورت خروج کامپوننت
-      document.documentElement.style.scrollBehavior = "";
+      isAnimatingRef.current = false;
+
+      // حتماً scroll behavior را restore کن
+      document.documentElement.style.scrollBehavior =
+        previousScrollBehaviorRef.current || "";
     };
-  }, []);
+  }, [handleScroll]);
 
   // ==========================================
   // Render
@@ -256,10 +234,6 @@ const BackToTop = ({ showBelow = 100 }) => {
             },
           }}
         >
-          {/* ========================================
-            Scroll Progress SVG
-          ======================================== */}
-
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 36 36"
@@ -269,11 +243,10 @@ const BackToTop = ({ showBelow = 100 }) => {
               position: "absolute",
               inset: 0,
               transform: "rotate(-90deg)",
+              pointerEvents: "none",
             }}
           >
-            {/* ======================================
-              Track
-            ====================================== */}
+            {/* Track */}
 
             <circle
               cx="18"
@@ -286,9 +259,7 @@ const BackToTop = ({ showBelow = 100 }) => {
               strokeDashoffset={0}
             />
 
-            {/* ======================================
-              Progress
-            ====================================== */}
+            {/* Progress */}
 
             <circle
               cx="18"
@@ -299,9 +270,6 @@ const BackToTop = ({ showBelow = 100 }) => {
               fill="none"
               strokeDasharray={circumference}
               strokeDashoffset={(circumference * strokeOffset) / 100}
-              style={{
-                transition: "none",
-              }}
             />
           </svg>
 

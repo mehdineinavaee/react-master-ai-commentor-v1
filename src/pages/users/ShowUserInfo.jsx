@@ -55,10 +55,13 @@ function a11yProps(index) {
 
 const ShowUserInfo = () => {
   const { id: userId } = useParams();
-  const { baseProfileUrl, getUserById, user } = useContext(UsersContext);
+
+  const { baseProfileUrl, getUserById, userDetails } = useContext(UsersContext);
   const { handleOpenDialog } = useDialogContext();
+
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  
   const [value, setValue] = useState(0);
 
   const handleChange = (event, newValue) => {
@@ -67,14 +70,14 @@ const ShowUserInfo = () => {
 
   useEffect(() => {
     getUserById(userId);
-    // eslint-disable-next-line
-  }, [userId]);
+    // نیازی به eslint-disable نیست چون getUserById با useCallback پایدار شده است
+  }, [userId, getUserById]);
 
   return (
     <Grid container>
       <Grid size={{ xs: 12, sm: 12, md: 12, lg: 3, xl: 3 }}>
         <Fade direction="up" triggerOnce={true}>
-          {user?.loading ? (
+          {userDetails?.loading ? (
             <Box display="flex" sx={{ justifyContent: "center" }}>
               <Skeleton
                 sx={{ width: "200px", height: "200px" }}
@@ -86,12 +89,12 @@ const ShowUserInfo = () => {
             <Box display="flex" sx={{ justifyContent: "center" }}>
               <IconButton
                 onClick={() =>
-                  handleOpenDialog("lg", "", <ShowAvatar user={user?.user} />)
+                  handleOpenDialog("lg", "", <ShowAvatar user={userDetails?.user} />)
                 }
               >
                 <Avatar
                   sx={{ width: "200px", height: "200px" }}
-                  src={baseProfileUrl + user?.user?.profile}
+                  src={baseProfileUrl + userDetails?.user?.profile}
                 />
               </IconButton>
             </Box>
@@ -115,26 +118,26 @@ const ShowUserInfo = () => {
           </Box>
           <CustomTabPanel value={value} index={0}>
             <Stack direction="column" spacing={2}>
-              <UserInfo title="نام و نام خانوادگی:" value={user?.user?.full_name} />
-              {user?.user?.roles?.map((role, index) => (
+              <UserInfo title="نام و نام خانوادگی:" value={userDetails?.user?.full_name} />
+              {userDetails?.user?.roles?.map((role, index) => (
                 <UserInfo
                   key={index}
                   title={`نقش ${index + 1}:`}
                   value={role?.role_name}
                 />
               ))}
-              <UserInfo title="استان:" value={user?.user?.province?.name} />
-              <UserInfo title="شهرستان:" value={user?.user?.city?.name} />
-              <UserInfo title="آدرس:" value={user?.user?.address} />
-              <UserInfo title="کد پستی:" value={user?.user?.zip_code} />
-              <UserInfo title="نام کاربری:" value={user?.user?.username} />
+              <UserInfo title="استان:" value={userDetails?.user?.profile?.province} />
+              <UserInfo title="شهرستان:" value={userDetails?.user?.profile?.city?.name} />
+              <UserInfo title="آدرس:" value={userDetails?.user?.profile?.address} />
+              <UserInfo title="کد پستی:" value={userDetails?.user?.profile?.zip_code} />
+              <UserInfo title="نام کاربری:" value={userDetails?.user?.profile?.username} />
             </Stack>
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
             <Fade direction="up" triggerOnce={true}>
-              {user?.user?.biography ? (
+              {userDetails?.user?.biography ? (
                 <Typography style={{ direction: "rtl" }} color="text.primary">
-                  {user?.user?.biography}
+                  {userDetails?.user?.biography}
                 </Typography>
               ) : (
                 <Skeleton variant="text" height={20} width="100%" />

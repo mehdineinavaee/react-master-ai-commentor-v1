@@ -1,146 +1,231 @@
-import { useContext } from "react";
+import { useCallback, useContext, useMemo } from "react";
+
 import useAxios from "./useAxios";
 import ProgressBarContext from "../context/ProgressBarContext";
 
 const useServices = () => {
   const http = useAxios();
+
   const { setProgress } = useContext(ProgressBarContext);
 
-  async function getMethod(resourceName) {
-    try {
-      const response = await http.get(resourceName);
-      return response;
-    } catch (error) {
-      console.error("Error in getMethod:", error);
-      throw error;
-    }
-  }
+  // ==================================================
+  // GET
+  // ==================================================
 
-  async function postMethodByPageId(resourceName, obj) {
-    try {
-      const response = await http.post(
-        resourceName + "?page=" + obj.page,
-        obj
-      );
-      return response;
-    } catch (error) {
-      console.error("Error in postMethodByPageId:", error);
-      throw error;
-    }
-  }
+  const getMethod = useCallback(
+    async (resourceName) => {
+      try {
+        return await http.get(resourceName);
+      } catch (error) {
+        console.error("Error in getMethod:", error);
 
-  async function postMethod(resourceName, obj) {
-    try {
-      const response = await http.post(resourceName, obj);
-      return response;
-    } catch (error) {
-      console.error("Error in postMethod:", error);
-      throw error;
-    }
-  }
+        throw error;
+      }
+    },
+    [http],
+  );
 
-  async function uploadPostMethod(resourceName, formData) {
-    try {
-      const response = await http.post(resourceName, formData, {
-        // headers: { "Content-Type": "multipart/form-data" },
-        onUploadProgress: function (progressEvent) {
-          if (!progressEvent.total) return; // جلوگیری از خطای تقسیم بر صفر
-          const percentCompleted = Math.round(
-            (progressEvent.loaded / progressEvent.total) * 100
-          );
-          setProgress(percentCompleted);
-          // console.log("Upload Progress:", percentCompleted + "%");
-          // به تب Network برو
-          // بالای صفحه از منوی کشویی، حالت “Slow 3G” یا “Fast 3G” را انتخاب کن
-          if (percentCompleted === 100) {
-            setProgress(0);
-          }
-        },
-      });
-      return response;
-    } catch (error) {
-      console.error("Error in uploadPostMethod:", error);
-      throw error;
-    }
-  }
+  // ==================================================
+  // POST With Page
+  // ==================================================
 
-  // An ID must be in resourceName
-  async function putMethod(resourceName, obj) {
-    try {
-      const response = await http.put(resourceName, obj);
-      return response;
-    } catch (error) {
-      console.error("Error in putMethod:", error);
-      throw error;
-    }
-  }
+  const postMethodByPageId = useCallback(
+    async (resourceName, obj) => {
+      try {
+        return await http.post(`${resourceName}?page=${obj.page}`, obj);
+      } catch (error) {
+        console.error("Error in postMethodByPageId:", error);
 
-  // An ID must be in resourceName
-  async function patchMethod(resourceName, obj) {
-    try {
-      const response = await http.patch(resourceName, obj);
-      return response;
-    } catch (error) {
-      console.error("Error in patchMethod:", error);
-      throw error;
-    }
-  }
+        throw error;
+      }
+    },
+    [http],
+  );
 
-  async function putMethodWithoutObj(resourceName) {
-    try {
-      const response = await http.put(resourceName);
-      return response;
-    } catch (error) {
-      console.error("Error in putMethod:", error);
-      throw error;
-    }
-  }
+  // ==================================================
+  // POST
+  // ==================================================
 
-  async function deleteMethod(resourceName, id) {
-    try {
-      const response = await http.delete(resourceName + "/" + id);
-      return response;
-    } catch (error) {
-      console.error("Error in deleteMethod:", error);
-      throw error;
-    }
-  }
+  const postMethod = useCallback(
+    async (resourceName, obj) => {
+      try {
+        return await http.post(resourceName, obj);
+      } catch (error) {
+        console.error("Error in postMethod:", error);
 
-  async function downloadMethod(
-    resourceName,
-    fileName,
-    mimeType = "application/octet-stream"
-  ) {
-    try {
-      const response = await http.get(resourceName, {
-        responseType: "blob",
-      });
+        throw error;
+      }
+    },
+    [http],
+  );
 
-      // ساخت Blob با نوع MIME
-      const blob = new Blob([response.data], { type: mimeType });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      link.click();
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error in downloadMethod:", error);
-      throw error;
-    }
-  }
+  // ==================================================
+  // Upload POST
+  // ==================================================
 
-  return {
-    getMethod,
-    postMethodByPageId,
-    postMethod,
-    patchMethod,
-    uploadPostMethod,
-    putMethod,
-    putMethodWithoutObj,
-    deleteMethod,
-    downloadMethod,
-  };
+  const uploadPostMethod = useCallback(
+    async (resourceName, formData) => {
+      try {
+        return await http.post(resourceName, formData, {
+          onUploadProgress: (progressEvent) => {
+            if (!progressEvent.total) {
+              return;
+            }
+
+            const percentCompleted = Math.round(
+              (progressEvent.loaded / progressEvent.total) * 100,
+            );
+
+            setProgress(percentCompleted);
+
+            if (percentCompleted === 100) {
+              setProgress(0);
+            }
+          },
+        });
+      } catch (error) {
+        console.error("Error in uploadPostMethod:", error);
+
+        throw error;
+      }
+    },
+    [http, setProgress],
+  );
+
+  // ==================================================
+  // PUT
+  // ==================================================
+
+  const putMethod = useCallback(
+    async (resourceName, obj) => {
+      try {
+        return await http.put(resourceName, obj);
+      } catch (error) {
+        console.error("Error in putMethod:", error);
+
+        throw error;
+      }
+    },
+    [http],
+  );
+
+  // ==================================================
+  // PATCH
+  // ==================================================
+
+  const patchMethod = useCallback(
+    async (resourceName, obj) => {
+      try {
+        return await http.patch(resourceName, obj);
+      } catch (error) {
+        console.error("Error in patchMethod:", error);
+
+        throw error;
+      }
+    },
+    [http],
+  );
+
+  // ==================================================
+  // PUT Without Object
+  // ==================================================
+
+  const putMethodWithoutObj = useCallback(
+    async (resourceName) => {
+      try {
+        return await http.put(resourceName);
+      } catch (error) {
+        console.error("Error in putMethodWithoutObj:", error);
+
+        throw error;
+      }
+    },
+    [http],
+  );
+
+  // ==================================================
+  // DELETE
+  // ==================================================
+
+  const deleteMethod = useCallback(
+    async (resourceName, id) => {
+      try {
+        return await http.delete(`${resourceName}/${id}`);
+      } catch (error) {
+        console.error("Error in deleteMethod:", error);
+
+        throw error;
+      }
+    },
+    [http],
+  );
+
+  // ==================================================
+  // DOWNLOAD
+  // ==================================================
+
+  const downloadMethod = useCallback(
+    async (resourceName, fileName, mimeType = "application/octet-stream") => {
+      try {
+        const response = await http.get(resourceName, {
+          responseType: "blob",
+        });
+
+        const blob = new Blob([response.data], {
+          type: mimeType,
+        });
+
+        const url = window.URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = fileName;
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        document.body.removeChild(link);
+
+        window.URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error("Error in downloadMethod:", error);
+
+        throw error;
+      }
+    },
+    [http],
+  );
+
+  // ==================================================
+  // Return Services
+  // ==================================================
+
+  return useMemo(
+    () => ({
+      getMethod,
+      postMethodByPageId,
+      postMethod,
+      patchMethod,
+      uploadPostMethod,
+      putMethod,
+      putMethodWithoutObj,
+      deleteMethod,
+      downloadMethod,
+    }),
+    [
+      getMethod,
+      postMethodByPageId,
+      postMethod,
+      patchMethod,
+      uploadPostMethod,
+      putMethod,
+      putMethodWithoutObj,
+      deleteMethod,
+      downloadMethod,
+    ],
+  );
 };
 
 export default useServices;

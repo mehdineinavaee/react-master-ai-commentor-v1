@@ -35,7 +35,7 @@ const ErrorIndex = lazy(() => import("../errors/ErrorIndex"));
 
 const AppRoutes = () => {
   const location = useLocation();
-  const { loading, user } = useContext(AuthContext);
+  const { authLoading, user } = useContext(AuthContext);
 
   return (
     <Routes>
@@ -84,7 +84,7 @@ const AppRoutes = () => {
       <Route
         path="/login"
         element={
-          loading ? (
+          authLoading ? (
             <Loading />
           ) : user !== null ? (
             !user?.first_name ||

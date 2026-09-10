@@ -1,16 +1,27 @@
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 import useServices from "./../utils/useServices";
 import SettingsContext from "./SettingsContext";
 
-const UsersContext = createContext();
+const UsersContext = createContext(null);
 UsersContext.displayName = "UsersContext";
 
 export default UsersContext;
 
-export const UsersContextProvider = (props) => {
+export const UsersContextProvider = ({ children }) => {
   const { postMethodByPageId, getMethod } = useServices();
   const { settings } = useContext(SettingsContext);
+
   const baseProfileUrl = "/storage/profiles/";
+
+  // ==================================================
+  // Users List
+  // ==================================================
 
   const [users, setUsers] = useState({
     loading: false,
@@ -26,18 +37,37 @@ export const UsersContextProvider = (props) => {
     },
   });
 
-  const [user, setUser] = useState({
+  // ==================================================
+  // User Details
+  // ==================================================
+
+  const [userDetails, setUserDetails] = useState({
     loading: false,
-    user: [],
+    user: null,
     userCategories: [],
     userCourses: [],
     status: 0,
   });
 
+  // ==================================================
+  // Selected Row
+  // ==================================================
+
   const [selectedRow, setSelectedRow] = useState("");
 
-  async function getUsers() {
-    setUsers(prev => ({ ...prev, loading: true }));
+  const updateSelectedRow = useCallback((value) => {
+    setSelectedRow(value ?? "");
+  }, []);
+
+  // ==================================================
+  // Get Users
+  // ==================================================
+
+  const getUsers = useCallback(async () => {
+    setUsers((prev) => ({
+      ...prev,
+      loading: true,
+    }));
 
     try {
       const obj = {
@@ -46,66 +76,134 @@ export const UsersContextProvider = (props) => {
       };
 
       const response = await postMethodByPageId("/users/list", obj);
-      const data = await response?.data;
-      const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setUsers(prev => ({ ...prev, status }));
+
+      const data = response?.data;
+      const status = response?.status ?? 0;
 
       if (status >= 200 && status <= 206) {
-        setUsers(prev => ({
+        setUsers((prev) => ({
           ...prev,
-          users: data.data,
+          status,
+          users: data?.data ?? [],
           pagination: {
             ...prev.pagination,
-            from: data.from ?? 0,
-            to: data.to ?? 0,
-            total: data.total,
-            lastPage: data.last_page,
+            from: data?.from ?? 0,
+            to: data?.to ?? 0,
+            total: data?.total ?? 0,
+            lastPage: data?.last_page ?? 1,
           },
         }));
-      }
-    } catch (ex) {
-      console.error(ex);
-    } finally {
-      setUsers(prev => ({ ...prev, loading: false }));
-    }
-  }
-
-  async function getUserById(userId) {
-    setUser(prev => ({ ...prev, loading: true }));
-
-    try {
-      const response = await getMethod("/users/" + userId);
-      const data = await response?.data;
-      const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setUser(prev => ({ ...prev, status }));
-
-      if (status >= 200 && status <= 206) {
-        setUser(prev => ({
+      } else {
+        setUsers((prev) => ({
           ...prev,
-          user: data?.user,
-          userCategories: data?.user?.categories,
-          userCourses: data?.courses,
+          status,
         }));
       }
-    } catch (ex) {
-      console.error(ex);
-    } finally {
-      setUser(prev => ({ ...prev, loading: false }));
-    }
-  }
+    } catch (error) {
+      console.error("Error in getUsers:", error);
 
-  const contextData = {
-    baseProfileUrl,
-    users, setUsers,
-    user, setUser,
-    selectedRow, setSelectedRow,
-    getUsers,
-    getUserById
-  };
+      setUsers((prev) => ({
+        ...prev,
+        status: error?.response?.status ?? 0,
+      }));
+    } finally {
+      setUsers((prev) => ({
+        ...prev,
+        loading: false,
+      }));
+    }
+  }, [
+    postMethodByPageId,
+    settings?.settings?.user_rows,
+    users.pagination.page,
+    users.pagination.rows,
+  ]);
+
+  // ==================================================
+  // Get User By ID
+  // ==================================================
+
+  const getUserById = useCallback(
+    async (userId) => {
+      if (!userId) return;
+
+      setUserDetails((prev) => ({
+        ...prev,
+        loading: true,
+      }));
+
+      try {
+        const response = await getMethod(`/users/${userId}`);
+
+        const data = response?.data;
+        const status = response?.status ?? 0;
+
+        if (status >= 200 && status <= 206) {
+          setUserDetails({
+            loading: false,
+            user: data?.user ?? null,
+            userCategories: data?.user?.categories ?? [],
+            userCourses: data?.courses ?? [],
+            status,
+          });
+
+          return;
+        }
+
+        setUserDetails((prev) => ({
+          ...prev,
+          status,
+        }));
+      } catch (error) {
+        console.error("Error in getUserById:", error);
+
+        setUserDetails((prev) => ({
+          ...prev,
+          status: error?.response?.status ?? 0,
+        }));
+      } finally {
+        setUserDetails((prev) => ({
+          ...prev,
+          loading: false,
+        }));
+      }
+    },
+    [getMethod],
+  );
+
+  // ==================================================
+  // Context Data
+  // ==================================================
+
+  const contextData = useMemo(
+    () => ({
+      // Constants
+      baseProfileUrl,
+
+      // Users list
+      users,
+
+      // User details
+      userDetails,
+
+      // Selected row
+      selectedRow,
+      updateSelectedRow,
+
+      // Actions
+      getUsers,
+      getUserById,
+    }),
+    [users, userDetails, selectedRow, updateSelectedRow, getUsers, getUserById],
+  );
+
+  // ==================================================
+  // Provider
+  // ==================================================
 
   return (
     <UsersContext.Provider value={contextData}>
-      {props.children}
+      {children}
     </UsersContext.Provider>
   );
 };
