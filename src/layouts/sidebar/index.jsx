@@ -7,8 +7,6 @@ import UsersContext from "../../context/UsersContext";
 import MenuContext from "../../context/MenuContext";
 import { useDialogContext } from "../../context/DialogContext";
 
-import ShowAvatar from "../../components/ShowAvatar";
-
 import {
   Box,
   Drawer,
@@ -121,25 +119,30 @@ function Sidebar({ state, toggleDrawer }) {
   const { user, currentRole } = useContext(AuthContext);
 
   const { baseProfileUrl } = useContext(UsersContext);
+  const profileImage = user?.profile?.image?.trim();
 
   const { mobilePages } = useContext(MenuContext);
 
-  const { handleOpenDialog } = useDialogContext();
+  const { handleOpenDialog, getAvatarDialog } = useDialogContext();
+  const [pendingDialog, setPendingDialog] = useState(null);
 
-  /*
-   * بستن Sidebar
-   *
-   * toggleDrawer یک تابع سازنده است که
-   * با toggleDrawer("left", false)
-   * یک event handler برمی‌گرداند.
-   */
+  const handleDrawerExited = () => {
+    if (!pendingDialog) return;
+
+    // آزاد کردن focus از Drawer
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    handleOpenDialog(pendingDialog);
+
+    setPendingDialog(null);
+  };
+
   const handleCloseDrawer = () => {
     toggleDrawer("left", false)();
   };
 
-  /*
-   * منوهای مخصوص کاربر مهمان
-   */
   const secondaryListItems = [
     {
       id: "register",
@@ -155,11 +158,9 @@ function Sidebar({ state, toggleDrawer }) {
     },
   ];
 
-  /*
-   * نمایش پروفایل
-   */
-  const handleOpenProfile = () => {
-    handleOpenDialog("lg", "", <ShowAvatar user={user} />);
+  const handleShowAvatar = () => {
+    setPendingDialog(getAvatarDialog());
+    handleCloseDrawer();
   };
 
   return (
@@ -168,61 +169,66 @@ function Sidebar({ state, toggleDrawer }) {
         anchor="left"
         open={state.left}
         onClose={toggleDrawer("left", false)}
+        disableRestoreFocus
         slotProps={{
           paper: {
             sx: {
               width: 300,
             },
           },
+          transition: {
+            onExited: handleDrawerExited,
+          },
         }}
       >
         {/* =========================
-            Header
+          Header
         ========================== */}
 
         <ListItem
           disablePadding
           sx={{
             py: 1,
+            minHeight: 64,
+            px: 2,
           }}
         >
-          <ListItemButton
+          <Box
             sx={{
-              minHeight: 64,
-              px: 2,
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
             }}
           >
-            <ListItemText
-              onClick={() => handlePath("/")}
+            <Box
               sx={{
+                flexGrow: 1,
                 display: "flex",
                 alignItems: "center",
+                cursor: "pointer",
+              }}
+              onClick={() => {
+                navigate("/");
+                handleCloseDrawer();
               }}
             >
               <Fade triggerOnce>
                 <SitemarkIcon />
               </Fade>
-            </ListItemText>
+            </Box>
 
-            <ListItemIcon
-              sx={{
-                minWidth: 0,
-                ml: 1,
-              }}
-            >
-              <Fade triggerOnce>
-                <IconButton onClick={handleCloseDrawer}>
-                  <Close />
-                </IconButton>
-              </Fade>
-            </ListItemIcon>
-          </ListItemButton>
+            <Fade triggerOnce>
+              <IconButton aria-label="بستن منو" onClick={handleCloseDrawer}>
+                <Close />
+              </IconButton>
+            </Fade>
+          </Box>
         </ListItem>
 
         <Divider />
 
         {/* =========================
-            Main Content
+          Main Content
         ========================== */}
 
         <Stack
@@ -233,7 +239,7 @@ function Sidebar({ state, toggleDrawer }) {
           }}
         >
           {/* =========================
-              Main Navigation
+            Main Navigation
           ========================== */}
 
           <List dense>
@@ -246,7 +252,7 @@ function Sidebar({ state, toggleDrawer }) {
           </List>
 
           {/* =========================
-              Guest Actions
+            Guest Actions
           ========================== */}
 
           {!user && (
@@ -277,7 +283,7 @@ function Sidebar({ state, toggleDrawer }) {
         </Stack>
 
         {/* =========================
-            User Account
+          User Account
         ========================== */}
 
         {user && (
@@ -293,10 +299,12 @@ function Sidebar({ state, toggleDrawer }) {
           >
             {/* Avatar */}
 
-            <IconButton onClick={handleOpenProfile}>
+            <IconButton onClick={handleShowAvatar}>
               <Avatar
-                alt={user?.last_name}
-                src={baseProfileUrl + user?.profile?.image.trim()}
+                alt={user?.last_name || "پروفایل"}
+                src={
+                  profileImage ? `${baseProfileUrl}${profileImage}` : undefined
+                }
                 sx={{
                   width: 56,
                   height: 56,

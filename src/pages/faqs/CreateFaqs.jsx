@@ -91,7 +91,7 @@ const CreateFaqs = (props) => {
                   fullWidth
                   variant="outlined"
                   type="text"
-                  value={faQuestion ?? ""}
+                  value={question ?? ""}
                   onChange={handleQuestionChange}
                   autoComplete="off"
                   label="سوال"
@@ -118,8 +118,8 @@ const CreateFaqs = (props) => {
                   fullWidth
                   variant="outlined"
                   type="text"
-                  value={faAnswer ?? ""}
-                  onChange={handleFaAnswerChange}
+                  value={answer ?? ""}
+                  onChange={handleAnswerChange}
                   autoComplete="off"
                   label="جواب"
                   multiline

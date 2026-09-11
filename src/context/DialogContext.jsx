@@ -1,18 +1,28 @@
 import { createContext, useContext, useState } from "react";
 
-const DialogContext = createContext();
+import AuthContext from "./AuthContext";
+import ShowAvatar from "../components/ShowAvatar";
+
+const DialogContext = createContext(null);
+
 DialogContext.displayName = "DialogContext";
 
 const DialogContextProvider = ({ children }) => {
+  const { user } = useContext(AuthContext);
+
   const [openDialog, setOpenDialog] = useState(false);
   const [maxWidthDialog, setMaxWidthDialog] = useState("sm");
   const [dialogTitle, setDialogTitle] = useState("");
-  const [dialogActions, setDialogActions] = useState("");
+  const [dialogContent, setDialogContent] = useState(null);
 
-  const handleOpenDialog = (maxWidth, title, actions) => {
+  const handleOpenDialog = ({
+    maxWidth = "sm",
+    title = "",
+    content = null,
+  }) => {
     setMaxWidthDialog(maxWidth);
     setDialogTitle(title);
-    setDialogActions(actions);
+    setDialogContent(content);
     setOpenDialog(true);
   };
 
@@ -20,15 +30,34 @@ const DialogContextProvider = ({ children }) => {
     setOpenDialog(false);
   };
 
+  // Avatar Dialog
+  const handleShowAvatar = () => {
+    handleOpenDialog({
+      maxWidth: "lg",
+      title: "",
+      content: <ShowAvatar user={user} />,
+    });
+  };
+
+  const getAvatarDialog = () => ({
+    maxWidth: "lg",
+    title: "",
+    content: <ShowAvatar user={user} />,
+  });
+
   return (
     <DialogContext.Provider
       value={{
         maxWidthDialog,
         dialogTitle,
-        dialogActions,
+        dialogContent,
         openDialog,
         handleOpenDialog,
         handleCloseDialog,
+
+        // Avatar
+        handleShowAvatar,
+        getAvatarDialog,
       }}
     >
       {children}
@@ -36,10 +65,15 @@ const DialogContextProvider = ({ children }) => {
   );
 };
 
-// hook
 const useDialogContext = () => {
   const context = useContext(DialogContext);
-  if (!context) throw new Error("useDialogContext must be used within a DialogContextProvider");
+
+  if (!context) {
+    throw new Error(
+      "useDialogContext must be used within a DialogContextProvider",
+    );
+  }
+
   return context;
 };
 

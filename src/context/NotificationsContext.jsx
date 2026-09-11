@@ -1,4 +1,13 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
 import useServices from "../utils/useServices";
 import AuthContext from "./AuthContext";
 
@@ -10,6 +19,10 @@ export default NotificationsContext;
 export const NotificationsContextProvider = ({ children }) => {
   const { postMethodByPageId, putMethodWithoutObj } = useServices();
   const { user } = useContext(AuthContext);
+
+  // =========================================================
+  // State
+  // =========================================================
 
   const [unreadCount, setUnreadCount] = useState({
     loading: false,
@@ -31,78 +44,145 @@ export const NotificationsContextProvider = ({ children }) => {
     },
   });
 
-  useEffect(() => {
-    if (user) {
-      fetchNotifications();
-    }
-    // eslint-disable-next-line
-  }, [user]);
+  // =========================================================
+  // Refs
+  // =========================================================
 
-  const fetchNotifications = async () => {
-    setNotifications(prev => ({ ...prev, loading: true }));
+  const fetchedUserIdRef = useRef(null);
 
-    try {
-      const obj = {
-        page: notifications.pagination.page,
-        rows: notifications.pagination.rows,
-      };
+  // =========================================================
+  // Fetch Notifications
+  // =========================================================
 
-      const response = await postMethodByPageId("/notifications/list", obj);
-      const data = await response?.data;
-      const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setNotifications(prev => ({ ...prev, status }));
+  const fetchNotifications = useCallback(
+    async (page = 1, rows = 10) => {
+      setNotifications((prev) => ({
+        ...prev,
+        loading: true,
+      }));
 
-      if (status >= 200 && status <= 206) {
-        setNotifications(prev => ({
+      try {
+        const obj = {
+          page,
+          rows,
+        };
+
+        const response = await postMethodByPageId("/notifications/list", obj);
+
+        const data = response?.data;
+        const status = response?.status ?? 0;
+
+        if (status >= 200 && status <= 206) {
+          const notificationData = data?.notifications;
+
+          setNotifications((prev) => ({
+            ...prev,
+            status,
+            notifications: notificationData?.data ?? [],
+            pagination: {
+              ...prev.pagination,
+              page: notificationData?.current_page ?? page,
+              from: notificationData?.from ?? 0,
+              to: notificationData?.to ?? 0,
+              total: notificationData?.total ?? 0,
+              lastPage: notificationData?.last_page ?? 1,
+            },
+          }));
+
+          setUnreadCount((prev) => ({
+            ...prev,
+            unreadCount: data?.unread_count ?? 0,
+          }));
+        } else {
+          setNotifications((prev) => ({
+            ...prev,
+            status,
+          }));
+        }
+      } catch (error) {
+        console.error("Error fetching notifications:", error);
+      } finally {
+        setNotifications((prev) => ({
           ...prev,
-          notifications: data?.notifications?.data,
-          pagination: {
-            ...prev.pagination,
-            page: data.notifications.current_page,
-            from: data.notifications.from ?? 0,
-            to: data.notifications.to ?? 0,
-            total: data.notifications.total,
-            lastPage: data.notifications.last_page,
-          },
+          loading: false,
+        }));
+      }
+    },
+    [postMethodByPageId],
+  );
+
+  // =========================================================
+  // Initial Fetch
+  // =========================================================
+
+  useEffect(() => {
+    const userId = user?.id;
+
+    if (!userId) {
+      fetchedUserIdRef.current = null;
+      return;
+    }
+
+    // جلوگیری از درخواست تکراری برای همان کاربر
+    if (fetchedUserIdRef.current === userId) {
+      return;
+    }
+
+    fetchedUserIdRef.current = userId;
+
+    fetchNotifications();
+  }, [user?.id, fetchNotifications]);
+
+  // =========================================================
+  // Mark As Read
+  // =========================================================
+
+  const markAsRead = useCallback(
+    async (id) => {
+      if (!id) return;
+
+      try {
+        await putMethodWithoutObj(`/notifications/${id}/mark-read`);
+
+        setNotifications((prev) => ({
+          ...prev,
+          notifications: prev.notifications.filter(
+            (notification) => notification.id !== id,
+          ),
         }));
 
-        setUnreadCount(prev => ({ ...prev, unreadCount: data?.unread_count }));
+        setUnreadCount((prev) => ({
+          ...prev,
+          unreadCount: Math.max((prev.unreadCount || 0) - 1, 0),
+        }));
+      } catch (error) {
+        console.error("Error marking notification as read:", error);
       }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setNotifications(prev => ({ ...prev, loading: false }));
-    }
-  };
+    },
+    [putMethodWithoutObj],
+  );
 
-  const markAsRead = async (id) => {
-    try {
-      if (!id) return;
-      await putMethodWithoutObj(`/notifications/${id}/mark-read`);
+  // =========================================================
+  // Context Value
+  // =========================================================
 
-      // حذف نوتیفیکیشن از لیست
-      setNotifications(prev => ({
-        ...prev,
-        notifications: prev.notifications.filter(n => n.id !== id)
-      }));
+  const contextData = useMemo(
+    () => ({
+      unreadCount,
+      setUnreadCount,
 
-      // یک عدد از badge کم کن
-      setUnreadCount(prev => ({
-        ...prev,
-        unreadCount: Math.max((prev.unreadCount || 0) - 1, 0)
-      }));
+      notifications,
+      setNotifications,
 
-    } catch (err) {
-      console.error(err);
-    }
-  };
+      fetchNotifications,
+      markAsRead,
+    }),
+    [unreadCount, notifications, fetchNotifications, markAsRead],
+  );
 
-  const contextData = {
-    unreadCount, setUnreadCount,
-    notifications, setNotifications,
-    fetchNotifications,
-    markAsRead
-  };
+  // =========================================================
+  // Render
+  // =========================================================
 
   return (
     <NotificationsContext.Provider value={contextData}>

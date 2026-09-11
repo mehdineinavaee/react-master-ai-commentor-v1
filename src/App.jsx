@@ -1,20 +1,17 @@
-import { useContext } from "react";
 import { CacheProvider } from "@emotion/react";
 import { CssBaseline, Box, Toolbar, Container } from "@mui/material";
 import AppRoutes from "./utils/routes";
-import AuthContext from "./context/AuthContext";
 import ContextProviderWrapper from "./context/index";
 import Footer from "./layouts/footer/index";
 import Navbar from "./layouts/header/index";
 import BackToTop from "./components/BackToTop";
 import SnackBarComponent from "./components/SnackBarComponent";
+import DialogComponent from "./components/DialogComponent";
 import { createEmotionCache } from "./config/emotionCache";
 
 const cache = createEmotionCache("rtl");
 
 function App() {
-  const { user } = useContext(AuthContext);
-
   return (
     <CacheProvider value={cache}>
       <CssBaseline />
@@ -47,6 +44,7 @@ function App() {
           <Footer />
 
           <SnackBarComponent />
+          <DialogComponent />
           <BackToTop showBelow={1} />
         </Box>
       </ContextProviderWrapper>

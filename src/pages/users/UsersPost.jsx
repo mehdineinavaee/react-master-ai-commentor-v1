@@ -56,6 +56,7 @@ const UsersPost = ({ user }) => {
   const colors = tokens(theme.palette.mode);
   const { handleOpenDialog } = useDialogContext();
   const { baseProfileUrl, users } = useContext(UsersContext);
+  const profileImage = user?.profile?.image?.trim();
 
   return (
     <Box className="col-lg-3 col-md-6">
@@ -97,7 +98,11 @@ const UsersPost = ({ user }) => {
                                 ? colors.primary[500]
                                 : colors.secondary[500],
                           }}
-                          src={baseProfileUrl + user?.profile?.image}
+                          src={
+                            profileImage
+                              ? `${baseProfileUrl}${profileImage}`
+                              : undefined
+                          }
                         />
                       </StyledBadge>
                     </IconButton>
@@ -118,7 +123,7 @@ const UsersPost = ({ user }) => {
                   <Link to={`/admin/users/${user?.id}`}>
                     <span
                       style={{
-                        color: "primary.main"
+                        color: "primary.main",
                       }}
                     >
                       {user?.full_name}
