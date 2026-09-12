@@ -49,18 +49,11 @@ const RecoveryPassword = () => {
       );
 
       if (response?.status >= 200 && response?.status <= 206) {
-        if (response.user === null) {
-          handleOpenSnackbar({
-            severity: "error",
-            message: "کاربری با این شماره تماس یافت نشد",
-          });
-        } else {
-          handleOpenSnackbar({
-            message: response.message,
-          });
+        handleOpenSnackbar({
+          message: response.message,
+        });
 
-          navigate(`/recovery-password/${username}`);
-        }
+        navigate(`/recovery-password/${username}`);
       }
     } catch (ex) {
       if (ex.response?.status === 422) {

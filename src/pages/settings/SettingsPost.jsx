@@ -204,12 +204,6 @@ const SettingsPost = () => {
         });
       }
     } catch (ex) {
-      if (ex.response && ex.response.status === 404) {
-        handleOpenSnackbar({
-          severity: "error",
-          message: "رکورد مورد نظر قبلاً حذف شده است",
-        });
-      }
       if (ex.response && ex.response?.status === 422) {
         const errors = ex.response.data.errors;
         const errorMapping = {

@@ -38,12 +38,10 @@ const DeleteRoles = (props) => {
       getRoles();
       setActiveStep((prevActiveStep) => prevActiveStep + 1);
     } catch (ex) {
-      if (ex.response && ex.response.status === 404) {
-        handleOpenSnackbar({
-          severity: "error",
-          message: "رکورد مورد نظر قبلاً حذف شده است",
-        });
-      }
+      handleOpenSnackbar({
+        severity: "error",
+        message: error?.response?.data?.message,
+      });
     } finally {
       setLoadingDestroyButton(false);
     }

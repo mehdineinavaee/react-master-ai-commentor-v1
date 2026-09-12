@@ -121,8 +121,7 @@ const ChangePassword = () => {
 
       if (response) {
         handleOpenSnackbar({
-          severity: "success",
-          message: "رمز عبور با موفقیت تغییر کرد",
+          message: response?.data?.message,
         });
       }
     } catch (ex) {

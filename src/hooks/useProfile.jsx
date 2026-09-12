@@ -391,7 +391,7 @@ const useProfile = () => {
         updateUser(response.user);
 
         handleOpenSnackbar({
-          message: "تصویر پروفایل با موفقیت تغییر کرد",
+          message: response?.message,
         });
 
         handleCloseCropper();
@@ -436,7 +436,7 @@ const useProfile = () => {
       updateUser(response.user);
 
       handleOpenSnackbar({
-        message: "مشخصات کاربر با موفقیت ثبت شد",
+        message: response?.message,
       });
     } catch (error) {
       if (error?.response?.status === 422) {

@@ -257,7 +257,7 @@ const ProfileForm = ({
                     allProvinces?.data?.some(
                       (item) => String(item.id) === String(province),
                     )
-                      ? province
+                      ? String(province)
                       : ""
                   }
                   label="استان"
@@ -271,7 +271,7 @@ const ProfileForm = ({
                     </MenuItem>
                   ) : (
                     allProvinces?.data?.map((item) => (
-                      <MenuItem key={item.id} value={item.id}>
+                      <MenuItem key={item.id} value={String(item.id)}>
                         {item.name}
                       </MenuItem>
                     ))
@@ -302,7 +302,7 @@ const ProfileForm = ({
                   labelId="city-label"
                   value={
                     cities?.some((item) => String(item.id) === String(city))
-                      ? city
+                      ? String(city)
                       : ""
                   }
                   label="شهر"
@@ -315,7 +315,7 @@ const ProfileForm = ({
                     </MenuItem>
                   ) : (
                     cities?.map((item) => (
-                      <MenuItem key={item.id} value={item.id}>
+                      <MenuItem key={item.id} value={String(item.id)}>
                         {item.name}
                       </MenuItem>
                     ))
@@ -325,7 +325,7 @@ const ProfileForm = ({
                 <FormHelperText
                   sx={{
                     lineHeight: 1.8,
-                    textAlign: "justify"
+                    textAlign: "justify",
                   }}
                 >
                   {cityError ||

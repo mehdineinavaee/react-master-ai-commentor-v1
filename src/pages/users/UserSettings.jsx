@@ -85,7 +85,7 @@ const UserSettings = (props) => {
       if (!props?.user?.id) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه کاربر یافت نشد"
+          message: "شناسه کاربر یافت نشد",
         });
         return;
       }
@@ -99,19 +99,17 @@ const UserSettings = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: "تنظیمات با موفقیت انجام شد"
+          message: "تنظیمات با موفقیت انجام شد",
         });
       }
 
       handleCloseDialog();
       getUsers();
     } catch (ex) {
-      if (ex.response && ex.response.status === 404) {
-        handleOpenSnackbar({
-          severity: "error",
-          message: "رکورد مورد نظر قبلاً حذف شده است"
-        });
-      }
+      handleOpenSnackbar({
+        severity: "error",
+        message: error?.response?.data?.message,
+      });
     } finally {
       setLoadingUpdateButton(true);
     }
@@ -136,7 +134,7 @@ const UserSettings = (props) => {
       if (!props?.user?.id) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه کاربر یافت نشد"
+          message: "شناسه کاربر یافت نشد",
         });
         return;
       }
@@ -156,7 +154,9 @@ const UserSettings = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: isChecked ? "کاربر تعلیق شد": "تعلیق حساب کاربری پایان یافت"
+          message: isChecked
+            ? "کاربر تعلیق شد"
+            : "تعلیق حساب کاربری پایان یافت",
         });
       }
     } catch (ex) {
@@ -176,7 +176,7 @@ const UserSettings = (props) => {
       if (!props?.user?.id) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه کاربر یافت نشد"
+          message: "شناسه کاربر یافت نشد",
         });
         return;
       }
@@ -196,7 +196,9 @@ const UserSettings = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: isChecked ? "کاربر بلاک شد" : "وضعیت حساب کاربری از «مسدود شده» به «فعال» تغییر یافت"
+          message: isChecked
+            ? "کاربر بلاک شد"
+            : "وضعیت حساب کاربری از «مسدود شده» به «فعال» تغییر یافت",
         });
       }
     } catch (ex) {
@@ -216,7 +218,7 @@ const UserSettings = (props) => {
       if (!props?.user?.id) {
         handleOpenSnackbar({
           severity: "warning",
-          message: "شناسه کاربر یافت نشد"
+          message: "شناسه کاربر یافت نشد",
         });
         return;
       }
@@ -236,7 +238,7 @@ const UserSettings = (props) => {
 
       if (response) {
         handleOpenSnackbar({
-          message: isChecked ? "حساب کاربری فعال شد" : "حساب کاربری غیرفعال شد"
+          message: isChecked ? "حساب کاربری فعال شد" : "حساب کاربری غیرفعال شد",
         });
       }
     } catch (ex) {
@@ -255,7 +257,8 @@ const UserSettings = (props) => {
         <Grid container rowSpacing={2} columnSpacing={2}>
           <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 12 }}>
             <Alert severity="warning" sx={{ textAlign: "justify" }}>
-              در صورتی که کاربر فرم پروفایل خود را تکمیل نکرده باشد امکان تغییر وضعیت نقش وجود ندارد.
+              در صورتی که کاربر فرم پروفایل خود را تکمیل نکرده باشد امکان تغییر
+              وضعیت نقش وجود ندارد.
             </Alert>
           </Grid>
 
@@ -284,11 +287,7 @@ const UserSettings = (props) => {
                 multiple
                 value={roles ?? []}
                 onChange={handleRolesChange}
-                input={
-                  <OutlinedInput
-                    label="نقش"
-                  />
-                }
+                input={<OutlinedInput label="نقش" />}
                 renderValue={(selected) => selected.join("، ")}
                 MenuProps={MenuProps}
               >
