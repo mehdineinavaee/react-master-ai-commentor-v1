@@ -1,4 +1,4 @@
-import { Button, useTheme } from "@mui/material";
+import { Button } from "@mui/material";
 
 import { ArrowBack } from "@mui/icons-material";
 
@@ -21,8 +21,6 @@ const AuthButton = ({
 
   sx = {},
 }) => {
-  const theme = useTheme();
-
   return (
     <Button
       type={type}
@@ -34,7 +32,7 @@ const AuthButton = ({
       disabled={disabled || loading}
       onClick={onClick}
       endIcon={loading ? null : endIcon}
-      sx={{
+      sx={(theme) => ({
         minHeight: 54,
 
         mt: 0.5,
@@ -68,7 +66,7 @@ const AuthButton = ({
         },
 
         ...sx,
-      }}
+      })}
     >
       {children}
     </Button>

@@ -13,15 +13,13 @@ import AuthHeader from "../../layouts/auth/AuthHeader";
 import PasswordInput from "../../layouts/auth/PasswordInput";
 import AuthButton from "../../layouts/auth/AuthButton";
 
-import { Box, Grid, Stack, Typography, useTheme } from "@mui/material";
+import { Box, Grid, Stack, Typography } from "@mui/material";
 
 import { LockOutlined } from "@mui/icons-material";
 
 const ChangePassword = () => {
   const { postMethod } = useServices();
   const { handleOpenSnackbar } = useSnackbarContext();
-
-  const theme = useTheme();
 
   // =========================================================
   // STATE

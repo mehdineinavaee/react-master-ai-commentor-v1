@@ -1,8 +1,6 @@
-import { Avatar, Box, Typography, useTheme } from "@mui/material";
+import { Avatar, Box, Typography } from "@mui/material";
 
 const AuthHeader = ({ icon, title, subtitle }) => {
-  const theme = useTheme();
-
   return (
     <Box
       sx={{
@@ -23,7 +21,7 @@ const AuthHeader = ({ icon, title, subtitle }) => {
       ===================================================== */}
 
       <Avatar
-        sx={{
+        sx={(theme) => ({
           width: 68,
 
           height: 68,
@@ -41,7 +39,7 @@ const AuthHeader = ({ icon, title, subtitle }) => {
           color: "#fff",
 
           boxShadow: `0 10px 30px ${theme.palette.primary.main}40`,
-        }}
+        })}
       >
         {icon}
       </Avatar>

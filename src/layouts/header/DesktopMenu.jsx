@@ -1,18 +1,9 @@
 import React from "react";
-import {
-  Box,
-  Menu,
-  MenuItem,
-  ListItemIcon,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Box, Menu, MenuItem, ListItemIcon, Typography } from "@mui/material";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 
 export default function DesktopMenu({ items = [], navigate }) {
-  const theme = useTheme();
-
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [activeMenu, setActiveMenu] = React.useState(null);
 
@@ -52,7 +43,7 @@ export default function DesktopMenu({ items = [], navigate }) {
             <Typography
               key={item.id}
               onClick={() => handleNavigate(item.path)}
-              sx={{
+              sx={(theme) => ({
                 cursor: "pointer",
                 px: 1.5,
                 py: 1,
@@ -66,7 +57,7 @@ export default function DesktopMenu({ items = [], navigate }) {
                   color: "primary.main",
                   backgroundColor: theme.interaction.hover,
                 },
-              }}
+              })}
             >
               {item.title}
             </Typography>
@@ -81,7 +72,7 @@ export default function DesktopMenu({ items = [], navigate }) {
             <Box
               component="button"
               onClick={(event) => handleOpen(event, item)}
-              sx={{
+              sx={(theme) => ({
                 display: "flex",
                 alignItems: "center",
                 gap: 0.3,
@@ -107,7 +98,7 @@ export default function DesktopMenu({ items = [], navigate }) {
                   outlineColor: "secondary.main",
                   outlineOffset: "2px",
                 },
-              }}
+              })}
             >
               {item.title}
 

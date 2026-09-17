@@ -1,9 +1,7 @@
 import Logo from "../assets/images/Master-It.png";
-import { Box, LinearProgress, Typography, useTheme } from "@mui/material";
+import { Box, LinearProgress, Typography } from "@mui/material";
 
 const Loading = () => {
-  const theme = useTheme();
-
   return (
     <Box
       sx={{
@@ -26,12 +24,12 @@ const Loading = () => {
       />
       <LinearProgress
         color="primary"
-        sx={{
+        sx={(theme) => ({
           width: "60%",
           marginBottom: 5,
 
           backgroundColor: theme.interaction.track,
-        }}
+        })}
       />
       <Typography variant="h6" color="text.primary">
         LOADING

@@ -2,13 +2,12 @@ import { useContext } from "react";
 
 import SettingsContext from "../../context/SettingsContext";
 
-import { Box, Paper, useTheme } from "@mui/material";
+import { Box, Paper } from "@mui/material";
 
 import JamehMosque from "../../assets/images/Jameh-Mosque.jpg";
 
 const AuthLayout = ({ children }) => {
   const { baseImageUrl, settings } = useContext(SettingsContext);
-  const theme = useTheme();
 
   // =========================================================
   // COVER IMAGE
@@ -44,7 +43,7 @@ const AuthLayout = ({ children }) => {
     >
       <Paper
         elevation={0}
-        sx={{
+        sx={(theme) => ({
           width: "100%",
 
           maxWidth: 1200,
@@ -96,7 +95,7 @@ const AuthLayout = ({ children }) => {
                 0 15px 35px rgba(20,30,60,0.08),
                 inset 0 1px 0 rgba(255,255,255,0.9)
               `,
-        }}
+        })}
       >
         {/* =====================================================
             MOBILE COVER
