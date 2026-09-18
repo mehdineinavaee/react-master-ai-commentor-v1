@@ -10,12 +10,9 @@ export const palette = (mode, tokens) => {
 
     primary: {
       main: isLight ? tokens.primary[500] : tokens.secondary[500],
-
       light: isLight ? tokens.primary[600] : tokens.secondary[600],
-
       dark: isLight ? tokens.primary[400] : tokens.secondary[400],
-
-      contrastText: tokens.white
+      contrastText: tokens.white,
     },
 
     // ==========================================
@@ -24,12 +21,18 @@ export const palette = (mode, tokens) => {
 
     secondary: {
       main: isLight ? tokens.secondary[500] : tokens.primary[500],
-
       light: isLight ? tokens.secondary[600] : tokens.primary[600],
-
       dark: isLight ? tokens.secondary[400] : tokens.primary[400],
+      contrastText: tokens.white,
+    },
 
-      contrastText: tokens.white
+    // ==========================================
+    // BRAND
+    // ==========================================
+
+    brand: {
+      enamad: tokens.brand.enamad,
+      behpardakht: tokens.brand.behpardakht,
     },
 
     // ==========================================
@@ -38,7 +41,6 @@ export const palette = (mode, tokens) => {
 
     text: {
       primary: isLight ? tokens.black : tokens.white,
-
       secondary: isLight ? tokens.grey[700] : tokens.grey[300],
     },
 
@@ -75,28 +77,28 @@ export const palette = (mode, tokens) => {
       main: tokens.success.main,
       light: tokens.success.light,
       dark: tokens.success.dark,
-      contrastText: tokens.white
+      contrastText: tokens.white,
     },
 
     warning: {
       main: tokens.warning.main,
       light: tokens.warning.light,
       dark: tokens.warning.dark,
-      contrastText: tokens.white
+      contrastText: tokens.white,
     },
 
     error: {
       main: tokens.error.main,
       light: tokens.error.light,
       dark: tokens.error.dark,
-      contrastText: tokens.white
+      contrastText: tokens.white,
     },
 
     info: {
       main: tokens.info.main,
       light: tokens.info.light,
       dark: tokens.info.dark,
-      contrastText: tokens.white
+      contrastText: tokens.white,
     },
   };
 };

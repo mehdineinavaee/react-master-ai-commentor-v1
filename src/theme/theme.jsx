@@ -7,7 +7,6 @@ import { components } from "./components";
 
 export const themeSettings = (mode) => {
   const themeTokens = tokens(mode);
-
   const themePalette = palette(mode, themeTokens);
 
   return {
@@ -29,7 +28,7 @@ export const themeSettings = (mode) => {
 
     interaction: themeTokens.interaction,
 
-    components: components(mode, themePalette, themeTokens),
+    components: components(themePalette, themeTokens),
   };
 };
 

@@ -2,19 +2,21 @@ import { createContext, useMemo, useState } from "react";
 
 import { createAppTheme } from "./theme";
 
+const STORAGE_KEY = "theme-preference";
+
 export const ColorModeContext = createContext({
   toggleColorMode: () => {},
 });
 
 export const useMode = () => {
-  const STORAGE_KEY = "theme-preference";
-
   const getInitialMode = () => {
     if (typeof window === "undefined") {
       return "light";
     }
 
-    return window.localStorage.getItem(STORAGE_KEY) || "light";
+    const savedMode = window.localStorage.getItem(STORAGE_KEY);
+
+    return savedMode === "dark" ? "dark" : "light";
   };
 
   const [mode, setMode] = useState(getInitialMode);

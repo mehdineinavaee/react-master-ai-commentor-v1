@@ -69,13 +69,11 @@ function SidebarMenuItems({
               <ListItemButton
                 selected={isSelected}
                 onClick={() => {
-                  // دارای زیرمنو
                   if (hasChildren) {
                     handleToggle(item.id);
                     return;
                   }
 
-                  // آیتم معمولی
                   if (item.path) {
                     navigate(item.path);
                     closeDrawer();
@@ -93,7 +91,6 @@ function SidebarMenuItems({
               </ListItemButton>
             </ListItem>
 
-            {/* Children */}
             {hasChildren && (
               <Collapse in={isOpen} timeout="auto" unmountOnExit>
                 <SidebarMenuItems
@@ -129,7 +126,6 @@ function Sidebar({ state, toggleDrawer }) {
   const handleDrawerExited = () => {
     if (!pendingDialog) return;
 
-    // آزاد کردن focus از Drawer
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
@@ -181,10 +177,7 @@ function Sidebar({ state, toggleDrawer }) {
           },
         }}
       >
-        {/* =========================
-          Header
-        ========================== */}
-
+        {/* Header */}
         <ListItem
           disablePadding
           sx={{
@@ -227,10 +220,7 @@ function Sidebar({ state, toggleDrawer }) {
 
         <Divider />
 
-        {/* =========================
-          Main Content
-        ========================== */}
-
+        {/* Main Content */}
         <Stack
           sx={{
             flexGrow: 1,
@@ -238,10 +228,7 @@ function Sidebar({ state, toggleDrawer }) {
             justifyContent: "space-between",
           }}
         >
-          {/* =========================
-            Main Navigation
-          ========================== */}
-
+          {/* Main Navigation */}
           <List dense>
             <SidebarMenuItems
               items={mobilePages}
@@ -251,10 +238,7 @@ function Sidebar({ state, toggleDrawer }) {
             />
           </List>
 
-          {/* =========================
-            Guest Actions
-          ========================== */}
-
+          {/* Guest Actions */}
           {!user && (
             <List dense>
               {secondaryListItems.map((item) => (
@@ -282,10 +266,7 @@ function Sidebar({ state, toggleDrawer }) {
           )}
         </Stack>
 
-        {/* =========================
-          User Account
-        ========================== */}
-
+        {/* User Account */}
         {user && (
           <Stack
             direction="row"
@@ -298,7 +279,6 @@ function Sidebar({ state, toggleDrawer }) {
             }}
           >
             {/* Avatar */}
-
             <IconButton onClick={handleShowAvatar}>
               <Avatar
                 alt={user?.last_name || "پروفایل"}
@@ -313,7 +293,6 @@ function Sidebar({ state, toggleDrawer }) {
             </IconButton>
 
             {/* User Info */}
-
             <Box
               sx={{
                 mr: "auto",
@@ -340,7 +319,6 @@ function Sidebar({ state, toggleDrawer }) {
             </Box>
 
             {/* Account Menu */}
-
             <OptionsMenu />
           </Stack>
         )}

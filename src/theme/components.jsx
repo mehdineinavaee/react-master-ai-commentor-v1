@@ -1,6 +1,4 @@
-export const components = (mode, palette, tokens) => {
-  const isLight = mode === "light";
-
+export const components = (palette, tokens) => {
   return {
     // ==========================================
     // CSS BASELINE
@@ -48,7 +46,6 @@ export const components = (mode, palette, tokens) => {
             return {
               border: `1px solid ${palette.primary.main}`,
               color: palette.primary.main,
-
               backgroundColor: "transparent",
 
               "&:hover": {
@@ -125,9 +122,7 @@ export const components = (mode, palette, tokens) => {
 
           "&:hover": {
             backgroundColor: tokens.overlay.light,
-
             color: palette.primary.main,
-
             transform: "translateX(-2px)",
           },
 

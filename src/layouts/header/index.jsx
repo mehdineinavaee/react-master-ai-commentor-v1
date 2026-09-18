@@ -9,12 +9,14 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import MenuIcon from "@mui/icons-material/Menu";
 import { ColorModeContext } from "../../theme/ColorModeContext";
+import CartContext from "../../context/CartContext";
 import {
   DarkModeOutlined,
   LightModeOutlined,
   AppRegistrationRounded,
   Login,
   Logout,
+  ShoppingCartOutlined,
 } from "@mui/icons-material";
 import IconComponent from "./IconComponent";
 import SitemarkIcon from "../components/SitemarkIcon";
@@ -49,6 +51,8 @@ export default function Navbar() {
 
   const { user, logout } = React.useContext(AuthContext);
   const [loadingLogoutButton, setLoadingLogoutButton] = React.useState(true);
+
+  const { cartItems } = React.useContext(CartContext);
 
   const [state, setState] = React.useState({
     top: false,
@@ -95,9 +99,15 @@ export default function Navbar() {
       <Container maxWidth="lg">
         <StyledToolbar variant="dense" disableGutters>
           <Box
-            sx={{ flexGrow: 1, display: "flex", alignItems: "center", px: 0 }}
+            sx={{
+              flexGrow: 1,
+              display: "flex",
+              alignItems: "center",
+              px: 0,
+            }}
           >
-            <SitemarkIcon />
+            <SitemarkIcon link />
+
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
@@ -107,67 +117,104 @@ export default function Navbar() {
               <DesktopMenu items={pages} navigate={navigate} />
             </Box>
           </Box>
+
           <Box
             sx={{
               display: { xs: "none", md: "flex" },
-              gap: 1,
               alignItems: "center",
+              gap: 1.5,
             }}
           >
-            {user === null ? (
-              <>
+            {/* ورود و ثبت‌نام */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              {user === null ? (
+                <>
+                  <Button
+                    startIcon={<AppRegistrationRounded />}
+                    onClick={() => navigate("/register")}
+                    variant="outlined"
+                    size="small"
+                  >
+                    ثبت‌نام
+                  </Button>
+
+                  <Button
+                    startIcon={<Login />}
+                    onClick={() => navigate("/login")}
+                    variant="contained"
+                    size="small"
+                  >
+                    ورود
+                  </Button>
+                </>
+              ) : (
                 <Button
                   color="primary"
-                  startIcon={<AppRegistrationRounded />}
-                  onClick={() => navigate("/register")}
-                  variant="outlined"
-                  size="small"
-                >
-                  ثبت‌نام
-                </Button>
-                <Button
-                  startIcon={<Login />}
-                  onClick={() => navigate("/login")}
+                  loadingPosition="start"
+                  loading={!loadingLogoutButton}
+                  startIcon={<Logout />}
                   variant="contained"
                   size="small"
-                  sx={{
-                    color: theme.palette.primary.contrastText,
-                  }}
+                  onClick={handleLogout}
                 >
-                  ورود
+                  خروج
                 </Button>
-              </>
-            ) : (
-              <Button
-                color="primary"
-                loadingPosition="start"
-                loading={!loadingLogoutButton}
-                startIcon={<Logout />}
-                variant="contained"
-                size="small"
-                sx={{
-                  color: theme.palette.primary.contrastText,
-                }}
-                onClick={handleLogout}
-              >
-                خروج
-              </Button>
-            )}
+              )}
+            </Box>
 
-            <IconComponent
-              title={mode === "light" ? "شب" : "روز"}
-              icon={
-                mode === "dark" ? <LightModeOutlined /> : <DarkModeOutlined />
-              }
-              event={colorMode.toggleColorMode}
+            {/* جداکننده */}
+            <Box
+              sx={{
+                height: 28,
+                width: "1px",
+                bgcolor: "divider",
+                mx: 0.5,
+              }}
             />
+
+            {/* ابزارها */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 0.5,
+              }}
+            >
+              <IconComponent
+                title="سبد خرید"
+                icon={<ShoppingCartOutlined />}
+                event={() => navigate("/cart")}
+                cartItems={cartItems}
+              />
+
+              <IconComponent
+                title={mode === "light" ? "تاریک" : "روشن"}
+                icon={
+                  mode === "dark" ? <LightModeOutlined /> : <DarkModeOutlined />
+                }
+                event={colorMode.toggleColorMode}
+              />
+            </Box>
           </Box>
-          <Box sx={{ display: { xs: "flex", md: "none" }, gap: 1 }}>
+
+          <Box
+            sx={{
+              display: { xs: "flex", md: "none" },
+              gap: 1,
+            }}
+          >
             <IconComponent
               title="منو"
               icon={<MenuIcon />}
               event={toggleDrawer("left", true)}
             />
+
             <Sidebar state={state} toggleDrawer={toggleDrawer} />
           </Box>
         </StyledToolbar>

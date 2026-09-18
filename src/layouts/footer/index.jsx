@@ -1,7 +1,6 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
-import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
@@ -17,24 +16,82 @@ import behpardakhtLogo from "../../assets/images/Behpardakht.png";
 import MasterItFavicon from "../../assets/images/favicon.ico";
 
 export default function Footer() {
-  const logoBoxStyle = {
-    width: 90,
-    height: 90,
+  const trustBoxSx = (theme, brandColor) => ({
+    width: {
+      xs: 90,
+      sm: 110,
+    },
+
+    minHeight: {
+      xs: 70,
+      sm: 95,
+    },
+
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: (theme) => theme.interaction.lightBrandBackground,
-    borderRadius: 2,
-    border: "1px solid",
-    borderColor: "divider",
-    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
-    transition: "all 0.2s ease",
+
+    position: "relative",
+    overflow: "hidden",
+
+    borderRadius: 3.5,
+
+    backgroundColor: brandColor,
+
+    border: `1px solid ${theme.border.subtle}`,
+
+    textDecoration: "none",
+
+    transition:
+      "transform .3s ease, border-color .3s ease, box-shadow .3s ease",
+
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      inset: 0,
+
+      background: `linear-gradient(
+      135deg,
+      ${theme.palette.primary.main}08,
+      transparent 60%
+    )`,
+
+      opacity: 0,
+
+      transition: "opacity .3s ease",
+    },
 
     "&:hover": {
-      transform: "translateY(-3px)",
-      boxShadow: "0 5px 15px rgba(0, 0, 0, 0.12)",
+      transform: "translateY(-4px)",
+      borderColor: `${theme.palette.primary.main}55`,
+      boxShadow: `0 12px 30px ${theme.palette.primary.main}10`,
     },
-  };
+
+    "&:hover::before": {
+      opacity: 1,
+    },
+
+    "& img": {
+      position: "relative",
+      zIndex: 1,
+
+      width: "auto",
+      maxWidth: "60%",
+
+      maxHeight: {
+        xs: 45,
+        sm: 55,
+      },
+
+      objectFit: "contain",
+
+      transition: "transform .3s ease",
+    },
+
+    "&:hover img": {
+      transform: "scale(1.06)",
+    },
+  });
 
   return (
     <Box
@@ -107,50 +164,36 @@ export default function Footer() {
               sx={{ justifyContent: "center", alignItems: "center" }}
             >
               {/* اینماد */}
-              <Link
-                href="https://trustseal.enamad.ir/"
+              <Box
+                component="a"
+                href="https://www.bankmellat.ir/"
                 target="_blank"
                 rel="noopener noreferrer"
-                sx={{
-                  textDecoration: "none",
-                }}
+                title="نماد اعتماد الکترونیکی"
+                sx={(theme) => trustBoxSx(theme, theme.palette.brand.enamad)}
               >
-                <Box sx={logoBoxStyle}>
-                  <Box
-                    component="img"
-                    src={enamadLogo}
-                    alt="نماد اعتماد الکترونیکی"
-                    sx={{
-                      width: 65,
-                      height: 65,
-                      objectFit: "contain",
-                    }}
-                  />
-                </Box>
-              </Link>
+                <Box
+                  component="img"
+                  src={enamadLogo}
+                  alt="نماد اعتماد الکترونیکی"
+                />
+              </Box>
 
               {/* به پرداخت ملت */}
-              <Link
-                href="https://www.behpardakht.com/"
+              <Box
+                component="a"
+                href="https://www.bankmellat.ir/"
                 target="_blank"
                 rel="noopener noreferrer"
-                sx={{
-                  textDecoration: "none",
-                }}
+                title="پرداخت الکترونیک ملت"
+                sx={(theme) => trustBoxSx(theme, theme.palette.brand.enamad)}
               >
-                <Box sx={logoBoxStyle}>
-                  <Box
-                    component="img"
-                    src={behpardakhtLogo}
-                    alt="به پرداخت ملت"
-                    sx={{
-                      width: 65,
-                      height: 65,
-                      objectFit: "contain",
-                    }}
-                  />
-                </Box>
-              </Link>
+                <Box
+                  component="img"
+                  src={behpardakhtLogo}
+                  alt="پرداخت الکترونیک ملت"
+                />
+              </Box>
             </Stack>
           </Box>
 
@@ -227,13 +270,8 @@ export default function Footer() {
             textAlign: "center",
           }}
         >
-          <Typography
-            variant="caption"
-          >
-            <a
-              href="https://mstrit.com"
-              target="_blank"
-            >
+          <Typography variant="caption">
+            <a href="https://mstrit.com" target="_blank">
               طراحی و توسعه&nbsp;
               <img
                 src={MasterItFavicon}

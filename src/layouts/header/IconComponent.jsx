@@ -7,17 +7,21 @@ export default function IconComponent({
   event,
   cartItems,
   badgeContent = 0,
+  badgeColor = "error",
 }) {
   return (
     <Tooltip
       title={title}
       slotProps={{
         popper: {
+          sx: {
+            pointerEvents: "none",
+          },
           modifiers: [
             {
               name: "offset",
               options: {
-                offset: [0, -14],
+                offset: [0, -10],
               },
             },
           ],
@@ -27,6 +31,7 @@ export default function IconComponent({
       <IconButton
         sx={{
           color: "text.secondary",
+          padding: "4px",
           "&:hover": {
             backgroundColor: "transparent !important",
           },
@@ -34,11 +39,11 @@ export default function IconComponent({
         onClick={event}
       >
         {badge === true ? (
-          <Badge color="error" badgeContent={badgeContent}>
+          <Badge color={badgeColor} badgeContent={badgeContent}>
             {icon}
           </Badge>
         ) : cartItems ? (
-          <Badge badgeContent={cartItems?.length} color="error">
+          <Badge badgeContent={cartItems?.length} color={badgeColor}>
             {icon}
           </Badge>
         ) : (
