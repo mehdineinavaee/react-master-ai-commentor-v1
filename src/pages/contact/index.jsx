@@ -230,11 +230,6 @@ const Contact = () => {
                 label="نام و نام خانوادگی"
                 placeholder="نام و نام خانوادگی را وارد کنید"
                 variant="outlined"
-                slotProps={{
-                  htmlInput: {
-                    textAlign: "center",
-                  },
-                }}
                 error={Boolean(fullNameError)}
                 helperText={fullNameError}
               />
@@ -250,11 +245,6 @@ const Contact = () => {
                 label="ایمیل"
                 placeholder="ایمیل را وارد کنید"
                 variant="outlined"
-                slotProps={{
-                  htmlInput: {
-                    textAlign: "center",
-                  },
-                }}
                 error={Boolean(emailError)}
                 helperText={emailError}
               />
@@ -287,12 +277,6 @@ const Contact = () => {
                 label="متن پیام"
                 placeholder="پیام خود را وارد کنید"
                 variant="outlined"
-                slotProps={{
-                  htmlInput: {
-                    maxLength: 600,
-                    textAlign: "justify",
-                  },
-                }}
                 error={Boolean(contactMessageError)}
                 helperText={contactMessageError}
               />

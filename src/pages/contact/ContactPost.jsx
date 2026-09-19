@@ -2,7 +2,6 @@ import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Fade } from "react-awesome-reveal";
 import ContactContext from "../../context/ContactContext";
-import NotificationsContext from "../../context/NotificationsContext";
 import ContactMenu from "./ContactMenu";
 import {
   Button,
@@ -18,13 +17,7 @@ import ContactInfo from "./ContactInfo";
 
 const ContactPost = ({ contact }) => {
   const { contacts } = useContext(ContactContext);
-  const { markAsRead } = useContext(NotificationsContext);
   const navigate = useNavigate();
-
-  const handleShowClick = async () => {
-    await markAsRead(contact?.notification_id);
-    navigate(`/admin/contacts/${contact?.id}`);
-  };
 
   return (
     <Fade>
@@ -70,16 +63,6 @@ const ContactPost = ({ contact }) => {
             </CardContent>
           )}
         </CardActionArea>
-        <CardActions sx={{ justifyContent: "flex-end" }}>
-          <Button
-            size="small"
-            color="primary"
-            variant="contained"
-            onClick={handleShowClick}
-          >
-            نمایش
-          </Button>
-        </CardActions>
       </Card>
     </Fade>
   );

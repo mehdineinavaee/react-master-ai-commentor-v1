@@ -173,54 +173,6 @@ export const MenuContextProvider = ({ children }) => {
         },
       ],
     },
-
-    {
-      id: "system-management",
-      type: "group",
-      title: "مدیریت سامانه",
-      path: null,
-      icon: <SettingsRounded fontSize="small" />,
-      badge: "",
-      auth: "required",
-      permission: null,
-      children: [
-        {
-          id: "users",
-          type: "page",
-          title: "کاربران",
-          path: "/admin/users",
-          icon: <GroupOutlined fontSize="small" />,
-          badge: "",
-          auth: "required",
-          permission: "users.manage",
-          children: [],
-        },
-
-        {
-          id: "roles",
-          type: "page",
-          title: "نقش‌ها و مجوزها",
-          path: "/admin/roles",
-          icon: <SecurityOutlined fontSize="small" />,
-          badge: "",
-          auth: "required",
-          permission: "roles.manage",
-          children: [],
-        },
-
-        {
-          id: "settings",
-          type: "page",
-          title: "تنظیمات",
-          path: "/admin/settings",
-          icon: <SettingsRounded fontSize="small" />,
-          badge: "",
-          auth: "required",
-          permission: "settings.manage",
-          children: [],
-        },
-      ],
-    },
   ];
 
   /*
