@@ -7,8 +7,6 @@ import Loading from "../components/Loading";
 const ChangePassword = lazy(
   () => import("../pages/change_password"),
 );
-const MngUsers = lazy(() => import("../pages/users/MngUsers"));
-const ShowUser = lazy(() => import("../pages/users/ShowUser"));
 const Register = lazy(() => import("../pages/register"));
 const Login = lazy(() => import("../pages/login"));
 const ActiveAccount = lazy(() => import("../pages/register/ActiveAccount"));
@@ -22,15 +20,8 @@ const Privacy = lazy(() => import("../pages/privacy"));
 const Cart = lazy(() => import("../pages/cart"));
 const Contact = lazy(() => import("../pages/contact"));
 const PublicSettings = lazy(() => import("../pages/settings/PublicSettings"));
-const ShowContact = lazy(() => import("../pages/contact/ShowContact"));
-const MngContact = lazy(() => import("../pages/contact/MngContact"));
 const Profile = lazy(() => import("../pages/profile"));
-const MngPrivacy = lazy(() => import("../pages/privacy/MngPrivacy"));
 const Faqs = lazy(() => import("../pages/faqs"));
-const MngFaqs = lazy(() => import("../pages/faqs/MngFaqs"));
-const MngSettings = lazy(() => import("../pages/settings/MngSettings"));
-const MngRoles = lazy(() => import("../pages/roles/MngRoles"));
-const MngPermissions = lazy(() => import("../pages/roles/MngPermissions"));
 const ErrorIndex = lazy(() => import("../errors/ErrorIndex"));
 
 const AppRoutes = () => {
@@ -41,18 +32,6 @@ const AppRoutes = () => {
     <Routes>
       {/* Start Private Routes */}
       <Route element={<PrivateRoute />}>
-        <Route path="/admin/users" element={<MngUsers />} />
-        <Route path="/admin/users/:id" element={<ShowUser />} />
-        <Route path="/admin/contacts" element={<MngContact />} />
-        <Route path="/admin/contacts/:id" element={<ShowContact />} />
-        <Route path="/admin/faqs" element={<MngFaqs />} />
-        <Route path="/admin/privacies" element={<MngPrivacy />} />
-        <Route path="/admin/settings" element={<MngSettings />} />
-        <Route path="/admin/roles" element={<MngRoles />} />
-        <Route
-          path="/admin/roles/:roleId/permissions"
-          element={<MngPermissions />}
-        />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/user/reset/password" element={<ChangePassword />} />
