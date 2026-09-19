@@ -127,6 +127,7 @@ export default function Footer() {
             sx={{
               display: "flex",
               flexDirection: "column",
+              alignItems: "center",
               textAlign: "center",
             }}
           >
