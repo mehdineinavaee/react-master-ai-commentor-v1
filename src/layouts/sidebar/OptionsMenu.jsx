@@ -8,24 +8,71 @@ import { paperClasses } from "@mui/material/Paper";
 import { listClasses } from "@mui/material/List";
 import ListItemText from "@mui/material/ListItemText";
 import ListItemIcon from "@mui/material/ListItemIcon";
+
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
+
 import MenuButton from "./MenuButton";
 import AuthContext from "../../context/AuthContext";
 import MenuContext from "../../context/MenuContext";
 
 const MenuItem = styled(MuiMenuItem)({
   margin: "2px 0",
+  minHeight: 36,
+  paddingTop: "6px",
+  paddingBottom: "6px",
+  paddingLeft: "12px",
+  paddingRight: "12px",
+
+  "& .MuiListItemText-primary": {
+    fontSize: "0.82rem",
+    lineHeight: 1.4,
+  },
+
+  "& .MuiListItemText-root": {
+    marginTop: 0,
+    marginBottom: 0,
+  },
+
+  "& .MuiListItemIcon-root": {
+    minWidth: 34,
+
+    "& svg": {
+      fontSize: "1.1rem",
+    },
+  },
 });
+
+// پیدا کردن یک آیتم در تمام سطوح منو
+const findMenuItem = (items, id) => {
+  for (const item of items || []) {
+    if (item.id === id) {
+      return item;
+    }
+
+    if (item.children?.length) {
+      const found = findMenuItem(item.children, id);
+
+      if (found) {
+        return found;
+      }
+    }
+  }
+
+  return null;
+};
 
 export default function OptionsMenu() {
   const { logout } = React.useContext(AuthContext);
   const { pages } = React.useContext(MenuContext);
+
   const navigate = useNavigate();
+
   const [anchorEl, setAnchorEl] = React.useState(null);
+
   const open = Boolean(anchorEl);
 
-  const userAccountMenu = pages.find((item) => item.id === "user-account");
+  const userAccountMenu = findMenuItem(pages, "user-account");
 
   const accountItems = userAccountMenu?.children || [];
 
@@ -37,25 +84,18 @@ export default function OptionsMenu() {
     setAnchorEl(null);
   };
 
-  const handleProfile = () => {
-    navigate("/profile");
-    setAnchorEl(null);
-  };
-
-  const handleChangePassword = () => {
-    navigate("/user/reset/password");
-    setAnchorEl(null);
-  };
-
   return (
     <React.Fragment>
       <MenuButton
         aria-label="Open menu"
         onClick={handleClick}
-        sx={{ borderColor: "transparent" }}
+        sx={{
+          borderColor: "transparent",
+        }}
       >
-        <MoreVertRoundedIcon />
+        <MoreVertRoundedIcon fontSize="small" />
       </MenuButton>
+
       <Menu
         anchorEl={anchorEl}
         id="menu"
@@ -74,36 +114,54 @@ export default function OptionsMenu() {
           [`& .${listClasses.root}`]: {
             padding: "4px",
           },
+
           [`& .${paperClasses.root}`]: {
             padding: 0,
           },
+
           [`& .${dividerClasses.root}`]: {
             margin: "4px -4px",
           },
         }}
       >
+        {/* Account Menu Items */}
         {accountItems.map((item) => (
           <MenuItem
             key={item.id}
             onClick={() => {
-              navigate(item.path);
+              if (item.path) {
+                navigate(item.path);
+              }
+
               handleClose();
             }}
           >
             {item.icon && <ListItemIcon>{item.icon}</ListItemIcon>}
 
-            <ListItemText primary={item.title} />
+            <ListItemText
+              primary={item.title}
+              sx={{
+                my: 0,
+              }}
+            />
           </MenuItem>
         ))}
 
         <Divider />
+
+        {/* Logout */}
         <MenuItem
           onClick={async () => {
             handleClose();
             await logout();
           }}
         >
-          <ListItemText primary="خروج" />
+          <ListItemText
+            primary="خروج"
+            sx={{
+              my: 0,
+            }}
+          />
 
           <ListItemIcon>
             <LogoutRoundedIcon fontSize="small" />

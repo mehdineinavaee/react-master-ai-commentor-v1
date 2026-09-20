@@ -1,5 +1,5 @@
 import { Fade } from "react-awesome-reveal";
-import FaqsPost from "./FaqsPost";
+import FaqsPost from "./FaqPost";
 
 const Faqs = () => {
   return (

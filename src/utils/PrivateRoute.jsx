@@ -1,9 +1,11 @@
-import { useContext } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+
+import { useContext } from "react";
 import AuthContext from "../context/AuthContext";
 
 const PrivateRoute = () => {
   const { user, currentRole } = useContext(AuthContext);
+
   const location = useLocation();
 
   if (!user) {
@@ -11,27 +13,99 @@ const PrivateRoute = () => {
   }
 
   const hasPermission = (key) => {
-    return currentRole?.permissions?.some((p) => p.key === key);
+    return currentRole?.permissions?.some(
+      (permission) => permission.key === key,
+    );
   };
 
   const path = location.pathname;
 
-  // هیچ مجوز خاصی نمی‌خواد، فقط کافی است کاربر لاگین باشد
+  // ==========================================================
+  // Routes that only require authentication
+  // ==========================================================
+
   const staticAllowedPaths = [
+    // Dashboard
     "/dashboard",
+
+    // Instagram
+    "/instagram",
+    "/instagram/accounts",
+    "/instagram/accounts/add",
+
+    // Automations
+    "/automations",
+    "/automations/create",
+    "/automations/comments",
+    "/automations/direct",
+    "/automations/story",
+    "/automations/mentions",
+    "/automations/keywords",
+    "/automations/rules",
+
+    // Messages
+    "/messages",
+    "/messages/automatic",
+    "/messages/active",
+
+    // Comments
+    "/comments",
+    "/comments/automatic",
+    "/comments/rules",
+
+    // AI
+    "/ai",
+    "/ai/settings",
+    "/ai/personality",
+    "/ai/knowledge",
+    "/ai/test",
+
+    // Links
+    "/links",
+    "/links/smart",
+    "/links/list",
+
+    // Reports
+    "/reports",
+    "/reports/automation",
+    "/reports/messages",
+    "/reports/comments",
+    "/reports/ai",
+
+    // Subscription
+    "/subscription",
+    "/subscription/plans",
+    "/subscription/payments",
+    "/subscription/invoices",
+
+    // Notifications
+    "/notifications",
+
+    // User
     "/profile",
-    "/user/reset/password"
+    "/account",
+    "/user/reset/password",
+
+    // Settings
+    "/settings",
+    "/settings/general",
+    "/settings/notifications",
+    "/settings/security",
+    "/settings/ai",
+    "/settings/instagram",
   ];
 
-  // به مجوز نیاز دارند و پارامتری هستند
-  const dynamicPaths = {
+  // ==========================================================
+  // Permission-based routes
+  // ==========================================================
 
-  };
+  const dynamicPaths = {};
 
-  // به مجوز نیاز دارند و غیر پارامتری هستند
-  const permissionPaths = {
+  const permissionPaths = {};
 
-  };
+  // ==========================================================
+  // Access
+  // ==========================================================
 
   if (
     staticAllowedPaths.includes(path) ||
@@ -42,7 +116,10 @@ const PrivateRoute = () => {
   }
 
   return (
-    <Navigate to={path.startsWith("/admin") ? "/errors/403" : "/errors/404"} />
+    <Navigate
+      to={path.startsWith("/admin") ? "/errors/403" : "/errors/404"}
+      replace
+    />
   );
 };
 

@@ -50,9 +50,11 @@ function SidebarMenuItems({
     }));
   };
 
+  const filteredItems = items?.filter((item) => item.id !== "user-account");
+
   return (
     <List disablePadding>
-      {items?.map((item) => {
+      {filteredItems?.map((item) => {
         const hasChildren = item.children?.length > 0;
         const isOpen = !!openItems[item.id];
 
@@ -60,6 +62,7 @@ function SidebarMenuItems({
 
         return (
           <React.Fragment key={item.id}>
+            {/* Menu Item */}
             <ListItem
               disablePadding
               sx={{
@@ -80,26 +83,77 @@ function SidebarMenuItems({
                   }
                 }}
                 sx={{
-                  pl: 2 + level * 2,
+                  pl: 1.5 + level * 1.5,
+                  pr: 1,
+                  py: 0.4,
+                  minHeight: 36,
+
+                  // مشخص کردن منوی والد هنگام باز بودن
+                  ...(hasChildren &&
+                    isOpen && {
+                      backgroundColor: "action.selected",
+                    }),
+
+                  "& .MuiListItemText-primary": {
+                    fontSize: level > 0 ? "0.78rem" : "0.82rem",
+                    lineHeight: 1.4,
+                    color: level > 0 ? "text.secondary" : "text.primary",
+                  },
+
+                  "& .MuiListItemIcon-root": {
+                    minWidth: 34,
+
+                    "& svg": {
+                      fontSize: level > 0 ? "1rem" : "1.1rem",
+                    },
+                  },
+
+                  "& .MuiSvgIcon-root": {
+                    fontSize: level > 0 ? "1rem" : "1.15rem",
+                  },
                 }}
               >
                 {item.icon && <ListItemIcon>{item.icon}</ListItemIcon>}
 
-                <ListItemText primary={item.title} />
+                <ListItemText
+                  primary={item.title}
+                  sx={{
+                    my: 0,
+                  }}
+                />
 
                 {hasChildren && (isOpen ? <ExpandLess /> : <ExpandMore />)}
               </ListItemButton>
             </ListItem>
 
+            {/* Sub Menu */}
             {hasChildren && (
               <Collapse in={isOpen} timeout="auto" unmountOnExit>
-                <SidebarMenuItems
-                  items={item.children}
-                  navigate={navigate}
-                  closeDrawer={closeDrawer}
-                  pathname={pathname}
-                  level={level + 1}
-                />
+                <Box
+                  sx={{
+                    ml: 1.5,
+                    pl: 0.5,
+
+                    borderLeft: "2px solid",
+                    borderColor: "menu.subMenuBorder",
+
+                    backgroundColor: "action.hover",
+
+                    borderRadius: "0 0 0 6px",
+
+                    "& .MuiListItemButton-root": {
+                      minHeight: 34,
+                    },
+                  }}
+                >
+                  <SidebarMenuItems
+                    items={item.children}
+                    navigate={navigate}
+                    closeDrawer={closeDrawer}
+                    pathname={pathname}
+                    level={level + 1}
+                  />
+                </Box>
               </Collapse>
             )}
           </React.Fragment>
@@ -231,7 +285,7 @@ function Sidebar({ state, toggleDrawer }) {
           {/* Main Navigation */}
           <List dense>
             <SidebarMenuItems
-              items={mobilePages}
+              items={mobilePages?.filter((item) => item.id !== "user-account")}
               navigate={navigate}
               closeDrawer={handleCloseDrawer}
               pathname={location.pathname}
@@ -255,10 +309,29 @@ function Sidebar({ state, toggleDrawer }) {
                       navigate(item.path);
                       handleCloseDrawer();
                     }}
+                    sx={{
+                      py: 0.4,
+                      px: 1.5,
+                      minHeight: 36,
+
+                      "& .MuiListItemText-primary": {
+                        fontSize: "0.82rem",
+                        lineHeight: 1.4,
+                      },
+
+                      "& .MuiListItemIcon-root": {
+                        minWidth: 34,
+                      },
+                    }}
                   >
                     <ListItemIcon>{item.icon}</ListItemIcon>
 
-                    <ListItemText primary={item.title} />
+                    <ListItemText
+                      primary={item.title}
+                      sx={{
+                        my: 0,
+                      }}
+                    />
                   </ListItemButton>
                 </ListItem>
               ))}

@@ -2,20 +2,34 @@ import { createContext, useContext, useEffect, useState } from "react";
 import AuthContext from "./AuthContext";
 
 import {
-  HelpOutlineOutlined,
-  LockResetOutlined,
-  SecurityOutlined,
-  GavelOutlined,
-  ShoppingCartOutlined,
-  GroupOutlined,
-  SettingsRounded,
-  InfoRounded,
-  Instagram,
+  AddCircleOutlineOutlined,
+  AutoAwesomeOutlined,
+  AutoGraphOutlined,
+  AutoStoriesOutlined,
+  CommentOutlined,
   DashboardOutlined,
-  TextsmsOutlined,
-  AccountCircleOutlined,
-  PersonOutlineOutlined,
+  DescriptionOutlined,
+  GavelOutlined,
+  HelpOutlineOutlined,
+  Instagram,
+  LinkOutlined,
+  LockResetOutlined,
   ManageAccountsOutlined,
+  MarkChatUnreadOutlined,
+  MenuBookOutlined,
+  MessageOutlined,
+  NotificationsNoneOutlined,
+  PaymentsOutlined,
+  PersonOutlineOutlined,
+  PsychologyOutlined,
+  ReceiptLongOutlined,
+  RuleOutlined,
+  SecurityOutlined,
+  SettingsOutlined,
+  SmartToyOutlined,
+  TuneOutlined,
+  AccountBalanceWalletOutlined,
+  SupportAgentOutlined,
 } from "@mui/icons-material";
 
 const MenuContext = createContext();
@@ -50,6 +64,10 @@ export const MenuContextProvider = ({ children }) => {
    */
 
   const pages = [
+    // ============================================================
+    // DASHBOARD
+    // ============================================================
+
     {
       id: "dashboard",
       type: "page",
@@ -62,38 +80,298 @@ export const MenuContextProvider = ({ children }) => {
       children: [],
     },
 
-    {
-      id: "cart",
-      type: "page",
-      title: "سبد خرید",
-      path: "/cart",
-      icon: <ShoppingCartOutlined fontSize="small" />,
-      badge: "",
-      auth: "any",
-      permission: null,
-      children: [],
-    },
+    // ============================================================
+    // INSTAGRAM MANAGEMENT
+    // ============================================================
 
     {
-      id: "user-account",
+      id: "instagram-management",
       type: "group",
-      title: "حساب کاربری",
+      title: "اینستاگرام",
       path: null,
-      icon: <AccountCircleOutlined fontSize="small" />,
+      icon: <Instagram fontSize="small" />,
       badge: "",
       auth: "required",
       permission: null,
+      children: [
+        // ----------------------------------------------------------
+        // Instagram Accounts
+        // ----------------------------------------------------------
 
-      // در موبایل داخل Sidebar نمایش داده نشود
-      mobile: false,
+        {
+          id: "instagram",
+          type: "group",
+          title: "حساب‌های اینستاگرام",
+          path: null,
+          icon: <Instagram fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "instagram-accounts",
+              type: "page",
+              title: "حساب‌های متصل",
+              path: "/instagram/accounts",
+              icon: <Instagram fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
 
+            {
+              id: "instagram-account-add",
+              type: "page",
+              title: "افزودن حساب",
+              path: "/instagram/accounts/add",
+              icon: <AddCircleOutlineOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+
+        // ----------------------------------------------------------
+        // Automations
+        // ----------------------------------------------------------
+
+        {
+          id: "automations",
+          type: "group",
+          title: "اتوماسیون",
+          path: null,
+          icon: <AutoAwesomeOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "automations-list",
+              type: "page",
+              title: "همه اتوماسیون‌ها",
+              path: "/automations",
+              icon: <RuleOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-create",
+              type: "page",
+              title: "ایجاد اتوماسیون",
+              path: "/automations/create",
+              icon: <AddCircleOutlineOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-comment-direct",
+              type: "page",
+              title: "کامنت → دایرکت",
+              path: "/automations/comments",
+              icon: <CommentOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-direct",
+              type: "page",
+              title: "دایرکت خودکار",
+              path: "/automations/direct",
+              icon: <MessageOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-story",
+              type: "page",
+              title: "پاسخ به استوری",
+              path: "/automations/story",
+              icon: <AutoStoriesOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-mentions",
+              type: "page",
+              title: "منشن",
+              path: "/automations/mentions",
+              icon: <MarkChatUnreadOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-keywords",
+              type: "page",
+              title: "کلمات کلیدی",
+              path: "/automations/keywords",
+              icon: <TuneOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "automation-rules",
+              type: "page",
+              title: "قوانین اتوماسیون",
+              path: "/automations/rules",
+              icon: <RuleOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+
+        // ----------------------------------------------------------
+        // Messages
+        // ----------------------------------------------------------
+
+        {
+          id: "messages",
+          type: "group",
+          title: "پیام‌ها",
+          path: null,
+          icon: <MessageOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "messages-all",
+              type: "page",
+              title: "همه دایرکت‌ها",
+              path: "/messages",
+              icon: <MessageOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "messages-automatic",
+              type: "page",
+              title: "پیام‌های خودکار",
+              path: "/messages/automatic",
+              icon: <AutoAwesomeOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "messages-active",
+              type: "page",
+              title: "گفتگوهای فعال",
+              path: "/messages/active",
+              icon: <MarkChatUnreadOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+
+        // ----------------------------------------------------------
+        // Comments
+        // ----------------------------------------------------------
+
+        {
+          id: "comments",
+          type: "group",
+          title: "کامنت‌ها",
+          path: null,
+          icon: <CommentOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "comments-all",
+              type: "page",
+              title: "همه کامنت‌ها",
+              path: "/comments",
+              icon: <CommentOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "comments-automatic",
+              type: "page",
+              title: "پاسخ‌های خودکار",
+              path: "/comments/automatic",
+              icon: <AutoAwesomeOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "comments-rules",
+              type: "page",
+              title: "قوانین کامنت",
+              path: "/comments/rules",
+              icon: <RuleOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ============================================================
+    // AI
+    // ============================================================
+
+    {
+      id: "ai",
+      type: "group",
+      title: "هوش مصنوعی",
+      path: null,
+      icon: <SmartToyOutlined fontSize="small" />,
+      badge: "",
+      auth: "required",
+      permission: null,
       children: [
         {
-          id: "profile",
+          id: "ai-center",
           type: "page",
-          title: "پروفایل",
-          path: "/profile",
-          icon: <PersonOutlineOutlined fontSize="small" />,
+          title: "مرکز هوش مصنوعی",
+          path: "/ai",
+          icon: <AutoAwesomeOutlined fontSize="small" />,
           badge: "",
           auth: "required",
           permission: null,
@@ -101,11 +379,11 @@ export const MenuContextProvider = ({ children }) => {
         },
 
         {
-          id: "account",
+          id: "ai-settings",
           type: "page",
-          title: "حساب من",
-          path: "/account",
-          icon: <ManageAccountsOutlined fontSize="small" />,
+          title: "تنظیمات AI",
+          path: "/ai/settings",
+          icon: <SettingsOutlined fontSize="small" />,
           badge: "",
           auth: "required",
           permission: null,
@@ -113,11 +391,35 @@ export const MenuContextProvider = ({ children }) => {
         },
 
         {
-          id: "change-password",
+          id: "ai-personality",
           type: "page",
-          title: "تغییر رمز عبور",
-          path: "/user/reset/password",
-          icon: <LockResetOutlined fontSize="small" />,
+          title: "شخصیت AI",
+          path: "/ai/personality",
+          icon: <PsychologyOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "ai-knowledge",
+          type: "page",
+          title: "دانش کسب‌وکار",
+          path: "/ai/knowledge",
+          icon: <MenuBookOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "ai-test",
+          type: "page",
+          title: "تست AI",
+          path: "/ai/test",
+          icon: <SmartToyOutlined fontSize="small" />,
           badge: "",
           auth: "required",
           permission: null,
@@ -126,33 +428,381 @@ export const MenuContextProvider = ({ children }) => {
       ],
     },
 
+    // ============================================================
+    // TOOLS
+    // ============================================================
+
     {
-      id: "site-information",
+      id: "tools",
       type: "group",
-      title: "اطلاعات سایت",
+      title: "ابزارها",
       path: null,
-      icon: <InfoRounded fontSize="small" />,
+      icon: <TuneOutlined fontSize="small" />,
       badge: "",
-      auth: "any",
+      auth: "required",
+      permission: null,
+      children: [
+        // ----------------------------------------------------------
+        // Links
+        // ----------------------------------------------------------
+
+        {
+          id: "links",
+          type: "group",
+          title: "لینک‌ها",
+          path: null,
+          icon: <LinkOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "links-smart",
+              type: "page",
+              title: "لینک‌های هوشمند",
+              path: "/links/smart",
+              icon: <AutoAwesomeOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "links-list",
+              type: "page",
+              title: "لینک‌های من",
+              path: "/links/list",
+              icon: <LinkOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+
+        // ----------------------------------------------------------
+        // Reports
+        // ----------------------------------------------------------
+
+        {
+          id: "reports",
+          type: "group",
+          title: "گزارش‌ها",
+          path: null,
+          icon: <AutoGraphOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "reports-overview",
+              type: "page",
+              title: "گزارش کلی",
+              path: "/reports",
+              icon: <AutoGraphOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "reports-automation",
+              type: "page",
+              title: "گزارش اتوماسیون",
+              path: "/reports/automation",
+              icon: <RuleOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "reports-messages",
+              type: "page",
+              title: "گزارش دایرکت",
+              path: "/reports/messages",
+              icon: <MessageOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "reports-comments",
+              type: "page",
+              title: "گزارش کامنت",
+              path: "/reports/comments",
+              icon: <CommentOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "reports-ai",
+              type: "page",
+              title: "گزارش AI",
+              path: "/reports/ai",
+              icon: <SmartToyOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ============================================================
+    // FINANCE & ACCOUNT
+    // ============================================================
+
+    {
+      id: "account-management",
+      type: "group",
+      title: "مالی و حساب",
+      path: null,
+      icon: <AccountBalanceWalletOutlined fontSize="small" />,
+      badge: "",
+      auth: "required",
+      permission: null,
+      children: [
+        // ----------------------------------------------------------
+        // Subscription
+        // ----------------------------------------------------------
+
+        {
+          id: "subscription",
+          type: "group",
+          title: "اشتراک و مالی",
+          path: null,
+          icon: <AccountBalanceWalletOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "subscription-current",
+              type: "page",
+              title: "اشتراک من",
+              path: "/subscription",
+              icon: <AccountBalanceWalletOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "subscription-plans",
+              type: "page",
+              title: "پلن‌ها",
+              path: "/subscription/plans",
+              icon: <DescriptionOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "subscription-payments",
+              type: "page",
+              title: "پرداخت‌ها",
+              path: "/subscription/payments",
+              icon: <PaymentsOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "subscription-invoices",
+              type: "page",
+              title: "فاکتورها",
+              path: "/subscription/invoices",
+              icon: <ReceiptLongOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+
+        // ----------------------------------------------------------
+        // Notifications
+        // ----------------------------------------------------------
+
+        {
+          id: "notifications",
+          type: "page",
+          title: "اعلان‌ها",
+          path: "/notifications",
+          icon: <NotificationsNoneOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        // ----------------------------------------------------------
+        // User Account
+        // ----------------------------------------------------------
+
+        {
+          id: "user-account",
+          type: "group",
+          title: "حساب کاربری",
+          path: null,
+          icon: <ManageAccountsOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "profile",
+              type: "page",
+              title: "پروفایل",
+              path: "/profile",
+              icon: <PersonOutlineOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "account",
+              type: "page",
+              title: "حساب من",
+              path: "/account",
+              icon: <ManageAccountsOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "change-password",
+              type: "page",
+              title: "تغییر رمز عبور",
+              path: "/user/reset/password",
+              icon: <LockResetOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+      ],
+    },
+
+    // ============================================================
+    // SETTINGS
+    // ============================================================
+
+    {
+      id: "settings",
+      type: "group",
+      title: "تنظیمات",
+      path: null,
+      icon: <SettingsOutlined fontSize="small" />,
+      badge: "",
+      auth: "required",
       permission: null,
       children: [
         {
-          id: "privacy",
+          id: "settings-general",
           type: "page",
-          title: "قوانین و مقررات",
-          path: "/privacy",
-          icon: <GavelOutlined fontSize="small" />,
+          title: "تنظیمات عمومی",
+          path: "/settings/general",
+          icon: <SettingsOutlined fontSize="small" />,
           badge: "",
-          auth: "any",
+          auth: "required",
           permission: null,
           children: [],
         },
 
         {
-          id: "faqs",
+          id: "settings-notifications",
+          type: "page",
+          title: "اعلان‌ها",
+          path: "/settings/notifications",
+          icon: <NotificationsNoneOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "settings-security",
+          type: "page",
+          title: "امنیت",
+          path: "/settings/security",
+          icon: <SecurityOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "settings-ai",
+          type: "page",
+          title: "تنظیمات AI",
+          path: "/settings/ai",
+          icon: <SmartToyOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "settings-instagram",
+          type: "page",
+          title: "تنظیمات اینستاگرام",
+          path: "/settings/instagram",
+          icon: <Instagram fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [],
+        },
+      ],
+    },
+
+    // ============================================================
+    // HELP
+    // ============================================================
+
+    {
+      id: "help",
+      type: "group",
+      title: "راهنما",
+      path: null,
+      icon: <HelpOutlineOutlined fontSize="small" />,
+      badge: "",
+      auth: "any",
+      permission: null,
+      children: [
+        {
+          id: "help-faq",
           type: "page",
           title: "پرسش‌های متداول",
-          path: "/faqs",
+          path: "/help/faq",
           icon: <HelpOutlineOutlined fontSize="small" />,
           badge: "",
           auth: "any",
@@ -161,11 +811,35 @@ export const MenuContextProvider = ({ children }) => {
         },
 
         {
-          id: "contact",
+          id: "help-tutorials",
           type: "page",
-          title: "تماس با ما",
-          path: "/contact",
-          icon: <InfoRounded fontSize="small" />,
+          title: "آموزش",
+          path: "/help/tutorials",
+          icon: <MenuBookOutlined fontSize="small" />,
+          badge: "",
+          auth: "any",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "help-contact",
+          type: "page",
+          title: "تماس با پشتیبانی",
+          path: "/help/contact",
+          icon: <SupportAgentOutlined fontSize="small" />,
+          badge: "",
+          auth: "any",
+          permission: null,
+          children: [],
+        },
+
+        {
+          id: "privacy",
+          type: "page",
+          title: "قوانین و مقررات",
+          path: "/privacy",
+          icon: <GavelOutlined fontSize="small" />,
           badge: "",
           auth: "any",
           permission: null,
@@ -244,7 +918,7 @@ export const MenuContextProvider = ({ children }) => {
         const permissionAccess = hasPermission(item);
 
         if (item.type === "group") {
-          if (authAccess && filteredChildren.length > 0) {
+          if (authAccess && permissionAccess && filteredChildren.length > 0) {
             return {
               ...item,
               children: filteredChildren,

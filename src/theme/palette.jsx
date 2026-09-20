@@ -60,6 +60,14 @@ export const palette = (mode, tokens) => {
     divider: tokens.border.default,
 
     // ==========================================
+    // MENU
+    // ==========================================
+
+    menu: {
+      subMenuBorder: isLight ? tokens.primary[300] : tokens.secondary[700],
+    },
+
+    // ==========================================
     // NEUTRAL
     // ==========================================
 
