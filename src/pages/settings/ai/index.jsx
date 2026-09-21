@@ -119,7 +119,11 @@ export default function AISettings() {
       >
         <CardContent sx={{ p: { xs: 2.5, sm: 3, md: 4 } }}>
           <Stack spacing={3}>
-            <Stack direction="row" spacing={2} alignItems="flex-start">
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{ alignItems: "flex-start" }}
+            >
               <Box
                 sx={{
                   width: 44,
@@ -223,9 +227,6 @@ export default function AISettings() {
                 checked={settings.enabled}
                 onChange={handleEnabledChange}
                 color="primary"
-                inputProps={{
-                  "aria-label": "فعال‌سازی پاسخ‌گویی هوشمند",
-                }}
               />
             </Box>
 

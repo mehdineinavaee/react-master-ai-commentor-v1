@@ -129,9 +129,11 @@ const AISettings = () => {
             <Box>
               <Stack
                 direction="row"
-                justifyContent="space-between"
-                alignItems="center"
-                sx={{ mb: 0.5 }}
+                sx={{
+                  mb: 0.5,
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Typography fontWeight={600}>میزان خلاقیت</Typography>
 
@@ -165,8 +167,10 @@ const AISettings = () => {
             >
               <Stack
                 direction="row"
-                alignItems="center"
-                justifyContent="space-between"
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
                 spacing={2}
               >
                 <Box>

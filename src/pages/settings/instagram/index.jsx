@@ -125,7 +125,11 @@ export default function InstagramSettings() {
       >
         <CardContent sx={{ p: { xs: 2.5, sm: 3, md: 4 } }}>
           <Stack spacing={3}>
-            <Stack direction="row" spacing={2} alignItems="flex-start">
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{ alignItems: "flex-start" }}
+            >
               <Box
                 sx={{
                   width: 44,
@@ -203,9 +207,6 @@ export default function InstagramSettings() {
                     checked={settings[item.key]}
                     onChange={handleChange(item.key)}
                     color="primary"
-                    inputProps={{
-                      "aria-label": item.title,
-                    }}
                   />
                 </Box>
               ))}

@@ -182,7 +182,12 @@ const AIPersonality = () => {
                 ویژگی‌های پیشنهادی
               </Box>
 
-              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ flexWrap: "wrap" }}
+                useFlexGap
+              >
                 {personalityTags.map((tag) => (
                   <Chip
                     key={tag}

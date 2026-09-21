@@ -138,10 +138,12 @@ const AIKnowledge = () => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    alignItems="center"
-                    justifyContent={{
-                      xs: "flex-end",
-                      sm: "initial",
+                    sx={{
+                      alignItems: "center",
+                      justifyContent: {
+                        xs: "flex-end",
+                        sm: "initial",
+                      },
                     }}
                   >
                     <Chip

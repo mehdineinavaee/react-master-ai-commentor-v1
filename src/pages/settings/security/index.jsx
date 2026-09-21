@@ -126,7 +126,11 @@ export default function SecuritySettings() {
         >
           <CardContent sx={{ p: { xs: 2.5, sm: 3, md: 4 } }}>
             <Stack spacing={3}>
-              <Stack direction="row" spacing={2} alignItems="flex-start">
+              <Stack
+                direction="row"
+                spacing={2}
+                sx={{ alignItems: "flex-start" }}
+              >
                 <Box
                   sx={{
                     width: 44,
@@ -194,9 +198,6 @@ export default function SecuritySettings() {
                   checked={settings.twoFactor}
                   onChange={handleTwoFactorChange}
                   color="primary"
-                  inputProps={{
-                    "aria-label": "فعال‌سازی احراز هویت دو مرحله‌ای",
-                  }}
                 />
               </Box>
             </Stack>
@@ -215,7 +216,11 @@ export default function SecuritySettings() {
         >
           <CardContent sx={{ p: { xs: 2.5, sm: 3, md: 4 } }}>
             <Stack spacing={2.5}>
-              <Stack direction="row" spacing={2} alignItems="flex-start">
+              <Stack
+                direction="row"
+                spacing={2}
+                sx={{ alignItems: "flex-start" }}
+              >
                 <Box
                   sx={{
                     width: 44,

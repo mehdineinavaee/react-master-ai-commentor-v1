@@ -90,7 +90,9 @@ const Subscription = () => {
                       <Typography
                         variant="h6"
                         fontWeight={800}
-                        lineHeight={1.3}
+                        sx={{
+                          lineHeight: 1.3,
+                        }}
                       >
                         {item.value}
                       </Typography>

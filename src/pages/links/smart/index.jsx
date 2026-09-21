@@ -174,9 +174,11 @@ const SmartLinks = () => {
             >
               <Stack
                 direction="row"
-                alignItems="center"
-                justifyContent="space-between"
                 spacing={2}
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
               >
                 <Box>
                   <Typography fontWeight={600}>وضعیت لینک</Typography>

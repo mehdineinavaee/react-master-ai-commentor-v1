@@ -70,9 +70,11 @@ const SubscriptionPayments = () => {
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
                   spacing={2}
-                  alignItems={{
-                    xs: "stretch",
-                    sm: "center",
+                  sx={{
+                    alignItems: {
+                      xs: "stretch",
+                      sm: "center",
+                    },
                   }}
                 >
                   <Box
@@ -117,15 +119,17 @@ const SubscriptionPayments = () => {
                       md: "row",
                     }}
                     spacing={1.5}
-                    alignItems={{
-                      xs: "center",
-                      sm: "flex-end",
-                      md: "center",
-                    }}
-                    justifyContent={{
-                      xs: "space-between",
-                      sm: "flex-end",
-                      md: "initial",
+                    sx={{
+                      alignItems: {
+                        xs: "center",
+                        sm: "flex-end",
+                        md: "center",
+                      },
+                      justifyContent: {
+                        xs: "space-between",
+                        sm: "flex-end",
+                        md: "initial",
+                      },
                     }}
                   >
                     <Typography fontWeight={700} sx={{ whiteSpace: "nowrap" }}>

@@ -229,7 +229,9 @@ const Reports = () => {
                       <Typography
                         variant="h4"
                         fontWeight={800}
-                        lineHeight={1.2}
+                        sx={{
+                          lineHeight: 1.2,
+                        }}
                       >
                         {item.value.toLocaleString("fa-IR")}
                       </Typography>
@@ -330,7 +332,9 @@ const Reports = () => {
               <Stack
                 direction={{ xs: "column", sm: "row" }}
                 spacing={1.5}
-                alignItems={{ xs: "stretch", sm: "center" }}
+                sx={{
+                  alignItems: { xs: "stretch", sm: "center" },
+                }}
               >
                 <Button
                   variant="contained"

@@ -191,9 +191,6 @@ export default function NotificationSettings() {
                     checked={settings[item.key]}
                     onChange={handleChange(item.key)}
                     color="primary"
-                    inputProps={{
-                      "aria-label": item.title,
-                    }}
                   />
                 </Box>
               ))}

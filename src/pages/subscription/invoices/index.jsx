@@ -64,9 +64,11 @@ const SubscriptionInvoices = () => {
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
                   spacing={2}
-                  alignItems={{
-                    xs: "stretch",
-                    sm: "center",
+                  sx={{
+                    alignItems: {
+                      xs: "stretch",
+                      sm: "center",
+                    },
                   }}
                 >
                   <Box
@@ -107,11 +109,13 @@ const SubscriptionInvoices = () => {
                   <Stack
                     direction={{ xs: "column", sm: "row" }}
                     spacing={1.5}
-                    alignItems={{
-                      xs: "stretch",
-                      sm: "center",
+                    sx={{
+                      alignItems: {
+                        xs: "stretch",
+                        sm: "center",
+                      },
+                      justifyContent: "space-between",
                     }}
-                    justifyContent="space-between"
                   >
                     <Typography fontWeight={700} sx={{ whiteSpace: "nowrap" }}>
                       {invoice.amount}

@@ -94,7 +94,9 @@ const MessageReports = () => {
                       <Typography
                         variant="h4"
                         fontWeight={800}
-                        lineHeight={1.2}
+                        sx={{
+                          lineHeight: 1.2,
+                        }}
                       >
                         {item.value}
                       </Typography>

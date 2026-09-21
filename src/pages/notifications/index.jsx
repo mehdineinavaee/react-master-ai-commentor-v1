@@ -81,7 +81,11 @@ const Notifications = () => {
             <Box key={notification.id}>
               <Box
                 sx={{
-                  px: { xs: 2, sm: 2.5, md: 3 },
+                  px: {
+                    xs: 2,
+                    sm: 2.5,
+                    md: 3,
+                  },
                   py: 2.5,
                   bgcolor: notification.unread ? "action.hover" : "transparent",
                   transition: "background-color 0.2s ease",
@@ -90,7 +94,14 @@ const Notifications = () => {
                   },
                 }}
               >
-                <Stack direction="row" spacing={2} alignItems="flex-start">
+                <Stack
+                  direction="row"
+                  spacing={2}
+                  sx={{
+                    alignItems: "flex-start",
+                  }}
+                >
+                  {/* Notification Icon */}
                   <Box
                     sx={{
                       width: 44,
@@ -111,12 +122,20 @@ const Notifications = () => {
                     <NotificationsNoneRounded fontSize="small" />
                   </Box>
 
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
+                  {/* Content */}
+                  <Box
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
                     <Stack
                       direction="row"
                       spacing={1}
-                      alignItems="center"
-                      flexWrap="wrap"
+                      sx={{
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                      }}
                       useFlexGap
                     >
                       <Typography variant="subtitle1" fontWeight={700}>
@@ -159,10 +178,13 @@ const Notifications = () => {
                     </Typography>
                   </Box>
 
+                  {/* Status Icon */}
                   {notification.type === "success" && (
                     <CheckCircleRounded
                       color="success"
-                      sx={{ flexShrink: 0 }}
+                      sx={{
+                        flexShrink: 0,
+                      }}
                     />
                   )}
                 </Stack>

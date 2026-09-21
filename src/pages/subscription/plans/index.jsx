@@ -142,14 +142,18 @@ const SubscriptionPlans = () => {
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={{ xs: 2.5, md: 3 }}
-          alignItems={{ xs: "stretch", md: "center" }}
+          sx={{
+            alignItems: { xs: "stretch", md: "center" },
+          }}
         >
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ mb: 1 }}
+              sx={{
+                mb: 1,
+                alignItems: "center",
+              }}
             >
               <Typography fontWeight={800}>پلن فعلی شما</Typography>
 
@@ -184,8 +188,10 @@ const SubscriptionPlans = () => {
 
             <Stack
               direction="row"
-              justifyContent="space-between"
-              sx={{ mt: 1 }}
+              sx={{
+                mt: 1,
+                justifyContent: "space-between",
+              }}
             >
               <Typography variant="caption" color="text.secondary">
                 مصرف دایرکت
@@ -209,9 +215,11 @@ const SubscriptionPlans = () => {
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}
-        alignItems={{ xs: "stretch", sm: "center" }}
-        justifyContent="space-between"
-        sx={{ mb: 2.5 }}
+        sx={{
+          mb: 2.5,
+          alignItems: { xs: "stretch", sm: "center" },
+          justifyContent: "space-between",
+        }}
       >
         <Box>
           <Typography variant="h6" fontWeight={800}>
@@ -455,7 +463,11 @@ function PlanCard({ plan, yearly, current }) {
           {/* PRICE */}
           {price ? (
             <Box sx={{ mb: 2.5 }}>
-              <Stack direction="row" spacing={0.7} alignItems="baseline">
+              <Stack
+                direction="row"
+                spacing={0.7}
+                sx={{ alignItems: "baseline" }}
+              >
                 <Typography
                   sx={{
                     fontSize: {
@@ -548,7 +560,9 @@ function PlanCard({ plan, yearly, current }) {
                 key={feature}
                 direction="row"
                 spacing={1}
-                alignItems="flex-start"
+                sx={{
+                  alignItems: "flex-start",
+                }}
               >
                 <CheckRounded
                   sx={{
@@ -643,7 +657,7 @@ function Stat({ icon, title, value }) {
         p: 1,
       }}
     >
-      <Stack direction="row" spacing={0.7} alignItems="center">
+      <Stack direction="row" spacing={0.7} sx={{ alignItems: "center" }}>
         <Box
           sx={{
             color: "primary.main",

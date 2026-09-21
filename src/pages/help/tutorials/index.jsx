@@ -131,10 +131,12 @@ export default function Tutorials() {
     <Box sx={{ maxWidth: 1600, mx: "auto", pb: { xs: 3, sm: 4 } }}>
       <Stack
         direction={{ xs: "column", sm: "row" }}
-        alignItems={{ xs: "flex-start", sm: "center" }}
-        justifyContent="space-between"
         spacing={2}
-        sx={{ mb: 3 }}
+        sx={{
+          mb: 3,
+          alignItems: { xs: "flex-start", sm: "center" },
+          justifyContent: "space-between",
+        }}
       >
         <Box>
           <Typography variant="h4" fontWeight={800} gutterBottom>
@@ -246,7 +248,11 @@ export default function Tutorials() {
                     flexDirection: "column",
                   }}
                 >
-                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Stack
+                    direction="row"
+                    spacing={2}
+                    sx={{ alignItems: "flex-start" }}
+                  >
                     <Box
                       sx={{
                         width: 44,
@@ -302,12 +308,22 @@ export default function Tutorials() {
 
                   <Stack
                     direction={{ xs: "column", sm: "row" }}
-                    alignItems={{ xs: "flex-start", sm: "center" }}
-                    justifyContent="space-between"
                     spacing={1.5}
+                    sx={{
+                      alignItems: { xs: "flex-start", sm: "center" },
+                      justifyContent: "space-between",
+                    }}
                   >
-                    <Stack direction="row" spacing={1.5} alignItems="center">
-                      <Stack direction="row" spacing={0.5} alignItems="center">
+                    <Stack
+                      direction="row"
+                      spacing={1.5}
+                      sx={{ alignItems: "center" }}
+                    >
+                      <Stack
+                        direction="row"
+                        spacing={0.5}
+                        sx={{ alignItems: "center" }}
+                      >
                         <AccessTimeRounded
                           sx={{ fontSize: 18 }}
                           color="action"
