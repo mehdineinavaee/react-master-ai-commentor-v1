@@ -12,6 +12,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+
 import {
   AccessTimeRounded,
   ArrowBackRounded,
@@ -129,6 +130,7 @@ export default function Tutorials() {
 
   return (
     <Box sx={{ maxWidth: 1600, mx: "auto", pb: { xs: 3, sm: 4 } }}>
+      {/* Header */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}
@@ -142,6 +144,7 @@ export default function Tutorials() {
           <Typography variant="h4" fontWeight={800} gutterBottom>
             آموزش‌ها
           </Typography>
+
           <Typography variant="body1" color="text.secondary">
             آموزش‌های کاربردی برای استفاده بهتر از امکانات سیستم
           </Typography>
@@ -156,13 +159,16 @@ export default function Tutorials() {
             px: 2.5,
             fontWeight: 600,
             boxShadow: "none",
-            "&:hover": { boxShadow: "none" },
+            "&:hover": {
+              boxShadow: "none",
+            },
           }}
         >
           شروع یادگیری
         </Button>
       </Stack>
 
+      {/* Search & Categories */}
       <Card
         sx={{
           mb: 3,
@@ -184,13 +190,13 @@ export default function Tutorials() {
                 htmlInput: {
                   dir: "rtl",
                 },
-              }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchRounded color="action" />
-                  </InputAdornment>
-                ),
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchRounded color="action" />
+                    </InputAdornment>
+                  ),
+                },
               }}
             />
 
@@ -220,6 +226,7 @@ export default function Tutorials() {
         </CardContent>
       </Card>
 
+      {/* Tutorials */}
       <Grid container spacing={{ xs: 2, sm: 3 }}>
         {filteredTutorials.map((tutorial) => {
           const Icon = tutorial.icon;
@@ -251,7 +258,9 @@ export default function Tutorials() {
                   <Stack
                     direction="row"
                     spacing={2}
-                    sx={{ alignItems: "flex-start" }}
+                    sx={{
+                      alignItems: "flex-start",
+                    }}
                   >
                     <Box
                       sx={{
@@ -269,11 +278,18 @@ export default function Tutorials() {
                       <Icon />
                     </Box>
 
-                    <Box sx={{ minWidth: 0, flex: 1 }}>
+                    <Box
+                      sx={{
+                        minWidth: 0,
+                        flex: 1,
+                      }}
+                    >
                       <Typography
                         variant="h6"
                         fontWeight={700}
-                        sx={{ lineHeight: 1.5 }}
+                        sx={{
+                          lineHeight: 1.5,
+                        }}
                       >
                         {tutorial.title}
                       </Typography>
@@ -310,25 +326,36 @@ export default function Tutorials() {
                     direction={{ xs: "column", sm: "row" }}
                     spacing={1.5}
                     sx={{
-                      alignItems: { xs: "flex-start", sm: "center" },
+                      alignItems: {
+                        xs: "flex-start",
+                        sm: "center",
+                      },
                       justifyContent: "space-between",
                     }}
                   >
                     <Stack
                       direction="row"
                       spacing={1.5}
-                      sx={{ alignItems: "center" }}
+                      sx={{
+                        alignItems: "center",
+                      }}
                     >
                       <Stack
                         direction="row"
                         spacing={0.5}
-                        sx={{ alignItems: "center" }}
+                        sx={{
+                          alignItems: "center",
+                        }}
                       >
                         <AccessTimeRounded
                           sx={{ fontSize: 18 }}
                           color="action"
                         />
-                        <Typography variant="body2" color="text.secondary">
+
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                        >
                           {tutorial.duration}
                         </Typography>
                       </Stack>
@@ -362,6 +389,7 @@ export default function Tutorials() {
         })}
       </Grid>
 
+      {/* Empty State */}
       {filteredTutorials.length === 0 && (
         <Card
           sx={{
@@ -372,14 +400,32 @@ export default function Tutorials() {
             boxShadow: "none",
           }}
         >
-          <CardContent sx={{ py: 7, textAlign: "center" }}>
+          <CardContent
+            sx={{
+              py: 7,
+              textAlign: "center",
+            }}
+          >
             <SearchRounded
-              sx={{ fontSize: 48, color: "text.disabled", mb: 1 }}
+              sx={{
+                fontSize: 48,
+                color: "text.disabled",
+                mb: 1,
+              }}
             />
-            <Typography variant="h6" fontWeight={700} gutterBottom>
+
+            <Typography
+              variant="h6"
+              fontWeight={700}
+              gutterBottom
+            >
               آموزشی پیدا نشد
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+
+            <Typography
+              variant="body2"
+              color="text.secondary"
+            >
               عبارت جستجو یا دسته‌بندی انتخاب‌شده را تغییر دهید.
             </Typography>
           </CardContent>
