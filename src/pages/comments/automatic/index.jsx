@@ -4,9 +4,11 @@ import {
   Card,
   CardContent,
   Chip,
+  Divider,
   IconButton,
   Stack,
   Switch,
+  Tooltip,
   Typography,
 } from "@mui/material";
 
@@ -45,7 +47,21 @@ const AutomaticComments = () => {
         description="مدیریت پاسخ خودکار به کامنت‌ها"
         icon={ChatRounded}
         action={
-          <Button variant="contained" startIcon={<AddRounded />}>
+          <Button
+            variant="contained"
+            startIcon={<AddRounded />}
+            sx={{
+              borderRadius: 2.5,
+              px: 2,
+              py: 1,
+              fontWeight: 600,
+              boxShadow: "none",
+
+              "&:hover": {
+                boxShadow: "none",
+              },
+            }}
+          >
             قانون جدید
           </Button>
         }
@@ -53,59 +69,149 @@ const AutomaticComments = () => {
 
       <Card
         sx={{
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
         <CardContent sx={{ p: 0 }}>
-          {rules.map((item) => (
-            <Box
-              key={item.title}
-              sx={{
-                p: 2.5,
-                borderBottom: 1,
-                borderColor: "divider",
-              }}
-            >
-              <Stack
-                direction={{
-                  xs: "column",
-                  md: "row",
-                }}
-                spacing={2}
+          {rules.map((rule, index) => (
+            <Box key={rule.title}>
+              <Box
                 sx={{
-                  alignItems: {
-                    xs: "flex-start",
-                    md: "center",
+                  px: { xs: 2, sm: 2.5, md: 3 },
+                  py: 2.5,
+                  transition: "background-color 0.2s ease",
+
+                  "&:hover": {
+                    bgcolor: "action.hover",
                   },
                 }}
               >
-                <Box sx={{ flex: 1 }}>
-                  <Typography fontWeight={700}>{item.title}</Typography>
+                <Stack
+                  direction={{
+                    xs: "column",
+                    md: "row",
+                  }}
+                  spacing={2.5}
+                  sx={{
+                    alignItems: {
+                      xs: "stretch",
+                      md: "center",
+                    },
+                  }}
+                >
+                  {/* Rule Icon */}
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      flexShrink: 0,
+                      borderRadius: 2,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      bgcolor: rule.active ? "primary.main" : "action.selected",
+                      color: rule.active
+                        ? "primary.contrastText"
+                        : "text.secondary",
+                    }}
+                  >
+                    <ChatRounded fontSize="small" />
+                  </Box>
 
-                  <Typography variant="body2" color="text.secondary">
-                    {item.description}
-                  </Typography>
+                  {/* Content */}
+                  <Box
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={700}>
+                        {rule.title}
+                      </Typography>
 
-                  <Chip
-                    label={item.active ? "فعال" : "غیرفعال"}
-                    size="small"
-                    color={item.active ? "success" : "default"}
-                    sx={{ mt: 1 }}
-                  />
-                </Box>
+                      <Chip
+                        label={rule.active ? "فعال" : "غیرفعال"}
+                        size="small"
+                        color={rule.active ? "success" : "default"}
+                        variant={rule.active ? "filled" : "outlined"}
+                        sx={{
+                          fontWeight: 600,
+                          borderRadius: 1.5,
+                        }}
+                      />
+                    </Box>
 
-                <Switch defaultChecked={item.active} />
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{
+                        mt: 0.75,
+                        lineHeight: 1.8,
+                      }}
+                    >
+                      {rule.description}
+                    </Typography>
+                  </Box>
 
-                <IconButton>
-                  <EditRounded />
-                </IconButton>
+                  {/* Actions */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: {
+                        xs: "flex-end",
+                        md: "initial",
+                      },
+                      gap: 0.5,
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Tooltip title={rule.active ? "غیرفعال کردن" : "فعال کردن"}>
+                      <Switch defaultChecked={rule.active} size="small" />
+                    </Tooltip>
 
-                <IconButton>
-                  <DeleteOutlineRounded />
-                </IconButton>
-              </Stack>
+                    <Tooltip title="ویرایش">
+                      <IconButton
+                        size="small"
+                        sx={{
+                          color: "text.secondary",
+                        }}
+                      >
+                        <EditRounded fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+
+                    <Tooltip title="حذف">
+                      <IconButton
+                        size="small"
+                        sx={{
+                          color: "error.main",
+
+                          "&:hover": {
+                            bgcolor: "error.50",
+                          },
+                        }}
+                      >
+                        <DeleteOutlineRounded fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  </Box>
+                </Stack>
+              </Box>
+
+              {index < rules.length - 1 && <Divider />}
             </Box>
           ))}
         </CardContent>

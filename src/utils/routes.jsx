@@ -29,12 +29,6 @@ const TemporaryCode = lazy(
 
 const HomeComponent = lazy(() => import("../pages/home"));
 
-const Privacy = lazy(() => import("../pages/privacy"));
-
-const Contact = lazy(() => import("../pages/contact"));
-
-const Faq = lazy(() => import("../pages/faq"));
-
 const ErrorIndex = lazy(() => import("../errors/ErrorIndex"));
 
 // ============================================================
@@ -176,6 +170,18 @@ const SecuritySettings = lazy(() => import("../pages/settings/security"));
 const AISettingsPage = lazy(() => import("../pages/settings/ai"));
 
 const InstagramSettings = lazy(() => import("../pages/settings/instagram"));
+
+// ============================================================
+// Help
+// ============================================================
+
+const Privacy = lazy(() => import("../pages/help/privacy"));
+
+const Contact = lazy(() => import("../pages/help/contact"));
+
+const Faq = lazy(() => import("../pages/help/faq"));
+
+const Tutorials = lazy(() => import("../pages/help/tutorials"));
 
 // ============================================================
 // App Routes
@@ -322,7 +328,7 @@ const AppRoutes = () => {
 
       <Route path="/help/faq" element={<Faq />} />
 
-      <Route path="/help/tutorials" element={<Faq />} />
+      <Route path="/help/tutorials" element={<Tutorials />} />
 
       <Route path="/help/contact" element={<Contact />} />
 

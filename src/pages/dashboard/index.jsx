@@ -383,11 +383,10 @@ const Dashboard = () => {
               ))}
             </Box>
 
-            <Stack
-              direction="row"
+            <Box
               sx={{
+                display: "flex",
                 px: 1,
-                justifyContent: "space-between",
               }}
             >
               {[
@@ -399,11 +398,19 @@ const Dashboard = () => {
                 "پنجشنبه",
                 "جمعه",
               ].map((day) => (
-                <Typography key={day} variant="caption" color="text.secondary">
+                <Typography
+                  key={day}
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{
+                    flex: 1,
+                    textAlign: "center",
+                  }}
+                >
                   {day}
                 </Typography>
               ))}
-            </Stack>
+            </Box>
           </CardContent>
         </Card>
 
@@ -658,7 +665,7 @@ const Dashboard = () => {
         }}
       >
         {/* ====================================================
-            Recent Activities
+          Recent Activities
         ==================================================== */}
 
         <Card
@@ -670,76 +677,179 @@ const Dashboard = () => {
           }}
         >
           <CardContent sx={{ p: 2.5 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 2.5 }}>
               آخرین فعالیت‌ها
             </Typography>
 
-            <Stack spacing={0}>
-              {recentActivities.map((activity, index) => (
-                <React.Fragment key={activity.id}>
-                  <Stack direction="row" spacing={1.5} sx={{ py: 1.5 }}>
-                    <Box
+            {[
+              {
+                type: "comment",
+                title: "کامنت‌ها",
+                icon: <CommentOutlined fontSize="small" />,
+                items: recentActivities.filter(
+                  (activity) => activity.type === "comment",
+                ),
+              },
+              {
+                type: "message",
+                title: "دایرکت‌ها",
+                icon: <ChatBubbleOutlineOutlined fontSize="small" />,
+                items: recentActivities.filter(
+                  (activity) => activity.type === "message",
+                ),
+              },
+              {
+                type: "ai",
+                title: "فعالیت‌های AI",
+                icon: <SmartToyOutlined fontSize="small" />,
+                items: recentActivities.filter(
+                  (activity) => activity.type === "ai",
+                ),
+              },
+              {
+                type: "automation",
+                title: "اتوماسیون‌ها",
+                icon: <BoltOutlined fontSize="small" />,
+                items: recentActivities.filter(
+                  (activity) => activity.type === "automation",
+                ),
+              },
+            ].map((group) => (
+              <Box key={group.type} sx={{ mb: 2 }}>
+                {/* Group Header */}
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                    mb: 1,
+                    px: 1.25,
+                    py: 1,
+                    borderRadius: 2,
+                    backgroundColor: "action.hover",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 1.5,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      backgroundColor: "background.paper",
+                    }}
+                  >
+                    {group.icon}
+                  </Box>
+
+                  <Typography variant="body2" fontWeight={700}>
+                    {group.title}
+                  </Typography>
+
+                  <Chip
+                    label={group.items.length}
+                    size="small"
+                    sx={{
+                      height: 22,
+                      minWidth: 28,
+                      fontSize: 11,
+                      ml: "auto",
+                    }}
+                  />
+                </Stack>
+
+                {/* Group Activities */}
+                <Stack spacing={0}>
+                  {group.items.length > 0 ? (
+                    group.items.map((activity, index) => (
+                      <React.Fragment key={activity.id}>
+                        <Stack
+                          direction="row"
+                          spacing={1.5}
+                          sx={{
+                            py: 1.25,
+                            px: 1,
+                            alignItems: "center",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              width: 36,
+                              height: 36,
+                              flexShrink: 0,
+                              borderRadius: 1.75,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              backgroundColor: "action.hover",
+                            }}
+                          >
+                            {group.icon}
+                          </Box>
+
+                          <Box
+                            sx={{
+                              flex: 1,
+                              minWidth: 0,
+                            }}
+                          >
+                            <Typography
+                              variant="body2"
+                              fontWeight={600}
+                              sx={{ mb: 0.25 }}
+                            >
+                              {activity.title}
+                            </Typography>
+
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              sx={{
+                                display: "block",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap",
+                              }}
+                            >
+                              {activity.description}
+                            </Typography>
+
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                            >
+                              {activity.time}
+                            </Typography>
+                          </Box>
+
+                          <Chip
+                            label={activity.status}
+                            size="small"
+                            color="success"
+                            variant="outlined"
+                          />
+                        </Stack>
+
+                        {index < group.items.length - 1 && <Divider />}
+                      </React.Fragment>
+                    ))
+                  ) : (
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
                       sx={{
-                        width: 38,
-                        height: 38,
-                        flexShrink: 0,
-                        borderRadius: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        backgroundColor: "action.hover",
+                        display: "block",
+                        textAlign: "center",
+                        py: 2,
                       }}
                     >
-                      {activity.type === "ai" ? (
-                        <SmartToyOutlined fontSize="small" />
-                      ) : activity.type === "comment" ? (
-                        <CommentOutlined fontSize="small" />
-                      ) : activity.type === "message" ? (
-                        <ChatBubbleOutlineOutlined fontSize="small" />
-                      ) : (
-                        <BoltOutlined fontSize="small" />
-                      )}
-                    </Box>
-
-                    <Box sx={{ flex: 1, minWidth: 0 }}>
-                      <Typography
-                        variant="body2"
-                        fontWeight={600}
-                        sx={{ mb: 0.25 }}
-                      >
-                        {activity.title}
-                      </Typography>
-
-                      <Typography
-                        variant="caption"
-                        color="text.secondary"
-                        sx={{
-                          display: "block",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {activity.description}
-                      </Typography>
-
-                      <Typography variant="caption" color="text.secondary">
-                        {activity.time}
-                      </Typography>
-                    </Box>
-
-                    <Chip
-                      label={activity.status}
-                      size="small"
-                      color="success"
-                      variant="outlined"
-                    />
-                  </Stack>
-
-                  {index < recentActivities.length - 1 && <Divider />}
-                </React.Fragment>
-              ))}
-            </Stack>
+                      فعالیتی وجود ندارد
+                    </Typography>
+                  )}
+                </Stack>
+              </Box>
+            ))}
           </CardContent>
         </Card>
 

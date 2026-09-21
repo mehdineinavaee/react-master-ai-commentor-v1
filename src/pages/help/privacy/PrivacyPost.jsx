@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import PrivacyContext from "../../context/PrivacyContext";
+import PrivacyContext from "../../../context/PrivacyContext";
 import {
   Typography,
   Accordion,

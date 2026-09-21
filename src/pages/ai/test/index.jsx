@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   CardContent,
+  Divider,
   Stack,
   TextField,
   Typography,
@@ -17,13 +18,23 @@ import PageHeader from "../../../components/PageHeader";
 const AITest = () => {
   const [message, setMessage] = useState("");
   const [response, setResponse] = useState("");
+  const [testing, setTesting] = useState(false);
 
   const handleTest = () => {
-    if (!message.trim()) return;
+    const value = message.trim();
 
-    setResponse(
-      "این یک پاسخ آزمایشی از هوش مصنوعی است. در این قسمت می‌توانید رفتار مدل و Promptهای خود را آزمایش کنید.",
-    );
+    if (!value || testing) return;
+
+    setTesting(true);
+    setResponse("");
+
+    setTimeout(() => {
+      setResponse(
+        "این یک پاسخ آزمایشی از هوش مصنوعی است. در این قسمت می‌توانید رفتار مدل و Promptهای خود را آزمایش کنید.",
+      );
+
+      setTesting(false);
+    }, 600);
   };
 
   return (
@@ -37,48 +48,93 @@ const AITest = () => {
       <Card
         sx={{
           maxWidth: 1000,
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
-        <CardContent sx={{ p: { xs: 2, md: 4 } }}>
+        <CardContent sx={{ p: { xs: 2.5, sm: 3, md: 4 } }}>
           <Stack spacing={3}>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                پیام آزمایشی
+              </Typography>
+
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mt: 0.5 }}
+              >
+                یک پیام وارد کنید تا نحوه پاسخ‌گویی هوش مصنوعی را بررسی کنید.
+              </Typography>
+            </Box>
+
+            <Divider />
+
             <TextField
               multiline
               minRows={5}
               fullWidth
               label="پیام ورودی"
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(event) => {
+                setMessage(event.target.value);
+                setResponse("");
+              }}
               placeholder="پیام خود را برای تست وارد کنید..."
             />
 
             <Button
               variant="contained"
+              size="large"
               startIcon={<PlayArrowRounded />}
               onClick={handleTest}
-              sx={{ alignSelf: "flex-start" }}
+              disabled={!message.trim() || testing}
+              sx={{
+                alignSelf: "flex-start",
+                borderRadius: 2.5,
+                px: 2.5,
+                fontWeight: 600,
+                boxShadow: "none",
+                "&:hover": {
+                  boxShadow: "none",
+                },
+              }}
             >
-              اجرای تست
+              {testing ? "در حال پردازش..." : "اجرای تست"}
             </Button>
 
             {response && (
-              <Box
-                sx={{
-                  p: 2.5,
-                  borderRadius: 3,
-                  bgcolor: "background.default",
-                  border: 1,
-                  borderColor: "divider",
-                }}
-              >
-                <Typography variant="caption" color="text.secondary">
-                  پاسخ AI
-                </Typography>
+              <>
+                <Divider />
 
-                <Typography sx={{ mt: 1 }}>{response}</Typography>
-              </Box>
+                <Box
+                  sx={{
+                    p: 2.5,
+                    borderRadius: 2.5,
+                    bgcolor: "action.hover",
+                    border: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
+                  <Typography variant="subtitle2" fontWeight={700}>
+                    پاسخ AI
+                  </Typography>
+
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{
+                      mt: 1,
+                      lineHeight: 1.9,
+                    }}
+                  >
+                    {response}
+                  </Typography>
+                </Box>
+              </>
             )}
           </Stack>
         </CardContent>

@@ -3,11 +3,12 @@ import {
   Button,
   Card,
   CardContent,
+  Divider,
   Stack,
   Typography,
 } from "@mui/material";
 
-import { Download, ReceiptLong } from "@mui/icons-material";
+import { DownloadRounded, ReceiptLongRounded } from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
 
@@ -29,53 +30,116 @@ const invoices = [
   },
 ];
 
-export default function SubscriptionInvoices() {
+const SubscriptionInvoices = () => {
   return (
     <Box>
       <PageHeader
         title="فاکتورها"
-        subtitle="مشاهده و دریافت فاکتورهای پرداخت"
+        description="مشاهده و دریافت فاکتورهای پرداخت"
+        icon={ReceiptLongRounded}
       />
 
-      <Card>
-        <CardContent>
-          <Stack>
-            {invoices.map((invoice, index) => (
-              <Stack
-                key={invoice.id}
-                direction="row"
-                spacing={2}
+      <Card
+        sx={{
+          borderRadius: 3,
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
+        }}
+      >
+        <CardContent sx={{ p: 0 }}>
+          {invoices.map((invoice, index) => (
+            <Box key={invoice.id}>
+              <Box
                 sx={{
-                  alignItems: "center",
-                  py: 2,
-                  borderBottom: index < invoices.length - 1 ? 1 : 0,
-                  borderColor: "divider",
+                  px: { xs: 2, sm: 2.5, md: 3 },
+                  py: 2.5,
+                  transition: "background-color 0.2s ease",
+                  "&:hover": {
+                    bgcolor: "action.hover",
+                  },
                 }}
               >
-                <ReceiptLong color="primary" />
-
-                <Box sx={{ flex: 1 }}>
-                  <Typography fontWeight={600}>{invoice.id}</Typography>
-
-                  <Typography variant="body2" color="text.secondary">
-                    {invoice.date}
-                  </Typography>
-                </Box>
-
-                <Typography>{invoice.amount}</Typography>
-
-                <Button
-                  size="small"
-                  variant="outlined"
-                  startIcon={<Download />}
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={2}
+                  alignItems={{
+                    xs: "stretch",
+                    sm: "center",
+                  }}
                 >
-                  دریافت
-                </Button>
-              </Stack>
-            ))}
-          </Stack>
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      flexShrink: 0,
+                      borderRadius: 2,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      bgcolor: "action.hover",
+                      color: "primary.main",
+                    }}
+                  >
+                    <ReceiptLongRounded fontSize="small" />
+                  </Box>
+
+                  <Box
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
+                    <Typography variant="subtitle1" fontWeight={700}>
+                      {invoice.id}
+                    </Typography>
+
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mt: 0.5 }}
+                    >
+                      {invoice.date}
+                    </Typography>
+                  </Box>
+
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={1.5}
+                    alignItems={{
+                      xs: "stretch",
+                      sm: "center",
+                    }}
+                    justifyContent="space-between"
+                  >
+                    <Typography fontWeight={700} sx={{ whiteSpace: "nowrap" }}>
+                      {invoice.amount}
+                    </Typography>
+
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      startIcon={<DownloadRounded />}
+                      sx={{
+                        borderRadius: 2,
+                        fontWeight: 600,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      دریافت
+                    </Button>
+                  </Stack>
+                </Stack>
+              </Box>
+
+              {index < invoices.length - 1 && <Divider />}
+            </Box>
+          ))}
         </CardContent>
       </Card>
     </Box>
   );
-}
+};
+
+export default SubscriptionInvoices;

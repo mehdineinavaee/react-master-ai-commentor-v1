@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import FaqsContext from "../../context/FaqsContext";
+import FaqsContext from "../../../context/FaqsContext";
 import {
   Typography,
   Accordion,

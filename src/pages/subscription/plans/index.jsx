@@ -1,23 +1,24 @@
 import { useState } from "react";
+
 import {
   Box,
-  Typography,
-  Card,
   Button,
-  Stack,
+  Card,
   Chip,
   Divider,
   LinearProgress,
-  Switch,
   Paper,
-  useMediaQuery,
+  Stack,
+  Switch,
+  Typography,
 } from "@mui/material";
 
 import {
-  CheckRounded,
   AutoAwesomeRounded,
-  MessageRounded,
+  CheckRounded,
+  EventAvailableRounded,
   Instagram,
+  MessageRounded,
 } from "@mui/icons-material";
 
 const plans = [
@@ -28,7 +29,6 @@ const plans = [
     price: 399000,
     messages: "1,000",
     pages: "1",
-    color: "default",
     features: [
       "۱,۰۰۰ دایرکت در ماه",
       "پاسخ خودکار به کامنت",
@@ -37,7 +37,6 @@ const plans = [
       "گزارش عملکرد",
     ],
   },
-
   {
     id: "growth",
     name: "Growth",
@@ -57,7 +56,6 @@ const plans = [
       "پشتیبانی اولویت‌دار",
     ],
   },
-
   {
     id: "business",
     name: "Business",
@@ -77,7 +75,6 @@ const plans = [
       "پشتیبانی اختصاصی",
     ],
   },
-
   {
     id: "enterprise",
     name: "Enterprise",
@@ -99,62 +96,32 @@ const plans = [
   },
 ];
 
-const formatPrice = (value) => {
-  return new Intl.NumberFormat("fa-IR").format(value);
-};
+const formatPrice = (value) => new Intl.NumberFormat("fa-IR").format(value);
 
 const SubscriptionPlans = () => {
   const [yearly, setYearly] = useState(false);
 
-  const mobile = useMediaQuery("(max-width:600px)");
-
   const currentPlan = "growth";
 
   return (
-    <Box
-      dir="rtl"
-      sx={{
-        minHeight: "100vh",
-        py: {
-          xs: 2,
-          sm: 3,
-          md: 5,
-        },
-      }}
-    >
+    <Box>
       {/* HEADER */}
-      <Box
-        sx={{
-          mb: {
-            xs: 2,
-            md: 4,
-          },
-        }}
-      >
+      <Box sx={{ mb: { xs: 2.5, md: 4 } }}>
         <Typography
+          variant="h4"
+          fontWeight={900}
           sx={{
             fontSize: {
-              xs: 21,
-              sm: 25,
-              md: 30,
+              xs: "1.35rem",
+              sm: "1.6rem",
+              md: "1.9rem",
             },
-            fontWeight: 900,
-            color: "text.primary",
           }}
         >
           اشتراک و پلن‌ها
         </Typography>
 
-        <Typography
-          sx={{
-            mt: 0.7,
-            fontSize: {
-              xs: 13,
-              sm: 14,
-            },
-            color: "text.secondary",
-          }}
-        >
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
           پلن مناسب کسب‌وکار خود را انتخاب کنید
         </Typography>
       </Box>
@@ -163,75 +130,42 @@ const SubscriptionPlans = () => {
       <Paper
         elevation={0}
         sx={{
-          borderRadius: {
-            xs: 2,
-            md: 3,
-          },
+          mb: { xs: 3, md: 4 },
+          p: { xs: 2, sm: 2.5, md: 3 },
+          borderRadius: 3,
           border: "1px solid",
           borderColor: "divider",
-          backgroundColor: "background.paper",
-          p: {
-            xs: 2,
-            sm: 2.5,
-            md: 3,
-          },
-          mb: {
-            xs: 3,
-            md: 4,
-          },
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: {
-              xs: "column",
-              md: "row",
-            },
-            gap: 3,
-            alignItems: {
-              xs: "stretch",
-              md: "center",
-            },
-          }}
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={{ xs: 2.5, md: 3 }}
+          alignItems={{ xs: "stretch", md: "center" }}
         >
-          {/* Plan info */}
-          <Box sx={{ flex: 1 }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <Stack
               direction="row"
               spacing={1}
-              sx={{
-                mb: 1,
-                alignItems: "center",
-              }}
+              alignItems="center"
+              sx={{ mb: 1 }}
             >
-              <Typography
-                sx={{
-                  fontSize: 16,
-                  fontWeight: 800,
-                }}
-              >
-                پلن فعلی شما
-              </Typography>
+              <Typography fontWeight={800}>پلن فعلی شما</Typography>
 
               <Chip
                 label="Growth"
                 size="small"
                 color="primary"
                 sx={{
-                  fontWeight: 700,
                   height: 25,
+                  borderRadius: 1.5,
+                  fontWeight: 700,
                 }}
               />
             </Stack>
 
-            <Typography
-              sx={{
-                color: "text.secondary",
-                fontSize: 13,
-                mb: 2,
-              }}
-            >
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
               اشتراک شما تا ۳۰ روز دیگر فعال است.
             </Typography>
 
@@ -241,8 +175,7 @@ const SubscriptionPlans = () => {
               sx={{
                 height: 7,
                 borderRadius: 10,
-                backgroundColor: "action.hover",
-
+                bgcolor: "action.hover",
                 "& .MuiLinearProgress-bar": {
                   borderRadius: 10,
                 },
@@ -251,85 +184,41 @@ const SubscriptionPlans = () => {
 
             <Stack
               direction="row"
-              sx={{
-                mt: 1,
-                justifyContent: "space-between",
-              }}
+              justifyContent="space-between"
+              sx={{ mt: 1 }}
             >
-              <Typography
-                sx={{
-                  fontSize: 12,
-                  color: "text.secondary",
-                }}
-              >
+              <Typography variant="caption" color="text.secondary">
                 مصرف دایرکت
               </Typography>
 
-              <Typography
-                sx={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                }}
-              >
+              <Typography variant="caption" fontWeight={700}>
                 3,240 / 5,000
               </Typography>
             </Stack>
           </Box>
 
-          {/* Usage stats */}
-          <Box
-            sx={{
-              display: "flex",
-              gap: {
-                xs: 1,
-                sm: 2,
-              },
-            }}
-          >
+          <Stack direction="row" spacing={{ xs: 1, sm: 2 }}>
             <UsageBox icon={<MessageRounded />} title="دایرکت" value="5,000" />
 
             <UsageBox icon={<Instagram />} title="پیج" value="3" />
-          </Box>
-        </Box>
+          </Stack>
+        </Stack>
       </Paper>
 
       {/* BILLING */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: {
-            xs: "flex-start",
-            sm: "center",
-          },
-          flexDirection: {
-            xs: "column",
-            sm: "row",
-          },
-          gap: 2,
-          mb: 2.5,
-        }}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        alignItems={{ xs: "stretch", sm: "center" }}
+        justifyContent="space-between"
+        sx={{ mb: 2.5 }}
       >
         <Box>
-          <Typography
-            sx={{
-              fontSize: {
-                xs: 17,
-                md: 20,
-              },
-              fontWeight: 800,
-            }}
-          >
+          <Typography variant="h6" fontWeight={800}>
             انتخاب پلن
           </Typography>
 
-          <Typography
-            sx={{
-              fontSize: 12,
-              color: "text.secondary",
-              mt: 0.5,
-            }}
-          >
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
             هر زمان که بخواهید می‌توانید پلن خود را تغییر دهید.
           </Typography>
         </Box>
@@ -338,20 +227,20 @@ const SubscriptionPlans = () => {
           elevation={0}
           sx={{
             p: 0.5,
-            borderRadius: 2,
+            borderRadius: 2.5,
             border: "1px solid",
             borderColor: "divider",
+            boxShadow: "none",
             display: "flex",
             alignItems: "center",
-            backgroundColor: "background.paper",
+            width: { xs: "100%", sm: "auto" },
+            justifyContent: { xs: "space-between", sm: "initial" },
           }}
         >
           <Typography
-            sx={{
-              px: 1,
-              fontSize: 12,
-              fontWeight: !yearly ? 700 : 400,
-            }}
+            variant="caption"
+            fontWeight={!yearly ? 700 : 400}
+            sx={{ px: 1 }}
           >
             ماهانه
           </Typography>
@@ -359,15 +248,13 @@ const SubscriptionPlans = () => {
           <Switch
             size="small"
             checked={yearly}
-            onChange={(e) => setYearly(e.target.checked)}
+            onChange={(event) => setYearly(event.target.checked)}
           />
 
           <Typography
-            sx={{
-              fontSize: 12,
-              fontWeight: yearly ? 700 : 400,
-              pr: 1,
-            }}
+            variant="caption"
+            fontWeight={yearly ? 700 : 400}
+            sx={{ pr: 1 }}
           >
             سالانه
           </Typography>
@@ -378,31 +265,29 @@ const SubscriptionPlans = () => {
             color="success"
             sx={{
               height: 24,
+              borderRadius: 1.5,
               fontSize: 10,
               fontWeight: 800,
               ml: 0.5,
             }}
           />
         </Paper>
-      </Box>
+      </Stack>
 
       {/* PRICING CARDS */}
       <Box
         sx={{
           display: "grid",
-
           gridTemplateColumns: {
             xs: "1fr",
             sm: "repeat(2, minmax(0, 1fr))",
             lg: "repeat(4, minmax(0, 1fr))",
           },
-
           gap: {
             xs: 1.5,
             sm: 2,
             lg: 2.5,
           },
-
           alignItems: "stretch",
         }}
       >
@@ -418,16 +303,7 @@ const SubscriptionPlans = () => {
 
       {/* COMPARISON */}
       <Box sx={{ mt: { xs: 4, md: 6 } }}>
-        <Typography
-          sx={{
-            fontSize: {
-              xs: 17,
-              md: 20,
-            },
-            fontWeight: 800,
-            mb: 2,
-          }}
-        >
+        <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>
           مقایسه امکانات
         </Typography>
 
@@ -438,14 +314,10 @@ const SubscriptionPlans = () => {
             border: "1px solid",
             borderColor: "divider",
             borderRadius: 3,
-            backgroundColor: "background.paper",
+            boxShadow: "none",
           }}
         >
-          <Box
-            sx={{
-              minWidth: 700,
-            }}
-          >
+          <Box sx={{ minWidth: 700 }}>
             <ComparisonRow
               title="دایرکت خودکار"
               values={["۱,۰۰۰", "۵,۰۰۰", "۲۰,۰۰۰", "اختصاصی"]}
@@ -493,18 +365,13 @@ function PlanCard({ plan, yearly, current }) {
         position: "relative",
         height: "100%",
 
-        // ==========================================
-        // HOVER روی Wrapper
-        // باعث می‌شود Card و Badge با هم حرکت کنند
-        // ==========================================
-
         "&:hover .plan-card": {
           transform: {
             xs: "none",
             md: "translateY(-4px)",
           },
-
           boxShadow: {
+            xs: "none",
             md: "0 12px 35px rgba(0,0,0,.08)",
           },
         },
@@ -517,11 +384,6 @@ function PlanCard({ plan, yearly, current }) {
         },
       }}
     >
-      {/* ==========================================
-          POPULAR BADGE
-          خارج از Card
-          ========================================== */}
-
       {plan.popular && (
         <Chip
           className="popular-badge"
@@ -531,27 +393,16 @@ function PlanCard({ plan, yearly, current }) {
           size="small"
           sx={{
             position: "absolute",
-
             top: -30,
             left: "50%",
-
             transform: "translateX(-50%)",
-
             zIndex: 10,
-
             height: 30,
             px: 1,
-
             fontSize: 11,
             fontWeight: 800,
-
             borderRadius: "9px 9px 0 0",
-
-            boxShadow: "0 4px 12px rgba(0,0,0,.12)",
-
-            // انیمیشن Badge
             transition: "transform .2s ease",
-
             "& .MuiChip-icon": {
               marginLeft: "4px",
               marginRight: "-2px",
@@ -560,32 +411,18 @@ function PlanCard({ plan, yearly, current }) {
         />
       )}
 
-      {/* ==========================================
-          CARD
-          ========================================== */}
-
       <Card
         className="plan-card"
         elevation={0}
         sx={{
           position: "relative",
           height: "100%",
-
-          borderRadius: {
-            xs: 2.5,
-            md: 3,
-          },
-
+          borderRadius: 3,
           border: plan.popular ? "2px solid" : "1px solid",
-
           borderColor: plan.popular ? "primary.main" : "divider",
-
-          backgroundColor: "background.paper",
-
-          // انیمیشن Card
-          transition: "transform .2s ease, box-shadow .2s ease",
-
+          boxShadow: "none",
           overflow: "visible",
+          transition: "transform .2s ease, box-shadow .2s ease",
         }}
       >
         <Box
@@ -597,22 +434,14 @@ function PlanCard({ plan, yearly, current }) {
             },
           }}
         >
-          {/* TITLE */}
-
-          <Typography
-            sx={{
-              fontSize: 20,
-              fontWeight: 900,
-              mt: 0,
-            }}
-          >
+          <Typography variant="h6" fontWeight={900}>
             {plan.name}
           </Typography>
 
           <Typography
+            variant="body2"
+            color="text.secondary"
             sx={{
-              fontSize: 12,
-              color: "text.secondary",
               mt: 0.5,
               minHeight: 38,
               lineHeight: 1.8,
@@ -624,16 +453,9 @@ function PlanCard({ plan, yearly, current }) {
           <Divider sx={{ my: 2 }} />
 
           {/* PRICE */}
-
           {price ? (
             <Box sx={{ mb: 2.5 }}>
-              <Stack
-                direction="row"
-                spacing={0.7}
-                sx={{
-                  alignItems: "baseline",
-                }}
-              >
+              <Stack direction="row" spacing={0.7} alignItems="baseline">
                 <Typography
                   sx={{
                     fontSize: {
@@ -646,22 +468,12 @@ function PlanCard({ plan, yearly, current }) {
                   {formatPrice(price)}
                 </Typography>
 
-                <Typography
-                  sx={{
-                    fontSize: 11,
-                    color: "text.secondary",
-                  }}
-                >
+                <Typography variant="caption" color="text.secondary">
                   تومان
                 </Typography>
               </Stack>
 
-              <Typography
-                sx={{
-                  fontSize: 11,
-                  color: "text.disabled",
-                }}
-              >
+              <Typography variant="caption" color="text.disabled">
                 {yearly ? "برای یک سال" : "برای یک ماه"}
               </Typography>
             </Box>
@@ -677,19 +489,13 @@ function PlanCard({ plan, yearly, current }) {
                 اختصاصی
               </Typography>
 
-              <Typography
-                sx={{
-                  fontSize: 11,
-                  color: "text.disabled",
-                }}
-              >
+              <Typography variant="caption" color="text.disabled">
                 متناسب با نیاز شما
               </Typography>
             </Box>
           )}
 
           {/* STATS */}
-
           <Box
             sx={{
               display: "grid",
@@ -708,17 +514,20 @@ function PlanCard({ plan, yearly, current }) {
           </Box>
 
           {/* BUTTON */}
-
           <Button
             fullWidth
             variant={plan.popular ? "contained" : "outlined"}
             disabled={current}
+            size="large"
             sx={{
-              height: 44,
-              borderRadius: 2,
-              fontWeight: 800,
-              fontSize: 13,
+              minHeight: 44,
               mb: 2.5,
+              borderRadius: 2.5,
+              fontWeight: 700,
+              boxShadow: "none",
+              "&:hover": {
+                boxShadow: "none",
+              },
             }}
           >
             {current
@@ -729,26 +538,17 @@ function PlanCard({ plan, yearly, current }) {
           </Button>
 
           {/* FEATURES */}
-
-          <Typography
-            sx={{
-              fontSize: 12,
-              fontWeight: 800,
-              mb: 1.5,
-            }}
-          >
+          <Typography variant="subtitle2" fontWeight={800} sx={{ mb: 1.5 }}>
             امکانات:
           </Typography>
 
           <Stack spacing={1.15}>
-            {plan.features.map((feature, index) => (
+            {plan.features.map((feature) => (
               <Stack
-                key={index}
+                key={feature}
                 direction="row"
                 spacing={1}
-                sx={{
-                  alignItems: "flex-start",
-                }}
+                alignItems="flex-start"
               >
                 <CheckRounded
                   sx={{
@@ -760,9 +560,9 @@ function PlanCard({ plan, yearly, current }) {
                 />
 
                 <Typography
+                  variant="body2"
                   sx={{
                     fontSize: 12,
-                    color: "text.primary",
                     lineHeight: 1.7,
                   }}
                 >
@@ -792,10 +592,7 @@ function UsageBox({ icon, title, value }) {
         px: 1.5,
         py: 1.2,
         borderRadius: 2,
-
-        // بدون تغییر رنگ تم
-        backgroundColor: "action.hover",
-
+        bgcolor: "action.hover",
         textAlign: "center",
       }}
     >
@@ -805,7 +602,6 @@ function UsageBox({ icon, title, value }) {
           display: "flex",
           justifyContent: "center",
           mb: 0.3,
-
           "& svg": {
             fontSize: 19,
           },
@@ -824,10 +620,9 @@ function UsageBox({ icon, title, value }) {
       </Typography>
 
       <Typography
-        sx={{
-          fontSize: 10,
-          color: "text.secondary",
-        }}
+        variant="caption"
+        color="text.secondary"
+        sx={{ fontSize: 10 }}
       >
         {title}
       </Typography>
@@ -843,23 +638,16 @@ function Stat({ icon, title, value }) {
   return (
     <Box
       sx={{
-        backgroundColor: "action.hover",
+        bgcolor: "action.hover",
         borderRadius: 1.5,
         p: 1,
       }}
     >
-      <Stack
-        direction="row"
-        spacing={0.7}
-        sx={{
-          alignItems: "center",
-        }}
-      >
+      <Stack direction="row" spacing={0.7} alignItems="center">
         <Box
           sx={{
             color: "primary.main",
             display: "flex",
-
             "& svg": {
               fontSize: 16,
             },
@@ -869,10 +657,9 @@ function Stat({ icon, title, value }) {
         </Box>
 
         <Typography
-          sx={{
-            fontSize: 10,
-            color: "text.secondary",
-          }}
+          variant="caption"
+          color="text.secondary"
+          sx={{ fontSize: 10 }}
         >
           {title}
         </Typography>
@@ -904,11 +691,12 @@ function ComparisonRow({ title, values, header = false }) {
         alignItems: "center",
         minHeight: 55,
         px: 2,
-
         borderBottom: "1px solid",
         borderColor: "divider",
-
-        backgroundColor: header ? "action.hover" : "background.paper",
+        bgcolor: header ? "action.hover" : "background.paper",
+        "&:last-child": {
+          borderBottom: 0,
+        },
       }}
     >
       <Typography
@@ -921,12 +709,7 @@ function ComparisonRow({ title, values, header = false }) {
       </Typography>
 
       {values.map((value, index) => (
-        <Box
-          key={index}
-          sx={{
-            textAlign: "center",
-          }}
-        >
+        <Box key={index} sx={{ textAlign: "center" }}>
           {typeof value === "boolean" ? (
             value ? (
               <CheckRounded

@@ -13,7 +13,7 @@ import {
   Typography,
 } from "@mui/material";
 
-import { AddRounded, RuleRounded } from "@mui/icons-material";
+import { AddRounded, RuleRounded, SaveRounded } from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
 
@@ -25,7 +25,21 @@ const CommentRules = () => {
         description="تعریف قوانین برای مدیریت کامنت‌ها"
         icon={RuleRounded}
         action={
-          <Button variant="contained" startIcon={<AddRounded />}>
+          <Button
+            variant="contained"
+            startIcon={<AddRounded />}
+            sx={{
+              borderRadius: 2.5,
+              px: 2,
+              py: 1,
+              fontWeight: 600,
+              boxShadow: "none",
+
+              "&:hover": {
+                boxShadow: "none",
+              },
+            }}
+          >
             قانون جدید
           </Button>
         }
@@ -34,23 +48,47 @@ const CommentRules = () => {
       <Card
         sx={{
           maxWidth: 950,
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
-        <CardContent sx={{ p: { xs: 2, md: 4 } }}>
+        <CardContent
+          sx={{
+            p: {
+              xs: 2.5,
+              sm: 3,
+              md: 4,
+            },
+          }}
+        >
           <Stack spacing={3}>
-            <Typography variant="h6" fontWeight={700}>
-              ایجاد قانون
-            </Typography>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                ایجاد قانون
+              </Typography>
+
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mt: 0.75 }}
+              >
+                شرط و عملیاتی که هنگام شناسایی کامنت اجرا می‌شود را مشخص کنید.
+              </Typography>
+            </Box>
 
             <Divider />
 
             <FormControl fullWidth>
-              <InputLabel>نوع شرط</InputLabel>
+              <InputLabel id="comment-condition-label">نوع شرط</InputLabel>
 
-              <Select defaultValue="contains" label="نوع شرط">
+              <Select
+                labelId="comment-condition-label"
+                defaultValue="contains"
+                label="نوع شرط"
+              >
                 <MenuItem value="contains">شامل عبارت</MenuItem>
 
                 <MenuItem value="starts">شروع با عبارت</MenuItem>
@@ -66,9 +104,13 @@ const CommentRules = () => {
             />
 
             <FormControl fullWidth>
-              <InputLabel>عملیات</InputLabel>
+              <InputLabel id="comment-action-label">عملیات</InputLabel>
 
-              <Select defaultValue="reply" label="عملیات">
+              <Select
+                labelId="comment-action-label"
+                defaultValue="reply"
+                label="عملیات"
+              >
                 <MenuItem value="reply">ارسال پاسخ</MenuItem>
 
                 <MenuItem value="hide">مخفی کردن کامنت</MenuItem>
@@ -77,11 +119,40 @@ const CommentRules = () => {
               </Select>
             </FormControl>
 
-            <TextField label="متن پاسخ" multiline minRows={4} fullWidth />
+            <TextField
+              label="متن پاسخ"
+              placeholder="متن پاسخ خودکار را وارد کنید..."
+              multiline
+              minRows={4}
+              fullWidth
+            />
 
-            <Button variant="contained" sx={{ alignSelf: "flex-start" }}>
-              ذخیره قانون
-            </Button>
+            <Divider />
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-start",
+              }}
+            >
+              <Button
+                variant="contained"
+                size="large"
+                startIcon={<SaveRounded />}
+                sx={{
+                  borderRadius: 2.5,
+                  px: 2.5,
+                  fontWeight: 600,
+                  boxShadow: "none",
+
+                  "&:hover": {
+                    boxShadow: "none",
+                  },
+                }}
+              >
+                ذخیره قانون
+              </Button>
+            </Box>
           </Stack>
         </CardContent>
       </Card>

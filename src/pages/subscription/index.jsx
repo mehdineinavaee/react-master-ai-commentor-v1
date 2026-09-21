@@ -1,10 +1,10 @@
 import { Box, Card, CardContent, Grid, Stack, Typography } from "@mui/material";
 
 import {
-  CreditCard,
-  EventAvailable,
-  ReceiptLong,
-  WorkspacePremium,
+  CreditCardRounded,
+  EventAvailableRounded,
+  ReceiptLongRounded,
+  WorkspacePremiumRounded,
 } from "@mui/icons-material";
 
 import PageHeader from "../../components/PageHeader";
@@ -13,58 +13,97 @@ const statistics = [
   {
     title: "پلن فعلی",
     value: "Professional",
-    icon: <WorkspacePremium />,
+    icon: WorkspacePremiumRounded,
   },
   {
     title: "تاریخ انقضا",
     value: "۱۴۰۵/۰۷/۱۵",
-    icon: <EventAvailable />,
+    icon: EventAvailableRounded,
   },
   {
     title: "پرداخت‌های انجام شده",
     value: "۱۲",
-    icon: <CreditCard />,
+    icon: CreditCardRounded,
   },
   {
     title: "فاکتورها",
     value: "۸",
-    icon: <ReceiptLong />,
+    icon: ReceiptLongRounded,
   },
 ];
 
-export default function Subscription() {
+const Subscription = () => {
   return (
     <Box>
       <PageHeader
         title="اشتراک"
-        subtitle="مدیریت پلن، پرداخت‌ها و فاکتورهای حساب"
+        description="مدیریت پلن، پرداخت‌ها و فاکتورهای حساب"
+        icon={WorkspacePremiumRounded}
       />
 
-      <Grid container spacing={3}>
-        {statistics.map((item) => (
-          <Grid xs={12} sm={6} lg={3} key={item.title}>
-            <Card>
-              <CardContent>
-                <Stack
-                  direction="row"
-                  spacing={2}
-                  sx={{ alignItems: "center" }}
-                >
-                  <Box sx={{ color: "primary.main" }}>{item.icon}</Box>
+      <Grid container spacing={2.5}>
+        {statistics.map((item) => {
+          const Icon = item.icon;
 
-                  <Box>
-                    <Typography variant="body2" color="text.secondary">
-                      {item.title}
-                    </Typography>
+          return (
+            <Grid key={item.title} size={{ xs: 12, sm: 6, lg: 3 }}>
+              <Card
+                sx={{
+                  height: "100%",
+                  borderRadius: 3,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  boxShadow: "none",
+                  overflow: "hidden",
+                  transition: "border-color 0.2s ease",
+                  "&:hover": {
+                    borderColor: "primary.main",
+                  },
+                }}
+              >
+                <CardContent sx={{ p: { xs: 2.5, sm: 3 } }}>
+                  <Stack spacing={2}>
+                    <Box
+                      sx={{
+                        width: 44,
+                        height: 44,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 2,
+                        bgcolor: "action.hover",
+                        color: "primary.main",
+                      }}
+                    >
+                      <Icon />
+                    </Box>
 
-                    <Typography variant="h6">{item.value}</Typography>
-                  </Box>
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
+                    <Box>
+                      <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        sx={{ mb: 0.5 }}
+                      >
+                        {item.title}
+                      </Typography>
+
+                      <Typography
+                        variant="h6"
+                        fontWeight={800}
+                        lineHeight={1.3}
+                      >
+                        {item.value}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
       </Grid>
     </Box>
   );
-}
+};
+
+export default Subscription;

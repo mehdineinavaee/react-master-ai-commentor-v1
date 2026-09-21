@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   CardContent,
+  Divider,
   FormControl,
   FormControlLabel,
   InputLabel,
@@ -38,36 +39,66 @@ const AutomationCreate = () => {
       <Card
         sx={{
           maxWidth: 900,
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
         <CardContent
           sx={{
             p: {
-              xs: 2,
+              xs: 2.5,
+              sm: 3,
               md: 4,
             },
           }}
         >
           <Stack spacing={3}>
-            <Typography variant="h6" fontWeight={700}>
-              اطلاعات اصلی
-            </Typography>
+            {/* Header */}
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                اطلاعات اصلی
+              </Typography>
 
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mt: 0.75 }}
+              >
+                اطلاعات و تنظیمات اتوماسیون جدید را وارد کنید.
+              </Typography>
+            </Box>
+
+            <Divider />
+
+            {/* Name */}
             <TextField
               fullWidth
+              required
               label="نام اتوماسیون"
               placeholder="مثلاً پاسخ خودکار به کامنت"
             />
 
-            <TextField fullWidth multiline minRows={3} label="توضیحات" />
+            {/* Description */}
+            <TextField
+              fullWidth
+              multiline
+              minRows={3}
+              label="توضیحات"
+              placeholder="توضیح کوتاهی درباره این اتوماسیون..."
+            />
 
+            {/* Automation Type */}
             <FormControl fullWidth>
-              <InputLabel>نوع اتوماسیون</InputLabel>
+              <InputLabel id="automation-type-label">نوع اتوماسیون</InputLabel>
 
-              <Select label="نوع اتوماسیون" defaultValue="comment">
+              <Select
+                labelId="automation-type-label"
+                label="نوع اتوماسیون"
+                defaultValue="comment"
+              >
                 <MenuItem value="comment">کامنت</MenuItem>
 
                 <MenuItem value="direct">دایرکت</MenuItem>
@@ -80,47 +111,98 @@ const AutomationCreate = () => {
               </Select>
             </FormControl>
 
+            {/* Instagram Account */}
             <FormControl fullWidth>
-              <InputLabel>اکانت اینستاگرام</InputLabel>
+              <InputLabel id="instagram-account-label">
+                اکانت اینستاگرام
+              </InputLabel>
 
-              <Select label="اکانت اینستاگرام" defaultValue="1">
+              <Select
+                labelId="instagram-account-label"
+                label="اکانت اینستاگرام"
+                defaultValue="1"
+              >
                 <MenuItem value="1">@my_business</MenuItem>
 
                 <MenuItem value="2">@my_shop</MenuItem>
               </Select>
             </FormControl>
 
+            {/* Status */}
             <Box
               sx={{
-                p: 2,
-                borderRadius: 3,
-                bgcolor: "background.default",
-                border: 1,
+                px: 2,
+                py: 1.5,
+                borderRadius: 2.5,
+                bgcolor: "action.hover",
+                border: "1px solid",
                 borderColor: "divider",
               }}
             >
               <FormControlLabel
+                sx={{
+                  m: 0,
+                  width: "100%",
+                  justifyContent: "space-between",
+                }}
+                labelPlacement="start"
                 control={
                   <Switch
                     checked={enabled}
-                    onChange={(e) => setEnabled(e.target.checked)}
+                    onChange={(event) => setEnabled(event.target.checked)}
                   />
                 }
-                label="فعال‌سازی اتوماسیون"
+                label={
+                  <Box>
+                    <Typography variant="body2" fontWeight={600}>
+                      فعال‌سازی اتوماسیون
+                    </Typography>
+
+                    <Typography variant="caption" color="text.secondary">
+                      اتوماسیون پس از ذخیره فعال باشد
+                    </Typography>
+                  </Box>
+                }
               />
             </Box>
 
+            {/* Actions */}
             <Box
               sx={{
                 display: "flex",
+                alignItems: "center",
                 gap: 1.5,
+                pt: 1,
               }}
             >
-              <Button variant="contained" startIcon={<SaveRounded />}>
+              <Button
+                variant="contained"
+                size="large"
+                startIcon={<SaveRounded />}
+                sx={{
+                  borderRadius: 2.5,
+                  px: 2.5,
+                  fontWeight: 600,
+                  boxShadow: "none",
+
+                  "&:hover": {
+                    boxShadow: "none",
+                  },
+                }}
+              >
                 ذخیره اتوماسیون
               </Button>
 
-              <Button variant="outlined" startIcon={<ArrowBackRounded />}>
+              <Button
+                variant="outlined"
+                size="large"
+                startIcon={<ArrowBackRounded />}
+                sx={{
+                  borderRadius: 2.5,
+                  px: 2.5,
+                  fontWeight: 600,
+                }}
+              >
                 بازگشت
               </Button>
             </Box>

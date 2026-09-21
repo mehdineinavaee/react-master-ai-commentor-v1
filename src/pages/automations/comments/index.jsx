@@ -8,6 +8,8 @@ import {
   Stack,
   Switch,
   Typography,
+  Divider,
+  Tooltip,
 } from "@mui/material";
 
 import {
@@ -51,7 +53,21 @@ const AutomationComments = () => {
         description="مدیریت پاسخ‌های خودکار به کامنت‌ها"
         icon={ChatRounded}
         action={
-          <Button variant="contained" startIcon={<AddRounded />}>
+          <Button
+            variant="contained"
+            startIcon={<AddRounded />}
+            sx={{
+              borderRadius: 2.5,
+              px: 2,
+              py: 1,
+              fontWeight: 600,
+              boxShadow: "none",
+
+              "&:hover": {
+                boxShadow: "none",
+              },
+            }}
+          >
             قانون جدید
           </Button>
         }
@@ -59,72 +75,159 @@ const AutomationComments = () => {
 
       <Card
         sx={{
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
         <CardContent sx={{ p: 0 }}>
-          {rows.map((row) => (
-            <Box
-              key={row.id}
-              sx={{
-                p: 2.5,
-                borderBottom: 1,
-                borderColor: "divider",
-                "&:last-child": {
-                  borderBottom: 0,
-                },
-              }}
-            >
-              <Stack
-                direction={{
-                  xs: "column",
-                  md: "row",
-                }}
+          {rows.map((row, index) => (
+            <Box key={row.id}>
+              <Box
                 sx={{
-                  alignItems: {
-                    xs: "flex-start",
-                    md: "center",
+                  px: { xs: 2, sm: 2.5, md: 3 },
+                  py: 2.5,
+                  transition: "background-color 0.2s ease",
+
+                  "&:hover": {
+                    bgcolor: "action.hover",
                   },
                 }}
-                spacing={2}
               >
-                <Box sx={{ flex: 1 }}>
-                  <Typography fontWeight={700}>{row.title}</Typography>
-
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ mt: 0.5 }}
-                  >
-                    {row.response}
-                  </Typography>
-
-                  <Chip
-                    label={`کلمه کلیدی: ${row.keyword}`}
-                    size="small"
-                    sx={{ mt: 1.5 }}
-                  />
-                </Box>
-
-                <Box
+                <Stack
+                  direction={{
+                    xs: "column",
+                    md: "row",
+                  }}
+                  spacing={2.5}
                   sx={{
-                    display: "flex",
-                    alignItems: "center",
+                    alignItems: {
+                      xs: "stretch",
+                      md: "center",
+                    },
                   }}
                 >
-                  <Switch defaultChecked={row.active} />
+                  {/* Rule Icon */}
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      flexShrink: 0,
+                      borderRadius: 2,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      bgcolor: row.active ? "primary.main" : "action.selected",
+                      color: row.active
+                        ? "primary.contrastText"
+                        : "text.secondary",
+                    }}
+                  >
+                    <ChatRounded fontSize="small" />
+                  </Box>
 
-                  <IconButton>
-                    <EditRounded />
-                  </IconButton>
+                  {/* Content */}
+                  <Box
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={700}>
+                        {row.title}
+                      </Typography>
 
-                  <IconButton>
-                    <DeleteOutlineRounded />
-                  </IconButton>
-                </Box>
-              </Stack>
+                      <Chip
+                        label={row.active ? "فعال" : "غیرفعال"}
+                        size="small"
+                        color={row.active ? "success" : "default"}
+                        variant={row.active ? "filled" : "outlined"}
+                        sx={{
+                          fontWeight: 600,
+                          borderRadius: 1.5,
+                        }}
+                      />
+                    </Box>
+
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{
+                        mt: 0.75,
+                        lineHeight: 1.8,
+                      }}
+                    >
+                      {row.response}
+                    </Typography>
+
+                    <Chip
+                      label={`کلمه کلیدی: ${row.keyword}`}
+                      size="small"
+                      variant="outlined"
+                      sx={{
+                        mt: 1.5,
+                        borderRadius: 1.5,
+                      }}
+                    />
+                  </Box>
+
+                  {/* Actions */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: {
+                        xs: "flex-end",
+                        md: "initial",
+                      },
+                      gap: 0.5,
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Tooltip title={row.active ? "غیرفعال کردن" : "فعال کردن"}>
+                      <Switch defaultChecked={row.active} size="small" />
+                    </Tooltip>
+
+                    <Tooltip title="ویرایش">
+                      <IconButton
+                        size="small"
+                        sx={{
+                          color: "text.secondary",
+                        }}
+                      >
+                        <EditRounded fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+
+                    <Tooltip title="حذف">
+                      <IconButton
+                        size="small"
+                        sx={{
+                          color: "error.main",
+
+                          "&:hover": {
+                            bgcolor: "error.50",
+                          },
+                        }}
+                      >
+                        <DeleteOutlineRounded fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  </Box>
+                </Stack>
+              </Box>
+
+              {index < rows.length - 1 && <Divider />}
             </Box>
           ))}
         </CardContent>

@@ -9,9 +9,11 @@ import {
   Typography,
 } from "@mui/material";
 
-import NotificationsNone from "@mui/icons-material/NotificationsNone";
-import MarkEmailRead from "@mui/icons-material/MarkEmailRead";
-import CheckCircle from "@mui/icons-material/CheckCircle";
+import {
+  CheckCircleRounded,
+  MarkEmailReadRounded,
+  NotificationsNoneRounded,
+} from "@mui/icons-material";
 
 import PageHeader from "../../components/PageHeader";
 
@@ -42,78 +44,137 @@ const notifications = [
   },
 ];
 
-export default function Notifications() {
+const Notifications = () => {
   return (
     <Box>
       <PageHeader
         title="اعلان‌ها"
-        subtitle="آخرین رویدادها و اطلاعیه‌های حساب"
+        description="آخرین رویدادها و اطلاعیه‌های حساب"
+        icon={NotificationsNoneRounded}
         action={
-          <Button variant="outlined" startIcon={<MarkEmailRead />}>
+          <Button
+            variant="outlined"
+            size="large"
+            startIcon={<MarkEmailReadRounded />}
+            sx={{
+              borderRadius: 2.5,
+              px: 2,
+              fontWeight: 600,
+            }}
+          >
             خواندن همه
           </Button>
         }
       />
 
-      <Card>
-        <CardContent>
-          <Stack>
-            {notifications.map((notification, index) => (
-              <Box key={notification.id}>
-                {index > 0 && <Divider />}
+      <Card
+        sx={{
+          borderRadius: 3,
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
+        }}
+      >
+        <CardContent sx={{ p: 0 }}>
+          {notifications.map((notification, index) => (
+            <Box key={notification.id}>
+              <Box
+                sx={{
+                  px: { xs: 2, sm: 2.5, md: 3 },
+                  py: 2.5,
+                  bgcolor: notification.unread ? "action.hover" : "transparent",
+                  transition: "background-color 0.2s ease",
+                  "&:hover": {
+                    bgcolor: "action.hover",
+                  },
+                }}
+              >
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      flexShrink: 0,
+                      borderRadius: 2,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      bgcolor: notification.unread
+                        ? "primary.main"
+                        : "action.hover",
+                      color: notification.unread
+                        ? "primary.contrastText"
+                        : "text.secondary",
+                    }}
+                  >
+                    <NotificationsNoneRounded fontSize="small" />
+                  </Box>
 
-                <Stack
-                  direction="row"
-                  spacing={2}
-                  sx={{
-                    alignItems: "flex-start",
-                    py: 2,
-                    px: 1,
-                    bgcolor: notification.unread
-                      ? "action.hover"
-                      : "transparent",
-                    borderRadius: 2,
-                  }}
-                >
-                  <NotificationsNone color="primary" />
-
-                  <Box sx={{ flex: 1 }}>
+                  <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Stack
                       direction="row"
                       spacing={1}
-                      sx={{ alignItems: "center" }}
+                      alignItems="center"
+                      flexWrap="wrap"
+                      useFlexGap
                     >
-                      <Typography fontWeight={600}>
+                      <Typography variant="subtitle1" fontWeight={700}>
                         {notification.title}
                       </Typography>
 
                       {notification.unread && (
-                        <Chip size="small" label="جدید" color="primary" />
+                        <Chip
+                          size="small"
+                          label="جدید"
+                          color="primary"
+                          sx={{
+                            borderRadius: 1.5,
+                            fontWeight: 600,
+                          }}
+                        />
                       )}
                     </Stack>
 
                     <Typography
                       variant="body2"
                       color="text.secondary"
-                      sx={{ mt: 0.5 }}
+                      sx={{
+                        mt: 0.75,
+                        lineHeight: 1.8,
+                      }}
                     >
                       {notification.description}
                     </Typography>
 
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      sx={{
+                        display: "block",
+                        mt: 0.75,
+                      }}
+                    >
                       {notification.time}
                     </Typography>
                   </Box>
 
                   {notification.type === "success" && (
-                    <CheckCircle color="success" />
+                    <CheckCircleRounded
+                      color="success"
+                      sx={{ flexShrink: 0 }}
+                    />
                   )}
                 </Stack>
               </Box>
-            ))}
-          </Stack>
+
+              {index < notifications.length - 1 && <Divider />}
+            </Box>
+          ))}
         </CardContent>
       </Card>
     </Box>
   );
-}
+};
+
+export default Notifications;

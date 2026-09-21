@@ -3,8 +3,8 @@ import {
   Box,
   Button,
   Card,
-  CardContent,
   Divider,
+  IconButton,
   Stack,
   TextField,
   Typography,
@@ -40,9 +40,10 @@ const ActiveMessages = () => {
 
       <Card
         sx={{
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
           overflow: "hidden",
         }}
       >
@@ -53,51 +54,126 @@ const ActiveMessages = () => {
               xs: "1fr",
               md: "280px 1fr",
             },
-            minHeight: 500,
+            minHeight: {
+              xs: 600,
+              md: 520,
+            },
           }}
         >
+          {/* Conversations */}
           <Box
             sx={{
               borderLeft: {
-                md: 1,
+                md: "1px solid",
+              },
+              borderBottom: {
+                xs: "1px solid",
+                md: "none",
               },
               borderColor: "divider",
+              bgcolor: "background.paper",
             }}
           >
-            {conversations.map((item) => (
-              <Box
-                key={item.username}
-                sx={{
-                  p: 2,
-                  display: "flex",
-                  gap: 1.5,
-                  cursor: "pointer",
-                  "&:hover": {
-                    bgcolor: "background.default",
-                  },
-                }}
+            <Box
+              sx={{
+                px: 2.5,
+                py: 2,
+              }}
+            >
+              <Typography variant="subtitle1" fontWeight={700}>
+                گفتگوها
+              </Typography>
+
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mt: 0.5 }}
               >
-                <Avatar>{item.username.charAt(1).toUpperCase()}</Avatar>
+                {conversations.length} گفتگوی فعال
+              </Typography>
+            </Box>
 
-                <Box>
-                  <Typography fontWeight={700}>{item.username}</Typography>
+            <Divider />
 
-                  <Typography variant="caption" color="text.secondary">
-                    {item.message}
-                  </Typography>
+            <Stack>
+              {conversations.map((item, index) => (
+                <Box key={item.username}>
+                  <Box
+                    sx={{
+                      px: 2,
+                      py: 1.75,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1.5,
+                      cursor: "pointer",
+                      transition: "background-color 0.2s ease",
+
+                      "&:hover": {
+                        bgcolor: "action.hover",
+                      },
+                    }}
+                  >
+                    <Avatar
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        bgcolor: "action.selected",
+                        color: "text.primary",
+                        fontWeight: 700,
+                        fontSize: "0.9rem",
+                      }}
+                    >
+                      {item.username.charAt(1).toUpperCase()}
+                    </Avatar>
+
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography variant="subtitle2" fontWeight={700}>
+                        {item.username}
+                      </Typography>
+
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{
+                          display: "block",
+                          mt: 0.25,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {item.message}
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  {index < conversations.length - 1 && <Divider />}
                 </Box>
-              </Box>
-            ))}
+              ))}
+            </Stack>
           </Box>
 
+          {/* Conversation */}
           <Box
             sx={{
               display: "flex",
               flexDirection: "column",
+              minWidth: 0,
             }}
           >
-            <Box sx={{ p: 2 }}>
-              <Typography fontWeight={700}>@ali_shop</Typography>
+            {/* Header */}
+            <Box
+              sx={{
+                px: {
+                  xs: 2,
+                  sm: 2.5,
+                },
+                py: 2,
+              }}
+            >
+              <Typography variant="subtitle1" fontWeight={700}>
+                @ali_shop
+              </Typography>
 
               <Typography variant="caption" color="text.secondary">
                 گفتگو
@@ -106,35 +182,81 @@ const ActiveMessages = () => {
 
             <Divider />
 
+            {/* Messages */}
             <Box
               sx={{
                 flex: 1,
-                p: 3,
+                p: {
+                  xs: 2,
+                  sm: 3,
+                },
+                bgcolor: "action.hover",
               }}
             >
-              <Typography
+              <Box
                 sx={{
-                  bgcolor: "background.default",
-                  p: 2,
-                  borderRadius: 3,
-                  maxWidth: 500,
+                  display: "flex",
+                  justifyContent: "flex-start",
                 }}
               >
-                سلام، قیمت این محصول چنده؟
-              </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    bgcolor: "background.paper",
+                    px: 2,
+                    py: 1.5,
+                    borderRadius: 2.5,
+                    maxWidth: 500,
+                    lineHeight: 1.8,
+                    border: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
+                  سلام، قیمت این محصول چنده؟
+                </Typography>
+              </Box>
             </Box>
 
-            <Box sx={{ p: 2 }}>
+            <Divider />
+
+            {/* Reply */}
+            <Box
+              sx={{
+                p: {
+                  xs: 1.5,
+                  sm: 2,
+                },
+              }}
+            >
               <Stack direction="row" spacing={1}>
                 <TextField
                   fullWidth
                   size="small"
                   placeholder="پیام خود را بنویسید..."
+                  slotProps={{
+                    htmlInput: {
+                      dir: "rtl",
+                    },
+                  }}
                 />
 
-                <Button variant="contained" sx={{ minWidth: 48 }}>
-                  <SendRounded />
-                </Button>
+                <IconButton
+                  color="primary"
+                  sx={{
+                    width: 42,
+                    height: 42,
+                    flexShrink: 0,
+                    borderRadius: 2,
+                    bgcolor: "primary.main",
+                    color: "primary.contrastText",
+
+                    "&:hover": {
+                      bgcolor: "primary.dark",
+                    },
+                  }}
+                >
+                  <SendRounded fontSize="small" />
+                </IconButton>
               </Stack>
             </Box>
           </Box>

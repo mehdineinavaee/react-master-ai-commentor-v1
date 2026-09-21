@@ -5,7 +5,7 @@ import {
   Button,
   Card,
   CardContent,
-  FormControlLabel,
+  Divider,
   Stack,
   Switch,
   TextField,
@@ -30,43 +30,85 @@ const AutomationDirect = () => {
       <Card
         sx={{
           maxWidth: 850,
-          borderRadius: 4,
-          border: 1,
+          borderRadius: 3,
+          border: "1px solid",
           borderColor: "divider",
+          boxShadow: "none",
+          overflow: "hidden",
         }}
       >
-        <CardContent sx={{ p: { xs: 2, md: 4 } }}>
+        <CardContent
+          sx={{
+            p: {
+              xs: 2.5,
+              sm: 3,
+              md: 4,
+            },
+          }}
+        >
           <Stack spacing={3}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                p: 2,
-                borderRadius: 3,
-                bgcolor: "background.default",
-              }}
-            >
-              <Box>
-                <Typography fontWeight={700}>پاسخ خودکار</Typography>
+            {/* Header */}
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                تنظیمات پاسخ خودکار
+              </Typography>
 
-                <Typography variant="body2" color="text.secondary">
-                  فعال‌سازی پاسخ خودکار دایرکت
-                </Typography>
-              </Box>
-
-              <Switch
-                checked={active}
-                onChange={(e) => setActive(e.target.checked)}
-              />
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mt: 0.75 }}
+              >
+                کلمات فعال‌کننده و متن پاسخ خودکار دایرکت را تنظیم کنید.
+              </Typography>
             </Box>
 
+            <Divider />
+
+            {/* Status */}
+            <Box
+              sx={{
+                px: 2,
+                py: 1.5,
+                borderRadius: 2.5,
+                bgcolor: "action.hover",
+                border: "1px solid",
+                borderColor: "divider",
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 2,
+                }}
+              >
+                <Box>
+                  <Typography variant="body2" fontWeight={700}>
+                    پاسخ خودکار
+                  </Typography>
+
+                  <Typography variant="caption" color="text.secondary">
+                    فعال‌سازی پاسخ خودکار دایرکت
+                  </Typography>
+                </Box>
+
+                <Switch
+                  checked={active}
+                  onChange={(event) => setActive(event.target.checked)}
+                />
+              </Box>
+            </Box>
+
+            {/* Trigger Words */}
             <TextField
               label="کلمات فعال‌کننده"
               placeholder="سلام، قیمت، خرید"
+              helperText="کلمات را با کاما از یکدیگر جدا کنید."
               fullWidth
             />
 
+            {/* Response */}
             <TextField
               label="متن پاسخ"
               multiline
@@ -75,13 +117,32 @@ const AutomationDirect = () => {
               placeholder="متن پاسخ خودکار را وارد کنید..."
             />
 
-            <Button
-              variant="contained"
-              startIcon={<SaveRounded />}
-              sx={{ alignSelf: "flex-start" }}
+            {/* Action */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                pt: 1,
+              }}
             >
-              ذخیره تنظیمات
-            </Button>
+              <Button
+                variant="contained"
+                size="large"
+                startIcon={<SaveRounded />}
+                sx={{
+                  borderRadius: 2.5,
+                  px: 2.5,
+                  fontWeight: 600,
+                  boxShadow: "none",
+
+                  "&:hover": {
+                    boxShadow: "none",
+                  },
+                }}
+              >
+                ذخیره تنظیمات
+              </Button>
+            </Box>
           </Stack>
         </CardContent>
       </Card>
