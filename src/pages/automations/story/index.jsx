@@ -213,6 +213,7 @@ const AutomationStory = () => {
                 color: "common.white",
                 position: "relative",
                 overflow: "hidden",
+                direction: "ltr",
               }}
             >
               {/* Story background */}
@@ -394,6 +395,8 @@ const AutomationStory = () => {
                       alignItems: "center",
                       gap: 0.75,
                       mb: 0.75,
+                      direction: "ltr",
+                      textAlign: "left",
                     }}
                   >
                     {actionType === "reply" ? (
@@ -411,6 +414,8 @@ const AutomationStory = () => {
                     <Typography
                       variant="body2"
                       sx={{
+                        direction: "ltr",
+                        textAlign: "left",
                         lineHeight: 1.8,
                         whiteSpace: "pre-line",
                       }}

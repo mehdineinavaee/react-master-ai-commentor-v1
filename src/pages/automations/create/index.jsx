@@ -295,63 +295,7 @@ const AutomationCreate = () => {
             },
           }}
         >
-          <MobilePreview width={320} height={650}>
-            {/* Status bar */}
-
-            <Box
-              sx={{
-                height: 42,
-                px: 2.5,
-                pt: 1.5,
-
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-
-                direction: "ltr",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                }}
-              >
-                9:41
-              </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 0.5,
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 14,
-                    height: 7,
-                    borderRadius: 1,
-                    border: "1px solid",
-                    borderColor: "text.primary",
-                    position: "relative",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      left: 1,
-                      top: 1,
-                      bottom: 1,
-                      width: "70%",
-                      borderRadius: 0.5,
-                      bgcolor: "text.primary",
-                    }}
-                  />
-                </Box>
-              </Box>
-            </Box>
-
+          <MobilePreview>
             {/* Instagram Header */}
 
             <Box
@@ -365,6 +309,7 @@ const AutomationCreate = () => {
 
                 borderBottom: "1px solid",
                 borderColor: "divider",
+                direction: "ltr",
               }}
             >
               <Typography
@@ -483,10 +428,11 @@ const AutomationCreate = () => {
                     fontSize: 10,
                     lineHeight: 1.8,
                     color: "text.secondary",
+                    direction: "ltr",
                   }}
                 >
                   {description ||
-                    "توضیحات اتوماسیون در این قسمت نمایش داده می‌شود."}
+                    "توضیحات اتوماسیون در این قسمت نمایش داده می‌شود"}
                 </Typography>
               </Box>
             </Box>
@@ -532,6 +478,8 @@ const AutomationCreate = () => {
 
                   border: "1px solid",
                   borderColor: "divider",
+
+                  direction: "ltr",
                 }}
               >
                 <Typography
@@ -560,6 +508,7 @@ const AutomationCreate = () => {
                   fontSize: 9,
                   color: enabled ? "success.main" : "text.secondary",
                   textAlign: "center",
+                  direction: "ltr",
                 }}
               >
                 {enabled ? "● اتوماسیون فعال است" : "● اتوماسیون غیرفعال است"}

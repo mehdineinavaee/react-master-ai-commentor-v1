@@ -218,61 +218,7 @@ const AutomationDirect = () => {
             },
           }}
         >
-          <MobilePreview width={320} height={650}>
-            {/* =================================================
-                STATUS BAR
-            ================================================== */}
-
-            <Box
-              sx={{
-                height: 42,
-                px: 2.5,
-                pt: 1.5,
-
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-
-                direction: "ltr",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                }}
-              >
-                9:41
-              </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 0.75,
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 13,
-                    height: 7,
-                    border: "1px solid",
-                    borderColor: "text.primary",
-                    borderRadius: 1,
-                  }}
-                />
-
-                <Box
-                  sx={{
-                    width: 14,
-                    height: 7,
-                    borderRadius: 1,
-                    bgcolor: "text.primary",
-                  }}
-                />
-              </Box>
-            </Box>
-
+          <MobilePreview>
             {/* =================================================
                 DIRECT HEADER
             ================================================== */}
@@ -458,6 +404,8 @@ const AutomationDirect = () => {
                       <Typography
                         key={index}
                         sx={{
+                          direction: "ltr",
+                          textAlign: "left",
                           fontSize: 10,
                           lineHeight: 1.8,
                           whiteSpace: "pre-wrap",

@@ -282,7 +282,7 @@ const AIPersonality = () => {
               sx={{
                 height: "100%",
                 bgcolor: "background.default",
-                direction: "rtl",
+                direction: "ltr",
                 display: "flex",
                 flexDirection: "column",
               }}

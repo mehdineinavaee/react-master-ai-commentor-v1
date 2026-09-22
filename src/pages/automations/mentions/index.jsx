@@ -195,39 +195,9 @@ const AutomationMentions = () => {
                 display: "flex",
                 flexDirection: "column",
                 bgcolor: "background.default",
-                direction: "rtl",
+                direction: "ltr",
               }}
             >
-              {/* Status Bar */}
-              <Box
-                sx={{
-                  px: 2,
-                  pt: 1.25,
-                  pb: 0.5,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  direction: "ltr",
-                }}
-              >
-                <Typography variant="caption" fontWeight={700}>
-                  9:41
-                </Typography>
-
-                <Box
-                  sx={{
-                    width: 86,
-                    height: 27,
-                    borderRadius: 20,
-                    bgcolor: "common.black",
-                  }}
-                />
-
-                <Typography variant="caption" fontWeight={700}>
-                  ● ▰
-                </Typography>
-              </Box>
-
               {/* Header */}
               <Box
                 sx={{

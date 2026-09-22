@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 const MobilePreview = ({ children, width = 320, height = 650 }) => {
   return (
@@ -75,18 +75,13 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
         <Box
           sx={{
             position: "absolute",
-
             left: -3,
             top: "26%",
-
             width: 3,
             height: 58,
-
             borderRadius: "3px 0 0 3px",
-
             background:
               "linear-gradient(to right, #111 0%, #777 50%, #222 100%)",
-
             boxShadow: "0 2px 4px rgba(0,0,0,0.45)",
           }}
         />
@@ -94,18 +89,13 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
         <Box
           sx={{
             position: "absolute",
-
             right: -3,
             top: "21%",
-
             width: 3,
             height: 72,
-
             borderRadius: "0 3px 3px 0",
-
             background:
               "linear-gradient(to left, #111 0%, #777 50%, #222 100%)",
-
             boxShadow: "0 2px 4px rgba(0,0,0,0.45)",
           }}
         />
@@ -113,18 +103,13 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
         <Box
           sx={{
             position: "absolute",
-
             right: -3,
             top: "34%",
-
             width: 3,
             height: 72,
-
             borderRadius: "0 3px 3px 0",
-
             background:
               "linear-gradient(to left, #111 0%, #777 50%, #222 100%)",
-
             boxShadow: "0 2px 4px rgba(0,0,0,0.45)",
           }}
         />
@@ -157,7 +142,6 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
           <Box
             sx={{
               position: "absolute",
-
               zIndex: 20,
 
               top: 11,
@@ -214,8 +198,74 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
 
               display: "flex",
               flexDirection: "column",
+
+              boxSizing: "border-box",
+
+              pt: {
+                xs: "44px",
+                sm: "46px",
+                md: "48px",
+              },
+
+              pb: "18px",
+
+              bgcolor: "background.default",
             }}
           >
+            {/* Status Bar */}
+            <Box
+              sx={{
+                height: 42,
+                px: 2.5,
+                pt: 1.5,
+
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+
+                direction: "rtl",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                }}
+              >
+                9:41
+              </Typography>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 14,
+                    height: 7,
+                    borderRadius: 1,
+                    border: "1px solid",
+                    borderColor: "text.primary",
+                    position: "relative",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      left: 1,
+                      top: 1,
+                      bottom: 1,
+                      width: "70%",
+                      borderRadius: 0.5,
+                      bgcolor: "text.primary",
+                    }}
+                  />
+                </Box>
+              </Box>
+            </Box>
             {children}
           </Box>
 
