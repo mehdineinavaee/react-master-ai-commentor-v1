@@ -309,7 +309,6 @@ const AutomationCreate = () => {
 
                 borderBottom: "1px solid",
                 borderColor: "divider",
-                direction: "ltr",
               }}
             >
               <Typography
@@ -331,6 +330,7 @@ const AutomationCreate = () => {
             {/* Profile */}
 
             <Box
+              dir="rtl"
               sx={{
                 px: 1.75,
                 py: 1.5,
@@ -363,6 +363,8 @@ const AutomationCreate = () => {
                   sx={{
                     fontSize: 12,
                     fontWeight: 700,
+                    direction: "rtl",
+                    textAlign: "left",
                   }}
                 >
                   {accountUsername}
@@ -400,6 +402,7 @@ const AutomationCreate = () => {
               }}
             >
               <Box
+                dir="rtl"
                 sx={{
                   textAlign: "center",
                   px: 2,
@@ -428,7 +431,6 @@ const AutomationCreate = () => {
                     fontSize: 10,
                     lineHeight: 1.8,
                     color: "text.secondary",
-                    direction: "ltr",
                   }}
                 >
                   {description ||
@@ -463,6 +465,7 @@ const AutomationCreate = () => {
             {/* Automation info */}
 
             <Box
+              dir="rtl"
               sx={{
                 px: 1.75,
               }}
@@ -478,8 +481,6 @@ const AutomationCreate = () => {
 
                   border: "1px solid",
                   borderColor: "divider",
-
-                  direction: "ltr",
                 }}
               >
                 <Typography
@@ -508,7 +509,6 @@ const AutomationCreate = () => {
                   fontSize: 9,
                   color: enabled ? "success.main" : "text.secondary",
                   textAlign: "center",
-                  direction: "ltr",
                 }}
               >
                 {enabled ? "● اتوماسیون فعال است" : "● اتوماسیون غیرفعال است"}

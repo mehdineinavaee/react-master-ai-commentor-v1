@@ -15,9 +15,7 @@ import {
 
 import {
   MessageRounded,
-  MoreHorizRounded,
   SaveRounded,
-  SendRounded,
   CallRounded,
   VideocamRounded,
   InfoOutlined,
@@ -430,6 +428,7 @@ const AutomationDirect = () => {
               {/* Trigger */}
 
               <Box
+                dir="rtl"
                 sx={{
                   mt: "auto",
                   pt: 2,
@@ -486,6 +485,7 @@ const AutomationDirect = () => {
             ================================================== */}
 
             <Box
+              dir="rtl"
               sx={{
                 px: 1.25,
                 py: 1,
@@ -519,6 +519,12 @@ const AutomationDirect = () => {
                 />
               </Box>
 
+              <MicRounded
+                sx={{
+                  fontSize: 18,
+                }}
+              />
+
               <Box
                 sx={{
                   flex: 1,
@@ -541,19 +547,6 @@ const AutomationDirect = () => {
                   پیام...
                 </Typography>
               </Box>
-
-              <MicRounded
-                sx={{
-                  fontSize: 18,
-                }}
-              />
-
-              <SendRounded
-                sx={{
-                  fontSize: 18,
-                  color: "primary.main",
-                }}
-              />
             </Box>
           </MobilePreview>
         </Box>

@@ -13,6 +13,7 @@
 html,
 body,
 #root {
+  direction: rtl !important;
   height: 100%;
   width: 100%;
   margin: 0;
@@ -24,11 +25,13 @@ body,
 }
 
 .font-rtl {
-  font-family: -apple-system, BlinkMacSystemFont, "shabnam", sans-serif !important;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "shabnam", sans-serif !important;
 }
 
 .font-ltr {
-  font-family: -apple-system, BlinkMacSystemFont, "poppins", sans-serif !important;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "poppins", sans-serif !important;
 }
 
 a {

@@ -190,16 +190,17 @@ const AutomationMentions = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
                 bgcolor: "background.default",
-                direction: "ltr",
               }}
             >
               {/* Header */}
               <Box
+                dir="ltr"
                 sx={{
                   px: 1.5,
                   py: 1,
@@ -246,6 +247,7 @@ const AutomationMentions = () => {
 
               {/* Mentioned Story */}
               <Box
+                dir="rtl"
                 sx={{
                   flex: 1,
                   overflow: "hidden",
@@ -278,14 +280,14 @@ const AutomationMentions = () => {
                   />
 
                   <Box
+                    dir="ltr"
                     sx={{
                       position: "absolute",
                       top: 28,
-                      left: 14,
+                      right: 14,
                       display: "flex",
                       alignItems: "center",
                       gap: 1,
-                      direction: "ltr",
                     }}
                   >
                     <Avatar
@@ -339,7 +341,6 @@ const AutomationMentions = () => {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      direction: "ltr",
                     }}
                   >
                     <FavoriteBorderRounded
@@ -469,21 +470,12 @@ const AutomationMentions = () => {
                 <Box
                   sx={{
                     flex: 1,
-                    height: 40,
-                    px: 1.5,
-                    borderRadius: 20,
+                    height: 20,
                     display: "flex",
-                    alignItems: "center",
-                    border: "1px solid",
                     borderColor: "divider",
                   }}
                 >
-                  <Typography variant="caption" color="text.secondary">
-                    ارسال پیام...
-                  </Typography>
                 </Box>
-
-                <SendRounded fontSize="small" color="primary" />
               </Box>
             </Box>
           </MobilePreview>

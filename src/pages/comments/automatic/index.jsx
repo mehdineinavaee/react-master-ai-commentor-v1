@@ -334,10 +334,10 @@ const AutomaticComments = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 bgcolor: "background.default",
-                direction: "ltr",
                 display: "flex",
                 flexDirection: "column",
               }}

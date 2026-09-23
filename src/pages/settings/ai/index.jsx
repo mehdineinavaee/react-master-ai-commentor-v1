@@ -315,6 +315,7 @@ export default function AISettings() {
           <MobilePreview width={320} height={650}>
             {/* Header */}
             <Box
+              dir="rtl"
               sx={{
                 mx: 1,
                 mt: 1,
@@ -378,6 +379,7 @@ export default function AISettings() {
 
             {/* Status */}
             <Box
+              dir="rtl"
               sx={{
                 px: 1.5,
                 pt: 1.25,
@@ -422,6 +424,7 @@ export default function AISettings() {
 
             {/* Chat */}
             <Box
+              dir="rtl"
               sx={{
                 flex: 1,
                 minHeight: 0,
@@ -548,6 +551,7 @@ export default function AISettings() {
 
             {/* Status footer */}
             <Box
+              dir="rtl"
               sx={{
                 mx: 1.25,
                 mb: 1,

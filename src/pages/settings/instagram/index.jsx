@@ -303,9 +303,10 @@ export default function InstagramSettings() {
             },
           }}
         >
-          <MobilePreview width={320} height={650}>
+          <MobilePreview>
             {/* Instagram Header */}
             <Box
+              dir="rtl"
               sx={{
                 mx: 1,
                 mt: 1,
@@ -385,6 +386,7 @@ export default function InstagramSettings() {
 
             {/* Account */}
             <Box
+              dir="rtl"
               sx={{
                 mx: 1,
                 mt: 1.25,
@@ -458,6 +460,7 @@ export default function InstagramSettings() {
 
             {/* Features */}
             <Box
+              dir="rtl"
               sx={{
                 px: 1,
                 pt: 1.5,
@@ -559,6 +562,7 @@ export default function InstagramSettings() {
 
             {/* Status */}
             <Box
+              dir="rtl"
               sx={{
                 mx: 1,
                 mt: 1.5,
@@ -589,7 +593,7 @@ export default function InstagramSettings() {
 
                 <Typography
                   sx={{
-                    mr: 1,
+                    ml: 1,
                     fontSize: 8,
                     fontWeight: 600,
                   }}

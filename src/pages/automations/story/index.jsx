@@ -205,6 +205,7 @@ const AutomationStory = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 display: "flex",
@@ -213,7 +214,6 @@ const AutomationStory = () => {
                 color: "common.white",
                 position: "relative",
                 overflow: "hidden",
-                direction: "ltr",
               }}
             >
               {/* Story background */}
@@ -238,10 +238,10 @@ const AutomationStory = () => {
               >
                 {/* Progress */}
                 <Box
+                  dir="ltr"
                   sx={{
                     display: "flex",
                     gap: 0.5,
-                    direction: "ltr",
                     mb: 1.5,
                   }}
                 >
@@ -309,7 +309,7 @@ const AutomationStory = () => {
                           opacity: 0.75,
                         }}
                       >
-                        ۲ ساعت پیش
+                        2 ساعت پیش
                       </Typography>
                     </Box>
                   </Box>
@@ -381,6 +381,7 @@ const AutomationStory = () => {
               >
                 <Box
                   sx={{
+                    mt: 1,
                     p: 1.5,
                     borderRadius: 2.5,
                     bgcolor: "rgba(0,0,0,0.55)",
@@ -395,8 +396,6 @@ const AutomationStory = () => {
                       alignItems: "center",
                       gap: 0.75,
                       mb: 0.75,
-                      direction: "ltr",
-                      textAlign: "left",
                     }}
                   >
                     {actionType === "reply" ? (
@@ -414,8 +413,6 @@ const AutomationStory = () => {
                     <Typography
                       variant="body2"
                       sx={{
-                        direction: "ltr",
-                        textAlign: "left",
                         lineHeight: 1.8,
                         whiteSpace: "pre-line",
                       }}
@@ -450,7 +447,7 @@ const AutomationStory = () => {
                 <Box
                   sx={{
                     flex: 1,
-                    height: 42,
+                    height: 30,
                     px: 1.5,
                     borderRadius: 22,
                     display: "flex",

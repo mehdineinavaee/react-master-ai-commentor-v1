@@ -575,6 +575,58 @@ export const MenuContextProvider = ({ children }) => {
       permission: null,
       children: [
         // ----------------------------------------------------------
+        // User Account
+        // ----------------------------------------------------------
+
+        {
+          id: "user-account",
+          type: "group",
+          title: "حساب کاربری",
+          path: null,
+          icon: <ManageAccountsOutlined fontSize="small" />,
+          badge: "",
+          auth: "required",
+          permission: null,
+          children: [
+            {
+              id: "profile",
+              type: "page",
+              title: "پروفایل",
+              path: "/profile",
+              icon: <PersonOutlineOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "account",
+              type: "page",
+              title: "حساب من",
+              path: "/account",
+              icon: <ManageAccountsOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+
+            {
+              id: "change-password",
+              type: "page",
+              title: "تغییر رمز عبور",
+              path: "/user/reset/password",
+              icon: <LockResetOutlined fontSize="small" />,
+              badge: "",
+              auth: "required",
+              permission: null,
+              children: [],
+            },
+          ],
+        },
+
+        // ----------------------------------------------------------
         // Subscription
         // ----------------------------------------------------------
 
@@ -652,58 +704,6 @@ export const MenuContextProvider = ({ children }) => {
           auth: "required",
           permission: null,
           children: [],
-        },
-
-        // ----------------------------------------------------------
-        // User Account
-        // ----------------------------------------------------------
-
-        {
-          id: "user-account",
-          type: "group",
-          title: "حساب کاربری",
-          path: null,
-          icon: <ManageAccountsOutlined fontSize="small" />,
-          badge: "",
-          auth: "required",
-          permission: null,
-          children: [
-            {
-              id: "profile",
-              type: "page",
-              title: "پروفایل",
-              path: "/profile",
-              icon: <PersonOutlineOutlined fontSize="small" />,
-              badge: "",
-              auth: "required",
-              permission: null,
-              children: [],
-            },
-
-            {
-              id: "account",
-              type: "page",
-              title: "حساب من",
-              path: "/account",
-              icon: <ManageAccountsOutlined fontSize="small" />,
-              badge: "",
-              auth: "required",
-              permission: null,
-              children: [],
-            },
-
-            {
-              id: "change-password",
-              type: "page",
-              title: "تغییر رمز عبور",
-              path: "/user/reset/password",
-              icon: <LockResetOutlined fontSize="small" />,
-              badge: "",
-              auth: "required",
-              permission: null,
-              children: [],
-            },
-          ],
         },
       ],
     },

@@ -297,6 +297,7 @@ const AISettings = () => {
           <MobilePreview>
             {/* Chat Header */}
             <Box
+              dir="rtl"
               sx={{
                 px: 1.5,
                 py: 1,
@@ -361,6 +362,7 @@ const AISettings = () => {
 
             {/* Chat */}
             <Box
+              dir="rtl"
               sx={{
                 flex: 1,
                 display: "flex",

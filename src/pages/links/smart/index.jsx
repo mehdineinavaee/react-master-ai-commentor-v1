@@ -284,10 +284,10 @@ const SmartLinks = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 bgcolor: "background.default",
-                direction: "ltr",
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -424,9 +424,8 @@ const SmartLinks = () => {
                     }}
                   >
                     <Typography
+                      dir="ltr"
                       sx={{
-                        direction: "ltr",
-                        textAlign: "left",
                         fontSize: 9,
                         color: "text.secondary",
                         wordBreak: "break-all",

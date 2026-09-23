@@ -228,6 +228,7 @@ const CommentRules = () => {
           <MobilePreview>
             {/* Instagram Header */}
             <Box
+              dir="rtl"
               sx={{
                 px: 1.5,
                 py: 1,
@@ -311,6 +312,7 @@ const CommentRules = () => {
 
             {/* Comment Section */}
             <Box
+              dir="rtl"
               sx={{
                 px: 1.5,
                 pt: 1.5,

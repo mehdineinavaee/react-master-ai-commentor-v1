@@ -9,7 +9,6 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
         display: "flex",
         justifyContent: "center",
         alignItems: "flex-start",
-        direction: "ltr",
       }}
     >
       {/* Phone */}
@@ -222,8 +221,6 @@ const MobilePreview = ({ children, width = 320, height = 650 }) => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-
-                direction: "rtl",
               }}
             >
               <Typography

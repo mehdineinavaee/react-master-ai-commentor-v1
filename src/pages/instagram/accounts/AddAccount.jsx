@@ -189,7 +189,7 @@ const AddAccount = () => {
             },
           }}
         >
-          <MobilePreview>
+          <MobilePreview height={600}>
             {/* Instagram Header */}
             <Box
               sx={{
@@ -265,6 +265,7 @@ const AddAccount = () => {
 
             {/* Profile */}
             <Box
+              dir="rtl"
               sx={{
                 flex: 1,
                 display: "flex",
@@ -291,6 +292,7 @@ const AddAccount = () => {
               </Box>
 
               <Typography
+                dir="ltr"
                 sx={{
                   fontSize: 14,
                   fontWeight: 700,
@@ -316,7 +318,6 @@ const AddAccount = () => {
                   textAlign: "center",
                   minHeight: 34,
                   maxWidth: "90%",
-                  direction: "ltr"
                 }}
               >
                 {description.trim() || "توضیحات اکانت اینستاگرام شما"}
@@ -325,11 +326,10 @@ const AddAccount = () => {
               <Button
                 variant="contained"
                 size="small"
-                endIcon={<Instagram sx={{ fontSize: 15 }} />}
+                startIcon={<Instagram sx={{ fontSize: 15 }} />}
                 sx={{
                   mt: 2,
                   borderRadius: 2,
-                  fontSize: 9,
                   boxShadow: "none",
                   "& .MuiButton-endIcon": {
                     mr: 0.75,

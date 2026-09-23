@@ -279,10 +279,10 @@ const AIPersonality = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 bgcolor: "background.default",
-                direction: "ltr",
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -341,7 +341,7 @@ const AIPersonality = () => {
                 sx={{
                   flex: 1,
                   px: 1.5,
-                  py: 2,
+                  py: 5,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "flex-end",
@@ -455,7 +455,7 @@ const AIPersonality = () => {
               >
                 <Box
                   sx={{
-                    minHeight: 38,
+                    minHeight: 30,
                     px: 1.5,
                     borderRadius: 5,
                     border: "1px solid",

@@ -242,12 +242,12 @@ const AutomationKeywords = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
                 bgcolor: "background.default",
-                direction: "ltr",
               }}
             >
               {/* Header */}
@@ -346,7 +346,6 @@ const AutomationKeywords = () => {
                     border: "1px solid",
                     borderColor: "divider",
                     bgcolor: "action.hover",
-                    direction: "ltr",
                   }}
                 >
                   <Box
@@ -355,7 +354,6 @@ const AutomationKeywords = () => {
                       alignItems: "center",
                       gap: 0.75,
                       mb: 1,
-                      direction: "ltr",
                     }}
                   >
                     <KeyRounded
@@ -369,10 +367,6 @@ const AutomationKeywords = () => {
                       variant="caption"
                       fontWeight={700}
                       color="primary.main"
-                      sx={{
-                        direction: "ltr",
-                        textAlign: "left",
-                      }}
                     >
                       کلمات فعال‌کننده
                     </Typography>
@@ -383,7 +377,6 @@ const AutomationKeywords = () => {
                       display: "flex",
                       flexWrap: "wrap",
                       gap: 0.75,
-                      direction: "ltr",
                     }}
                   >
                     {keywords.length > 0 ? (
@@ -397,10 +390,8 @@ const AutomationKeywords = () => {
                             height: 24,
                             borderRadius: 1.5,
                             fontSize: 11,
-                            direction: "rtl",
 
                             "& .MuiChip-label": {
-                              direction: "rtl",
                               textAlign: "right",
                               unicodeBidi: "plaintext",
                             },
@@ -408,14 +399,7 @@ const AutomationKeywords = () => {
                         />
                       ))
                     ) : (
-                      <Typography
-                        variant="caption"
-                        color="text.secondary"
-                        sx={{
-                          direction: "rtl",
-                          textAlign: "right",
-                        }}
-                      >
+                      <Typography variant="caption" color="text.secondary">
                         هنوز کلمه‌ای اضافه نشده است.
                       </Typography>
                     )}
@@ -445,8 +429,6 @@ const AutomationKeywords = () => {
                         display: "block",
                         mb: 0.5,
                         opacity: 0.8,
-                        direction: "ltr",
-                        textAlign: "left",
                       }}
                     >
                       پاسخ خودکار
@@ -455,8 +437,6 @@ const AutomationKeywords = () => {
                     <Typography
                       variant="body2"
                       sx={{
-                        direction: "rtl",
-                        textAlign: "right",
                         lineHeight: 1.8,
                         unicodeBidi: "plaintext",
                       }}
@@ -482,7 +462,7 @@ const AutomationKeywords = () => {
                 <Box
                   sx={{
                     flex: 1,
-                    height: 40,
+                    height: 30,
                     px: 1.5,
                     borderRadius: 20,
                     display: "flex",
@@ -506,15 +486,6 @@ const AutomationKeywords = () => {
                   pb: 1,
                 }}
               >
-                <Box
-                  sx={{
-                    width: 90,
-                    height: 4,
-                    borderRadius: 4,
-                    bgcolor: "text.primary",
-                    opacity: 0.7,
-                  }}
-                />
               </Box>
             </Box>
           </MobilePreview>

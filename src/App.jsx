@@ -1,4 +1,3 @@
-import { CacheProvider } from "@emotion/react";
 import { CssBaseline, Box, Toolbar, Container } from "@mui/material";
 import AppRoutes from "./utils/routes";
 import ContextProviderWrapper from "./context/index";
@@ -7,13 +6,10 @@ import Navbar from "./layouts/header/index";
 import BackToTop from "./components/BackToTop";
 import SnackBarComponent from "./components/SnackBarComponent";
 import DialogComponent from "./components/DialogComponent";
-import { createEmotionCache } from "./config/emotionCache";
-
-const cache = createEmotionCache("rtl");
 
 function App() {
   return (
-    <CacheProvider value={cache}>
+    <>
       <CssBaseline />
 
       <ContextProviderWrapper>
@@ -48,7 +44,7 @@ function App() {
           <BackToTop showBelow={1} />
         </Box>
       </ContextProviderWrapper>
-    </CacheProvider>
+    </>
   );
 }
 

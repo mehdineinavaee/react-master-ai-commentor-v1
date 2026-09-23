@@ -324,12 +324,12 @@ const AutomaticMessages = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
                 bgcolor: "background.default",
-                direction: "ltr",
               }}
             >
               {/* Direct Header */}
@@ -527,7 +527,7 @@ const AutomaticMessages = () => {
                 <Box
                   sx={{
                     flex: 1,
-                    height: 40,
+                    height: 30,
                     px: 1.5,
                     borderRadius: 20,
                     display: "flex",

@@ -327,6 +327,7 @@ const AutomationComments = () => {
             >
               {/* Instagram Header */}
               <Box
+                dir="rtl"
                 sx={{
                   px: 1.5,
                   py: 1,
@@ -402,6 +403,7 @@ const AutomationComments = () => {
                 </Box>
 
                 <Box
+                  dir="rtl"
                   sx={{
                     mx: 1.5,
                     mt: 1.5,
@@ -444,8 +446,12 @@ const AutomationComments = () => {
                     <SendRounded fontSize="small" />
                   </Box>
 
-                  <Typography variant="caption" color="text.secondary">
-                    ۱۲۳ پسند
+                  <Typography
+                    dir="rtl"
+                    variant="caption"
+                    color="text.secondary"
+                  >
+                    123 پسند
                   </Typography>
                 </Box>
 
@@ -461,6 +467,7 @@ const AutomationComments = () => {
                   </Typography>
 
                   <Typography
+                    dir="rtl"
                     variant="body2"
                     sx={{
                       mt: 0.5,
@@ -473,6 +480,7 @@ const AutomationComments = () => {
 
                 {/* Automation Reply */}
                 <Box
+                  dir="rtl"
                   sx={{
                     mx: 1.5,
                     mt: 1.5,
@@ -558,20 +566,14 @@ const AutomationComments = () => {
                   justifyContent: "space-around",
                 }}
               >
-                <Typography fontSize={18}>⌂</Typography>
-                <Typography fontSize={18}>⌕</Typography>
-                <AddRounded fontSize="small" />
-                <ChatRounded fontSize="small" />
-                <Avatar
+                <Box
                   sx={{
                     width: 22,
                     height: 22,
                     fontSize: 9,
-                    bgcolor: "primary.main",
                   }}
                 >
-                  M
-                </Avatar>
+                </Box>
               </Box>
             </Box>
           </MobilePreview>

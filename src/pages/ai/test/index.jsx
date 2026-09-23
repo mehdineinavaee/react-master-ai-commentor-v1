@@ -181,10 +181,10 @@ const AITest = () => {
         >
           <MobilePreview>
             <Box
+              dir="rtl"
               sx={{
                 height: "100%",
                 bgcolor: "background.default",
-                direction: "ltr",
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -353,7 +353,7 @@ const AITest = () => {
               >
                 <Box
                   sx={{
-                    minHeight: 40,
+                    minHeight: 30,
                     px: 1.5,
                     borderRadius: 5,
                     border: "1px solid",
