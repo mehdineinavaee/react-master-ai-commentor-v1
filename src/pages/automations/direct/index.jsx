@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   Avatar,
@@ -7,9 +7,12 @@ import {
   Card,
   CardContent,
   Divider,
+  IconButton,
+  Popover,
   Stack,
   Switch,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 
@@ -21,19 +24,59 @@ import {
   InfoOutlined,
   AddRounded,
   MicRounded,
+  EmojiEmotionsRounded,
 } from "@mui/icons-material";
+
+import EmojiPicker from "emoji-picker-react";
 
 import PageHeader from "../../../components/PageHeader";
 import MobilePreview from "../../../components/MobilePreview";
 
 const AutomationDirect = () => {
   const [active, setActive] = useState(true);
-
   const [triggerWords, setTriggerWords] = useState("سلام، قیمت، خرید");
-
   const [response, setResponse] = useState(
     "سلام 👋\nخیلی خوشحالیم که پیام دادید.\nچطور می‌توانیم کمکتان کنیم؟",
   );
+
+  const [emojiAnchor, setEmojiAnchor] = useState(null);
+
+  const responseInputRef = useRef(null);
+
+  const handleOpenEmoji = (event) => {
+    setEmojiAnchor(event.currentTarget);
+  };
+
+  const handleCloseEmoji = () => {
+    setEmojiAnchor(null);
+  };
+
+  const handleEmojiSelect = (emojiData) => {
+    const emoji = emojiData.emoji;
+    const input = responseInputRef.current;
+
+    if (!input) {
+      setResponse((current) => current + emoji);
+      return;
+    }
+
+    const start = input.selectionStart ?? response.length;
+    const end = input.selectionEnd ?? response.length;
+
+    const newValue = response.slice(0, start) + emoji + response.slice(end);
+
+    setResponse(newValue);
+
+    handleCloseEmoji();
+
+    requestAnimationFrame(() => {
+      const newCursorPosition = start + emoji.length;
+
+      input.focus();
+
+      input.setSelectionRange(newCursorPosition, newCursorPosition);
+    });
+  };
 
   return (
     <Box>
@@ -57,10 +100,6 @@ const AutomationDirect = () => {
           alignItems: "start",
         }}
       >
-        {/* =====================================================
-            FORM
-        ====================================================== */}
-
         <Card
           sx={{
             width: "100%",
@@ -73,16 +112,10 @@ const AutomationDirect = () => {
         >
           <CardContent
             sx={{
-              p: {
-                xs: 2.5,
-                sm: 3,
-                md: 4,
-              },
+              p: { xs: 2.5, sm: 3, md: 4 },
             }}
           >
             <Stack spacing={3}>
-              {/* Header */}
-
               <Box>
                 <Typography variant="h6" fontWeight={700}>
                   تنظیمات پاسخ خودکار
@@ -91,17 +124,13 @@ const AutomationDirect = () => {
                 <Typography
                   variant="body2"
                   color="text.secondary"
-                  sx={{
-                    mt: 0.75,
-                  }}
+                  sx={{ mt: 0.75 }}
                 >
                   کلمات فعال‌کننده و متن پاسخ خودکار دایرکت را تنظیم کنید.
                 </Typography>
               </Box>
 
               <Divider />
-
-              {/* Status */}
 
               <Box
                 sx={{
@@ -138,8 +167,6 @@ const AutomationDirect = () => {
                 </Box>
               </Box>
 
-              {/* Trigger Words */}
-
               <TextField
                 label="کلمات فعال‌کننده"
                 placeholder="سلام، قیمت، خرید"
@@ -149,19 +176,76 @@ const AutomationDirect = () => {
                 onChange={(event) => setTriggerWords(event.target.value)}
               />
 
-              {/* Response */}
+              <Box sx={{ position: "relative" }}>
+                <TextField
+                  inputRef={responseInputRef}
+                  label="متن پاسخ"
+                  multiline
+                  minRows={5}
+                  fullWidth
+                  placeholder="متن پاسخ خودکار را وارد کنید..."
+                  value={response}
+                  onChange={(event) => setResponse(event.target.value)}
+                  sx={{
+                    "& .MuiInputBase-input": {
+                      paddingBottom: 5,
+                    },
+                  }}
+                />
 
-              <TextField
-                label="متن پاسخ"
-                multiline
-                minRows={5}
-                fullWidth
-                placeholder="متن پاسخ خودکار را وارد کنید..."
-                value={response}
-                onChange={(event) => setResponse(event.target.value)}
-              />
+                <Tooltip title="افزودن ایموجی">
+                  <IconButton
+                    size="small"
+                    onClick={handleOpenEmoji}
+                    sx={{
+                      position: "absolute",
+                      right: 10,
+                      bottom: 10,
+                      color: "text.secondary",
+                      bgcolor: "background.paper",
+                      "&:hover": {
+                        color: "primary.main",
+                        bgcolor: "action.hover",
+                      },
+                    }}
+                  >
+                    <EmojiEmotionsRounded fontSize="small" />
+                  </IconButton>
+                </Tooltip>
 
-              {/* Action */}
+                <Popover
+                  open={Boolean(emojiAnchor)}
+                  anchorEl={emojiAnchor}
+                  onClose={handleCloseEmoji}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  transformOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  slotProps={{
+                    paper: {
+                      sx: {
+                        mt: 1,
+                        borderRadius: 2.5,
+                        overflow: "hidden",
+                      },
+                    },
+                  }}
+                >
+                  <EmojiPicker
+                    onEmojiClick={handleEmojiSelect}
+                    width={320}
+                    height={400}
+                    searchPlaceholder="جستجوی ایموجی..."
+                    previewConfig={{
+                      showPreview: false,
+                    }}
+                  />
+                </Popover>
+              </Box>
 
               <Box
                 sx={{
@@ -179,7 +263,6 @@ const AutomationDirect = () => {
                     px: 2.5,
                     fontWeight: 600,
                     boxShadow: "none",
-
                     "&:hover": {
                       boxShadow: "none",
                     },
@@ -192,44 +275,23 @@ const AutomationDirect = () => {
           </CardContent>
         </Card>
 
-        {/* =====================================================
-            MOBILE PREVIEW
-        ====================================================== */}
-
         <Box
           sx={{
-            position: {
-              xs: "relative",
-              lg: "sticky",
-            },
-
-            top: {
-              lg: 24,
-            },
-
+            position: { xs: "relative", lg: "sticky" },
+            top: { lg: 24 },
             display: "flex",
             justifyContent: "center",
-
-            order: {
-              xs: -1,
-              lg: 0,
-            },
+            order: { xs: -1, lg: 0 },
           }}
         >
           <MobilePreview>
-            {/* =================================================
-                DIRECT HEADER
-            ================================================== */}
-
             <Box
               sx={{
                 minHeight: 52,
                 px: 1.5,
-
                 display: "flex",
                 alignItems: "center",
                 gap: 1,
-
                 borderBottom: "1px solid",
                 borderColor: "divider",
               }}
@@ -246,12 +308,7 @@ const AutomationDirect = () => {
                 M
               </Avatar>
 
-              <Box
-                sx={{
-                  flex: 1,
-                  minWidth: 0,
-                }}
-              >
+              <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Typography
                   noWrap
                   sx={{
@@ -273,45 +330,22 @@ const AutomationDirect = () => {
                 </Typography>
               </Box>
 
-              <CallRounded
-                sx={{
-                  fontSize: 19,
-                }}
-              />
-
-              <VideocamRounded
-                sx={{
-                  fontSize: 19,
-                }}
-              />
-
-              <InfoOutlined
-                sx={{
-                  fontSize: 19,
-                }}
-              />
+              <CallRounded sx={{ fontSize: 19 }} />
+              <VideocamRounded sx={{ fontSize: 19 }} />
+              <InfoOutlined sx={{ fontSize: 19 }} />
             </Box>
-
-            {/* =================================================
-                CHAT AREA
-            ================================================== */}
 
             <Box
               sx={{
                 flex: 1,
                 minHeight: 0,
-
                 px: 1.5,
                 py: 2,
-
                 overflow: "hidden",
-
                 display: "flex",
                 flexDirection: "column",
               }}
             >
-              {/* Date */}
-
               <Box
                 sx={{
                   display: "flex",
@@ -323,11 +357,8 @@ const AutomationDirect = () => {
                   sx={{
                     px: 1.25,
                     py: 0.5,
-
                     borderRadius: 2,
-
                     bgcolor: "action.hover",
-
                     fontSize: 8,
                     color: "text.secondary",
                   }}
@@ -335,8 +366,6 @@ const AutomationDirect = () => {
                   امروز
                 </Typography>
               </Box>
-
-              {/* User Message */}
 
               <Box
                 sx={{
@@ -348,14 +377,10 @@ const AutomationDirect = () => {
                 <Box
                   sx={{
                     maxWidth: "72%",
-
                     px: 1.5,
                     py: 1,
-
                     borderRadius: "16px 16px 16px 4px",
-
                     bgcolor: "action.hover",
-
                     border: "1px solid",
                     borderColor: "divider",
                   }}
@@ -371,8 +396,6 @@ const AutomationDirect = () => {
                 </Box>
               </Box>
 
-              {/* Automatic Response */}
-
               <Box
                 sx={{
                   display: "flex",
@@ -383,17 +406,12 @@ const AutomationDirect = () => {
                 <Box
                   sx={{
                     maxWidth: "78%",
-
                     px: 1.5,
                     py: 1.25,
-
                     borderRadius: "16px 16px 4px 16px",
-
                     bgcolor: "primary.main",
                     color: "primary.contrastText",
-
                     opacity: active ? 1 : 0.5,
-
                     transition: "all 0.2s ease",
                   }}
                 >
@@ -424,8 +442,6 @@ const AutomationDirect = () => {
                   )}
                 </Box>
               </Box>
-
-              {/* Trigger */}
 
               <Box
                 dir="rtl"
@@ -464,11 +480,8 @@ const AutomationDirect = () => {
                         sx={{
                           px: 1,
                           py: 0.4,
-
                           borderRadius: 2,
-
                           bgcolor: "action.hover",
-
                           fontSize: 8,
                           color: "text.secondary",
                         }}
@@ -480,20 +493,14 @@ const AutomationDirect = () => {
               </Box>
             </Box>
 
-            {/* =================================================
-                MESSAGE INPUT
-            ================================================== */}
-
             <Box
               dir="rtl"
               sx={{
                 px: 1.25,
                 py: 1,
-
                 display: "flex",
                 alignItems: "center",
                 gap: 0.75,
-
                 borderTop: "1px solid",
                 borderColor: "divider",
               }}
@@ -502,38 +509,24 @@ const AutomationDirect = () => {
                 sx={{
                   width: 25,
                   height: 25,
-
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-
                   borderRadius: "50%",
-
                   bgcolor: "action.hover",
                 }}
               >
-                <AddRounded
-                  sx={{
-                    fontSize: 16,
-                  }}
-                />
+                <AddRounded sx={{ fontSize: 16 }} />
               </Box>
 
-              <MicRounded
-                sx={{
-                  fontSize: 18,
-                }}
-              />
+              <MicRounded sx={{ fontSize: 18 }} />
 
               <Box
                 sx={{
                   flex: 1,
-
                   px: 1.25,
                   py: 0.8,
-
                   borderRadius: 4,
-
                   border: "1px solid",
                   borderColor: "divider",
                 }}

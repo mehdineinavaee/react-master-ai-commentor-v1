@@ -42,25 +42,13 @@ export const MenuContextProvider = ({ children }) => {
 
   const [displayMenu, setDisplayMenu] = useState([]);
   const [mobileMenu, setMobileMenu] = useState([]);
+  const [desktopMenu, setDesktopMenu] = useState([]);
   const [secondarySettingsItem, setSecondarySettingsItem] = useState(false);
 
   /*
    * ============================================================
    * Navigation Menu Definition
    * ============================================================
-   *
-   * type:
-   *   page  => دارای route است
-   *   group => فقط گروهی برای نمایش children است
-   *
-   * auth:
-   *   any        => همه کاربران
-   *   required   => فقط کاربران واردشده
-   *   guest      => فقط کاربران واردنشده
-   *
-   * permission:
-   *   null       => مجوز خاصی لازم نیست
-   *   "xxx.xxx"  => کاربر باید این مجوز را داشته باشد
    */
 
   const pages = [
@@ -94,10 +82,6 @@ export const MenuContextProvider = ({ children }) => {
       auth: "required",
       permission: null,
       children: [
-        // ----------------------------------------------------------
-        // Instagram Accounts
-        // ----------------------------------------------------------
-
         {
           id: "instagram",
           type: "group",
@@ -119,7 +103,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "instagram-account-add",
               type: "page",
@@ -133,10 +116,6 @@ export const MenuContextProvider = ({ children }) => {
             },
           ],
         },
-
-        // ----------------------------------------------------------
-        // Automations
-        // ----------------------------------------------------------
 
         {
           id: "automations",
@@ -159,7 +138,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-create",
               type: "page",
@@ -171,7 +149,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-comment-direct",
               type: "page",
@@ -183,7 +160,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-direct",
               type: "page",
@@ -195,7 +171,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-story",
               type: "page",
@@ -207,7 +182,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-mentions",
               type: "page",
@@ -219,7 +193,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-keywords",
               type: "page",
@@ -231,7 +204,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "automation-rules",
               type: "page",
@@ -245,10 +217,6 @@ export const MenuContextProvider = ({ children }) => {
             },
           ],
         },
-
-        // ----------------------------------------------------------
-        // Messages
-        // ----------------------------------------------------------
 
         {
           id: "messages",
@@ -271,7 +239,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "messages-automatic",
               type: "page",
@@ -283,7 +250,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "messages-active",
               type: "page",
@@ -297,10 +263,6 @@ export const MenuContextProvider = ({ children }) => {
             },
           ],
         },
-
-        // ----------------------------------------------------------
-        // Comments
-        // ----------------------------------------------------------
 
         {
           id: "comments",
@@ -323,7 +285,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "comments-automatic",
               type: "page",
@@ -335,7 +296,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "comments-rules",
               type: "page",
@@ -377,7 +337,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "ai-settings",
           type: "page",
@@ -389,7 +348,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "ai-personality",
           type: "page",
@@ -401,7 +359,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "ai-knowledge",
           type: "page",
@@ -413,7 +370,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "ai-test",
           type: "page",
@@ -442,10 +398,6 @@ export const MenuContextProvider = ({ children }) => {
       auth: "required",
       permission: null,
       children: [
-        // ----------------------------------------------------------
-        // Links
-        // ----------------------------------------------------------
-
         {
           id: "links",
           type: "group",
@@ -467,7 +419,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "links-list",
               type: "page",
@@ -481,10 +432,6 @@ export const MenuContextProvider = ({ children }) => {
             },
           ],
         },
-
-        // ----------------------------------------------------------
-        // Reports
-        // ----------------------------------------------------------
 
         {
           id: "reports",
@@ -507,7 +454,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "reports-automation",
               type: "page",
@@ -519,7 +465,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "reports-messages",
               type: "page",
@@ -531,7 +476,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "reports-comments",
               type: "page",
@@ -543,7 +487,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "reports-ai",
               type: "page",
@@ -574,10 +517,6 @@ export const MenuContextProvider = ({ children }) => {
       auth: "required",
       permission: null,
       children: [
-        // ----------------------------------------------------------
-        // User Account
-        // ----------------------------------------------------------
-
         {
           id: "user-account",
           type: "group",
@@ -599,7 +538,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "account",
               type: "page",
@@ -611,7 +549,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "change-password",
               type: "page",
@@ -625,10 +562,6 @@ export const MenuContextProvider = ({ children }) => {
             },
           ],
         },
-
-        // ----------------------------------------------------------
-        // Subscription
-        // ----------------------------------------------------------
 
         {
           id: "subscription",
@@ -651,7 +584,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "subscription-plans",
               type: "page",
@@ -663,7 +595,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "subscription-payments",
               type: "page",
@@ -675,7 +606,6 @@ export const MenuContextProvider = ({ children }) => {
               permission: null,
               children: [],
             },
-
             {
               id: "subscription-invoices",
               type: "page",
@@ -689,10 +619,6 @@ export const MenuContextProvider = ({ children }) => {
             },
           ],
         },
-
-        // ----------------------------------------------------------
-        // Notifications
-        // ----------------------------------------------------------
 
         {
           id: "notifications",
@@ -733,7 +659,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "settings-notifications",
           type: "page",
@@ -745,7 +670,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "settings-security",
           type: "page",
@@ -757,7 +681,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "settings-ai",
           type: "page",
@@ -769,7 +692,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "settings-instagram",
           type: "page",
@@ -809,7 +731,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "help-tutorials",
           type: "page",
@@ -821,7 +742,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "help-contact",
           type: "page",
@@ -833,7 +753,6 @@ export const MenuContextProvider = ({ children }) => {
           permission: null,
           children: [],
         },
-
         {
           id: "privacy",
           type: "page",
@@ -860,7 +779,7 @@ export const MenuContextProvider = ({ children }) => {
 
   /*
    * ============================================================
-   * Check Authentication
+   * Authentication
    * ============================================================
    */
 
@@ -880,15 +799,11 @@ export const MenuContextProvider = ({ children }) => {
 
   /*
    * ============================================================
-   * Check Permission
+   * Permission
    * ============================================================
    */
 
   const hasPermission = (item) => {
-    /*
-     * اگر Permission تعریف نشده باشد،
-     * نیازی به بررسی Permission نیست.
-     */
     if (!item.permission) {
       return true;
     }
@@ -905,7 +820,6 @@ export const MenuContextProvider = ({ children }) => {
   const filterPages = (items = [], mobile = false) => {
     return items
       .map((item) => {
-        // آیتم‌هایی که نباید در موبایل نمایش داده شوند
         if (mobile && item.mobile === false) {
           return null;
         }
@@ -942,7 +856,77 @@ export const MenuContextProvider = ({ children }) => {
 
   /*
    * ============================================================
-   * Update Display Menu
+   * Build Desktop Menu
+   * ============================================================
+   *
+   * Desktop:
+   *
+   * Guest:
+   *   خانه | راهنما
+   *
+   * Logged in:
+   *   داشبورد | سایر منوها | راهنما
+   *
+   * Help در Desktop همیشه Page است
+   * و زیرمنوی آن نمایش داده نمی‌شود.
+   */
+
+  const buildDesktopMenu = (items = []) => {
+    const result = [];
+
+    if (user) {
+      result.push({
+        id: "dashboard",
+        type: "page",
+        title: "داشبورد",
+        path: "/dashboard",
+        icon: <DashboardOutlined fontSize="small" />,
+        badge: "",
+        auth: "required",
+        permission: null,
+        children: [],
+      });
+    } else {
+      result.push({
+        id: "home",
+        type: "page",
+        title: "خانه",
+        path: "/",
+        icon: null,
+        badge: "",
+        auth: "guest",
+        permission: null,
+        children: [],
+      });
+    }
+
+    items.forEach((item) => {
+      if (item.id === "dashboard") return;
+
+      // راهنما
+      if (item.id === "help") {
+        if (user) {
+          // بعد از لاگین: خود «راهنما» با زیرمنو نمایش داده شود
+          result.push(item);
+        } else {
+          // قبل از لاگین: فقط زیرمنوهای راهنما مستقیم نمایش داده شوند
+          if (item.children?.length) {
+            result.push(...item.children);
+          }
+        }
+
+        return;
+      }
+
+      result.push(item);
+    });
+
+    return result;
+  };
+
+  /*
+   * ============================================================
+   * Update Menus
    * ============================================================
    */
 
@@ -950,8 +934,14 @@ export const MenuContextProvider = ({ children }) => {
     const filteredPages = filterPages(pages, false);
     const filteredMobilePages = filterPages(pages, true);
 
+    /*
+     * Desktop
+     */
+    const filteredDesktopPages = buildDesktopMenu(filteredPages);
+
     setDisplayMenu(filteredPages);
     setMobileMenu(filteredMobilePages);
+    setDesktopMenu(filteredDesktopPages);
 
     /*
      * settings.read فقط برای secondary settings item
@@ -975,6 +965,7 @@ export const MenuContextProvider = ({ children }) => {
       value={{
         pages: displayMenu,
         mobilePages: mobileMenu,
+        desktopPages: desktopMenu,
         secondarySettingsItem,
       }}
     >

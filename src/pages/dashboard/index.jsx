@@ -1,4 +1,6 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Box,
   Card,
@@ -7,6 +9,8 @@ import {
   Divider,
   IconButton,
   LinearProgress,
+  Menu,
+  MenuItem,
   Stack,
   Table,
   TableBody,
@@ -28,6 +32,9 @@ import {
   TrendingUpOutlined,
   VisibilityOutlined,
   BoltOutlined,
+  AddOutlined,
+  AssessmentOutlined,
+  SettingsOutlined,
 } from "@mui/icons-material";
 
 // ============================================================
@@ -239,6 +246,20 @@ const StatCard = ({ title, value, change, icon }) => {
 // ============================================================
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+
+  // ============================================================
+  // Menu State
+  // ============================================================
+
+  const [automationMenuAnchor, setAutomationMenuAnchor] = useState(null);
+
+  const [instagramMenuAnchor, setInstagramMenuAnchor] = useState(null);
+
+  // ============================================================
+  // Statistics
+  // ============================================================
+
   const totalFollowers = useMemo(
     () =>
       instagramAccounts.reduce(
@@ -247,6 +268,45 @@ const Dashboard = () => {
       ),
     [],
   );
+
+  // ============================================================
+  // Automation Menu Handlers
+  // ============================================================
+
+  const handleAutomationMenuOpen = (event) => {
+    setAutomationMenuAnchor(event.currentTarget);
+  };
+
+  const handleAutomationMenuClose = () => {
+    setAutomationMenuAnchor(null);
+  };
+
+  // ============================================================
+  // Instagram Menu Handlers
+  // ============================================================
+
+  const handleInstagramMenuOpen = (event) => {
+    setInstagramMenuAnchor(event.currentTarget);
+  };
+
+  const handleInstagramMenuClose = () => {
+    setInstagramMenuAnchor(null);
+  };
+
+  // ============================================================
+  // Navigation
+  // ============================================================
+
+  const handleNavigate = (path) => {
+    handleAutomationMenuClose();
+    handleInstagramMenuClose();
+
+    navigate(path);
+  };
+
+  // ============================================================
+  // Render
+  // ============================================================
 
   return (
     <Box
@@ -342,12 +402,65 @@ const Dashboard = () => {
                 </Typography>
               </Box>
 
-              <IconButton size="small">
-                <MoreVertOutlined fontSize="small" />
-              </IconButton>
+              {/* Automation Three Dots Menu */}
+
+              <React.Fragment>
+                <IconButton
+                  size="small"
+                  onClick={handleAutomationMenuOpen}
+                  aria-label="منوی فعالیت اتوماسیون‌ها"
+                  aria-controls={
+                    automationMenuAnchor
+                      ? "automation-activity-menu"
+                      : undefined
+                  }
+                  aria-haspopup="true"
+                  aria-expanded={automationMenuAnchor ? "true" : undefined}
+                >
+                  <MoreVertOutlined fontSize="small" />
+                </IconButton>
+
+                <Menu
+                  id="automation-activity-menu"
+                  anchorEl={automationMenuAnchor}
+                  open={Boolean(automationMenuAnchor)}
+                  onClose={handleAutomationMenuClose}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  transformOrigin={{
+                    vertical: "top",
+                    horizontal: "left",
+                  }}
+                >
+                  <MenuItem onClick={() => handleNavigate("/automations")}>
+                    <BoltOutlined fontSize="small" sx={{ mr: 1.25 }} />
+                    مشاهده اتوماسیون‌ها
+                  </MenuItem>
+
+                  <MenuItem
+                    onClick={() => handleNavigate("/automations/create")}
+                  >
+                    <AddOutlined fontSize="small" sx={{ mr: 1.25 }} />
+                    ایجاد اتوماسیون
+                  </MenuItem>
+
+                  <Divider />
+
+                  <MenuItem
+                    onClick={() => handleNavigate("/reports/automation")}
+                  >
+                    <AssessmentOutlined fontSize="small" sx={{ mr: 1.25 }} />
+                    گزارش اتوماسیون‌ها
+                  </MenuItem>
+                </Menu>
+              </React.Fragment>
             </Stack>
 
-            {/* Fake Chart */}
+            {/* ==================================================
+                Fake Chart
+            ================================================== */}
 
             <Box
               sx={{
@@ -549,14 +662,65 @@ const Dashboard = () => {
 
                 <Typography variant="caption" color="text.secondary">
                   {instagramAccounts.length} حساب متصل
-                  {" • "}
+                  {"  "}
                   {totalFollowers.toLocaleString("fa-IR")} دنبال‌کننده
                 </Typography>
               </Box>
 
-              <IconButton size="small">
-                <MoreVertOutlined fontSize="small" />
-              </IconButton>
+              {/* Instagram Three Dots Menu */}
+
+              <React.Fragment>
+                <IconButton
+                  size="small"
+                  onClick={handleInstagramMenuOpen}
+                  aria-label="منوی حساب‌های اینستاگرام"
+                  aria-controls={
+                    instagramMenuAnchor ? "instagram-accounts-menu" : undefined
+                  }
+                  aria-haspopup="true"
+                  aria-expanded={instagramMenuAnchor ? "true" : undefined}
+                >
+                  <MoreVertOutlined fontSize="small" />
+                </IconButton>
+
+                <Menu
+                  id="instagram-accounts-menu"
+                  anchorEl={instagramMenuAnchor}
+                  open={Boolean(instagramMenuAnchor)}
+                  onClose={handleInstagramMenuClose}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  transformOrigin={{
+                    vertical: "top",
+                    horizontal: "left",
+                  }}
+                >
+                  <MenuItem
+                    onClick={() => handleNavigate("/instagram/accounts")}
+                  >
+                    <Instagram fontSize="small" sx={{ mr: 1.25 }} />
+                    مشاهده حساب‌ها
+                  </MenuItem>
+
+                  <MenuItem
+                    onClick={() => handleNavigate("/instagram/accounts/add")}
+                  >
+                    <AddOutlined fontSize="small" sx={{ mr: 1.25 }} />
+                    افزودن حساب اینستاگرام
+                  </MenuItem>
+
+                  <Divider />
+
+                  <MenuItem
+                    onClick={() => handleNavigate("/settings/instagram")}
+                  >
+                    <SettingsOutlined fontSize="small" sx={{ mr: 1.25 }} />
+                    تنظیمات اینستاگرام
+                  </MenuItem>
+                </Menu>
+              </React.Fragment>
             </Stack>
           </Box>
 
@@ -567,15 +731,10 @@ const Dashboard = () => {
               <TableHead>
                 <TableRow>
                   <TableCell>حساب</TableCell>
-
                   <TableCell>دنبال‌کنندگان</TableCell>
-
                   <TableCell>دایرکت</TableCell>
-
                   <TableCell>کامنت</TableCell>
-
                   <TableCell>وضعیت</TableCell>
-
                   <TableCell align="right">عملیات</TableCell>
                 </TableRow>
               </TableHead>
@@ -638,7 +797,11 @@ const Dashboard = () => {
                     </TableCell>
 
                     <TableCell align="right">
-                      <IconButton size="small">
+                      <IconButton
+                        size="small"
+                        onClick={() => navigate("/instagram/accounts")}
+                        aria-label={`مشاهده ${account.username}`}
+                      >
                         <VisibilityOutlined fontSize="small" />
                       </IconButton>
                     </TableCell>
@@ -665,7 +828,7 @@ const Dashboard = () => {
         }}
       >
         {/* ====================================================
-          Recent Activities
+            Recent Activities
         ==================================================== */}
 
         <Card
@@ -717,6 +880,7 @@ const Dashboard = () => {
             ].map((group) => (
               <Box key={group.type} sx={{ mb: 2 }}>
                 {/* Group Header */}
+
                 <Stack
                   direction="row"
                   spacing={1}
@@ -760,6 +924,7 @@ const Dashboard = () => {
                 </Stack>
 
                 {/* Group Activities */}
+
                 <Stack spacing={0}>
                   {group.items.length > 0 ? (
                     group.items.map((activity, index) => (

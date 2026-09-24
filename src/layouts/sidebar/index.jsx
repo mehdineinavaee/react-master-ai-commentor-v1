@@ -1,5 +1,7 @@
 import React, { useContext, useState } from "react";
+
 import { useLocation, useNavigate } from "react-router-dom";
+
 import { Fade } from "react-awesome-reveal";
 
 import AuthContext from "../../context/AuthContext";
@@ -56,13 +58,13 @@ function SidebarMenuItems({
     <List disablePadding>
       {filteredItems?.map((item) => {
         const hasChildren = item.children?.length > 0;
+
         const isOpen = !!openItems[item.id];
 
         const isSelected = !!item.path && pathname === item.path;
 
         return (
           <React.Fragment key={item.id}>
-            {/* Menu Item */}
             <ListItem
               disablePadding
               sx={{
@@ -84,11 +86,13 @@ function SidebarMenuItems({
                 }}
                 sx={{
                   pl: 1.5 + level * 1.5,
+
                   pr: 1,
+
                   py: 0.4,
+
                   minHeight: 36,
 
-                  // مشخص کردن منوی والد هنگام باز بودن
                   ...(hasChildren &&
                     isOpen && {
                       backgroundColor: "action.selected",
@@ -96,7 +100,9 @@ function SidebarMenuItems({
 
                   "& .MuiListItemText-primary": {
                     fontSize: level > 0 ? "0.78rem" : "0.82rem",
+
                     lineHeight: 1.4,
+
                     color: level > 0 ? "text.secondary" : "text.primary",
                   },
 
@@ -126,15 +132,16 @@ function SidebarMenuItems({
               </ListItemButton>
             </ListItem>
 
-            {/* Sub Menu */}
             {hasChildren && (
               <Collapse in={isOpen} timeout="auto" unmountOnExit>
                 <Box
                   sx={{
                     ml: 1.5,
+
                     pl: 0.5,
 
                     borderLeft: "2px solid",
+
                     borderColor: "menu.subMenuBorder",
 
                     backgroundColor: "action.hover",
@@ -170,11 +177,22 @@ function Sidebar({ state, toggleDrawer }) {
   const { user, currentRole } = useContext(AuthContext);
 
   const { baseProfileUrl } = useContext(UsersContext);
+
   const profileImage = user?.profile?.image?.trim();
+
+  /*
+   * ------------------------------------------------------------
+   * مهم:
+   *
+   * موبایل همچنان فقط mobilePages را استفاده می‌کند.
+   * بنابراین Help در موبایل Group باقی می‌ماند.
+   * ------------------------------------------------------------
+   */
 
   const { mobilePages } = useContext(MenuContext);
 
   const { handleOpenDialog, getAvatarDialog } = useDialogContext();
+
   const [pendingDialog, setPendingDialog] = useState(null);
 
   const handleDrawerExited = () => {
@@ -210,6 +228,7 @@ function Sidebar({ state, toggleDrawer }) {
 
   const handleShowAvatar = () => {
     setPendingDialog(getAvatarDialog());
+
     handleCloseDrawer();
   };
 
@@ -226,12 +245,14 @@ function Sidebar({ state, toggleDrawer }) {
               width: 300,
             },
           },
+
           transition: {
             onExited: handleDrawerExited,
           },
         }}
       >
         {/* Header */}
+
         <ListItem
           disablePadding
           sx={{
@@ -243,15 +264,20 @@ function Sidebar({ state, toggleDrawer }) {
           <Box
             sx={{
               width: "100%",
+
               display: "flex",
+
               alignItems: "center",
             }}
           >
             <Box
               sx={{
                 flexGrow: 1,
+
                 display: "flex",
+
                 alignItems: "center",
+
                 cursor: "pointer",
               }}
               onClick={() => {
@@ -275,14 +301,18 @@ function Sidebar({ state, toggleDrawer }) {
         <Divider />
 
         {/* Main Content */}
+
         <Stack
           sx={{
             flexGrow: 1,
+
             p: 1,
+
             justifyContent: "space-between",
           }}
         >
           {/* Main Navigation */}
+
           <List dense>
             <SidebarMenuItems
               items={mobilePages?.filter((item) => item.id !== "user-account")}
@@ -293,6 +323,7 @@ function Sidebar({ state, toggleDrawer }) {
           </List>
 
           {/* Guest Actions */}
+
           {!user && (
             <List dense>
               {secondaryListItems.map((item) => (
@@ -307,15 +338,19 @@ function Sidebar({ state, toggleDrawer }) {
                     selected={location.pathname === item.path}
                     onClick={() => {
                       navigate(item.path);
+
                       handleCloseDrawer();
                     }}
                     sx={{
                       py: 0.4,
+
                       px: 1.5,
+
                       minHeight: 36,
 
                       "& .MuiListItemText-primary": {
                         fontSize: "0.82rem",
+
                         lineHeight: 1.4,
                       },
 
@@ -340,18 +375,24 @@ function Sidebar({ state, toggleDrawer }) {
         </Stack>
 
         {/* User Account */}
+
         {user && (
           <Stack
             direction="row"
             sx={{
               p: 2,
+
               gap: 1,
+
               alignItems: "center",
+
               borderTop: "1px solid",
+
               borderColor: "divider",
             }}
           >
             {/* Avatar */}
+
             <IconButton onClick={handleShowAvatar}>
               <Avatar
                 alt={user?.last_name || "پروفایل"}
@@ -366,6 +407,7 @@ function Sidebar({ state, toggleDrawer }) {
             </IconButton>
 
             {/* User Info */}
+
             <Box
               sx={{
                 mr: "auto",
@@ -375,6 +417,7 @@ function Sidebar({ state, toggleDrawer }) {
                 variant="body2"
                 sx={{
                   fontWeight: 500,
+
                   lineHeight: "16px",
                 }}
               >
@@ -392,6 +435,7 @@ function Sidebar({ state, toggleDrawer }) {
             </Box>
 
             {/* Account Menu */}
+
             <OptionsMenu />
           </Stack>
         )}

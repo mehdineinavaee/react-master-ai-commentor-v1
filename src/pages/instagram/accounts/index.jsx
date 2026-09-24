@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Box,
   Button,
@@ -9,9 +12,19 @@ import {
   Chip,
   IconButton,
   Divider,
+  Menu,
+  MenuItem,
 } from "@mui/material";
 
-import { Instagram, AddRounded, MoreVertRounded } from "@mui/icons-material";
+import {
+  Instagram,
+  AddRounded,
+  MoreVertRounded,
+  VisibilityOutlined,
+  SettingsOutlined,
+  PowerSettingsNewRounded,
+  DeleteOutlineRounded,
+} from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
 
@@ -34,6 +47,67 @@ const accounts = [
 ];
 
 const InstagramAccounts = () => {
+  const navigate = useNavigate();
+
+  // ============================================================
+  // Menu State
+  // ============================================================
+
+  const [menuAnchor, setMenuAnchor] = useState(null);
+  const [selectedAccount, setSelectedAccount] = useState(null);
+
+  // ============================================================
+  // Menu Handlers
+  // ============================================================
+
+  const handleMenuOpen = (event, account) => {
+    setMenuAnchor(event.currentTarget);
+    setSelectedAccount(account);
+  };
+
+  const handleMenuClose = () => {
+    setMenuAnchor(null);
+    setSelectedAccount(null);
+  };
+
+  // ============================================================
+  // Navigation
+  // ============================================================
+
+  const handleViewAccount = () => {
+    handleMenuClose();
+    navigate("/instagram/accounts");
+  };
+
+  const handleSettings = () => {
+    handleMenuClose();
+    navigate("/settings/instagram");
+  };
+
+  // ============================================================
+  // Account Actions
+  // ============================================================
+
+  const handleToggleAccount = () => {
+    if (!selectedAccount) return;
+
+    console.log("Toggle Instagram account:", selectedAccount.username);
+
+    handleMenuClose();
+  };
+
+  const handleDeleteAccount = () => {
+    if (!selectedAccount) return;
+
+    console.log("Delete Instagram account:", selectedAccount.username);
+
+    handleMenuClose();
+  };
+
+  // ============================================================
+  // Render
+  // ============================================================
+
   return (
     <Box>
       <PageHeader
@@ -44,6 +118,7 @@ const InstagramAccounts = () => {
           <Button
             variant="contained"
             startIcon={<AddRounded />}
+            onClick={() => navigate("/instagram/accounts/add")}
             sx={{
               borderRadius: 2.5,
               px: 2,
@@ -81,7 +156,10 @@ const InstagramAccounts = () => {
                 }}
               >
                 <CardContent sx={{ p: 2.5 }}>
-                  {/* Header */}
+                  {/* ==================================================
+                      Header
+                  ================================================== */}
+
                   <Box
                     sx={{
                       display: "flex",
@@ -111,13 +189,32 @@ const InstagramAccounts = () => {
                         {account.name}
                       </Typography>
 
-                      <Typography variant="body2" color="text.secondary" noWrap>
+                      <Typography
+                        dir="ltr"
+                        variant="body2"
+                        color="text.secondary"
+                        noWrap
+                        sx={{ textAlign: "left" }}
+                      >
                         {account.username}
                       </Typography>
                     </Box>
 
+                    {/* ==================================================
+                        Three Dots
+                    ================================================== */}
+
                     <IconButton
                       size="small"
+                      onClick={(event) => handleMenuOpen(event, account)}
+                      aria-label={`منوی ${account.username}`}
+                      aria-controls={
+                        Boolean(menuAnchor)
+                          ? "instagram-account-menu"
+                          : undefined
+                      }
+                      aria-haspopup="true"
+                      aria-expanded={Boolean(menuAnchor) ? "true" : undefined}
                       sx={{
                         color: "text.secondary",
                         flexShrink: 0,
@@ -129,7 +226,10 @@ const InstagramAccounts = () => {
 
                   <Divider sx={{ my: 2.5 }} />
 
-                  {/* Footer */}
+                  {/* ==================================================
+                      Footer
+                  ================================================== */}
+
                   <Box
                     sx={{
                       display: "flex",
@@ -158,6 +258,62 @@ const InstagramAccounts = () => {
           );
         })}
       </Grid>
+
+      {/* ============================================================
+          Account Menu
+      ============================================================ */}
+
+      <Menu
+        id="instagram-account-menu"
+        anchorEl={menuAnchor}
+        open={Boolean(menuAnchor)}
+        onClose={handleMenuClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+      >
+        <MenuItem onClick={handleViewAccount}>
+          <VisibilityOutlined fontSize="small" sx={{ mr: 1.25 }} />
+          مشاهده اکانت
+        </MenuItem>
+
+        <MenuItem onClick={handleSettings}>
+          <SettingsOutlined fontSize="small" sx={{ mr: 1.25 }} />
+          تنظیمات اینستاگرام
+        </MenuItem>
+
+        <Divider />
+
+        <MenuItem onClick={handleToggleAccount}>
+          <PowerSettingsNewRounded fontSize="small" sx={{ mr: 1.25 }} />
+
+          {selectedAccount?.status === "فعال" ? "غیرفعال کردن" : "فعال کردن"}
+        </MenuItem>
+
+        <MenuItem
+          onClick={handleDeleteAccount}
+          sx={{
+            color: "error.main",
+
+            "&:hover": {
+              color: "error.main",
+              backgroundColor: "error.lighter",
+            },
+
+            "& .MuiSvgIcon-root": {
+              color: "error.main",
+            },
+          }}
+        >
+          <DeleteOutlineRounded fontSize="small" sx={{ mr: 1.25 }} />
+          حذف اکانت
+        </MenuItem>
+      </Menu>
     </Box>
   );
 };

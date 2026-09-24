@@ -466,7 +466,7 @@ export default function GeneralSettings() {
                       lineHeight: 1.6,
                     }}
                   >
-                    تغییرات تنظیمات به‌صورت زنده در این بخش نمایش داده می‌شوند.
+                    تغییرات به‌صورت زنده در این بخش نمایش داده می‌شوند.
                   </Typography>
                 </Box>
               </Stack>

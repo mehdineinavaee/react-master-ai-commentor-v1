@@ -7,7 +7,19 @@ import {
   KeyboardArrowLeftOutlined,
 } from "@mui/icons-material";
 
-export default function DesktopMenu({ items = [], navigate }) {
+import MenuContext from "../../context/MenuContext";
+
+export default function DesktopMenu({ navigate }) {
+  /*
+   * ============================================================
+   * Get Desktop Menu
+   * ============================================================
+   */
+
+  const { desktopPages } = React.useContext(MenuContext);
+
+  const items = desktopPages || [];
+
   /*
    * ============================================================
    * Main Menu State
@@ -21,15 +33,6 @@ export default function DesktopMenu({ items = [], navigate }) {
    * ============================================================
    * Nested Menu State
    * ============================================================
-   *
-   * هر گروهی که باز شده، anchor خودش را نگه می‌دارد.
-   *
-   * مثال:
-   *
-   * {
-   *   instagram: HTMLElement,
-   *   automations: HTMLElement
-   * }
    */
 
   const [nestedMenus, setNestedMenus] = React.useState({});
@@ -43,11 +46,6 @@ export default function DesktopMenu({ items = [], navigate }) {
   const handleOpen = (event, item) => {
     setAnchorEl(event.currentTarget);
     setActiveMenu(item.id);
-
-    /*
-     * هر بار که یک منوی اصلی باز می‌شود،
-     * زیرمنوهای قبلی پاک می‌شوند.
-     */
     setNestedMenus({});
   };
 
@@ -81,8 +79,6 @@ export default function DesktopMenu({ items = [], navigate }) {
    * ============================================================
    * Open Nested Menu
    * ============================================================
-   *
-   * منوی والد باز باقی می‌ماند.
    */
 
   const handleNestedOpen = (event, item) => {
@@ -116,9 +112,6 @@ export default function DesktopMenu({ items = [], navigate }) {
    * ============================================================
    * Toggle Nested Menu
    * ============================================================
-   *
-   * اگر باز باشد بسته می‌شود.
-   * اگر بسته باشد باز می‌شود.
    */
 
   const handleNestedToggle = (event, item) => {
@@ -159,10 +152,6 @@ export default function DesktopMenu({ items = [], navigate }) {
             <MenuItem
               onClick={(event) => handleNestedToggle(event, child)}
               sx={{
-                /*
-                 * Menu positioning = LTR
-                 * Content = RTL
-                 */
                 direction: "ltr",
 
                 minWidth: 220,
@@ -178,9 +167,6 @@ export default function DesktopMenu({ items = [], navigate }) {
                 whiteSpace: "nowrap",
               }}
             >
-              {/*
-               * آیکن سمت راست/چپ بر اساس LTR
-               */}
               {child.icon && (
                 <ListItemIcon
                   sx={{
@@ -195,9 +181,6 @@ export default function DesktopMenu({ items = [], navigate }) {
                 </ListItemIcon>
               )}
 
-              {/*
-               * متن فارسی
-               */}
               <Box
                 component="span"
                 sx={{
@@ -213,10 +196,6 @@ export default function DesktopMenu({ items = [], navigate }) {
                 {child.title}
               </Box>
 
-              {/*
-               * چون Menu جهت LTR است،
-               * فلش سمت چپ قرار می‌گیرد.
-               */}
               <KeyboardArrowLeftOutlined
                 sx={{
                   fontSize: 18,
@@ -224,12 +203,6 @@ export default function DesktopMenu({ items = [], navigate }) {
                 }}
               />
             </MenuItem>
-
-            {/*
-             * ==================================================
-             * Second Level Menu
-             * ==================================================
-             */}
 
             <Menu
               anchorEl={nestedAnchor}
@@ -273,10 +246,6 @@ export default function DesktopMenu({ items = [], navigate }) {
           key={child.id}
           onClick={() => handleNavigate(child.path)}
           sx={{
-            /*
-             * خود Menu از LTR استفاده می‌کند
-             * تا positioning صحیح باشد.
-             */
             direction: "ltr",
 
             minWidth: 220,
@@ -306,9 +275,6 @@ export default function DesktopMenu({ items = [], navigate }) {
           <Box
             component="span"
             sx={{
-              /*
-               * محتوای فارسی RTL
-               */
               direction: "rtl",
 
               textAlign: "left",
@@ -341,7 +307,6 @@ export default function DesktopMenu({ items = [], navigate }) {
         gap: 0.5,
 
         minWidth: 0,
-
         overflow: "hidden",
       }}
     >
@@ -351,16 +316,23 @@ export default function DesktopMenu({ items = [], navigate }) {
 
         /*
          * ========================================================
-         * Main Page
+         * Simple Page
          * ========================================================
          *
-         * بدون آیکن
+         * شامل:
+         *
+         * خانه
+         * داشبورد
+         * راهنما
+         *
+         * بدون dropdown
          */
 
         if (!hasChildren) {
           return (
             <Typography
               key={item.id}
+              component="span"
               onClick={() => handleNavigate(item.path)}
               sx={(theme) => ({
                 cursor: "pointer",
@@ -405,8 +377,6 @@ export default function DesktopMenu({ items = [], navigate }) {
          * ========================================================
          * Main Group
          * ========================================================
-         *
-         * بدون آیکن
          */
 
         return (
@@ -478,15 +448,6 @@ export default function DesktopMenu({ items = [], navigate }) {
                 />
               )}
             </Box>
-
-            {/*
-             * ==================================================
-             * Main Dropdown
-             * ==================================================
-             *
-             * LTR برای positioning
-             * RTL برای محتوای داخلی
-             */}
 
             <Menu
               anchorEl={anchorEl}

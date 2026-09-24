@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   Avatar,
@@ -8,12 +8,15 @@ import {
   CardContent,
   Divider,
   FormControl,
+  IconButton,
   InputLabel,
   MenuItem,
+  Popover,
   Select,
   Stack,
   Switch,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 
@@ -24,7 +27,10 @@ import {
   ReplyRounded,
   SendRounded,
   SaveRounded,
+  EmojiEmotionsRounded,
 } from "@mui/icons-material";
+
+import EmojiPicker from "emoji-picker-react";
 
 import PageHeader from "../../../components/PageHeader";
 import MobilePreview from "../../../components/MobilePreview";
@@ -35,6 +41,45 @@ const AutomationStory = () => {
   const [response, setResponse] = useState(
     "سلام 👋\nممنون که استوری ما رو دیدید.\nچطور می‌تونیم کمکتون کنیم؟",
   );
+
+  const [emojiAnchor, setEmojiAnchor] = useState(null);
+
+  const responseInputRef = useRef(null);
+
+  const handleOpenEmoji = (event) => {
+    setEmojiAnchor(event.currentTarget);
+  };
+
+  const handleCloseEmoji = () => {
+    setEmojiAnchor(null);
+  };
+
+  const handleEmojiSelect = (emojiData) => {
+    const emoji = emojiData.emoji;
+    const input = responseInputRef.current;
+
+    if (!input) {
+      setResponse((current) => current + emoji);
+      return;
+    }
+
+    const start = input.selectionStart ?? response.length;
+    const end = input.selectionEnd ?? response.length;
+
+    const newValue = response.slice(0, start) + emoji + response.slice(end);
+
+    setResponse(newValue);
+
+    handleCloseEmoji();
+
+    requestAnimationFrame(() => {
+      const newCursorPosition = start + emoji.length;
+
+      input.focus();
+
+      input.setSelectionRange(newCursorPosition, newCursorPosition);
+    });
+  };
 
   return (
     <Box>
@@ -111,15 +156,81 @@ const AutomationStory = () => {
                 </Select>
               </FormControl>
 
-              <TextField
-                label="پیام پاسخ"
-                multiline
-                minRows={4}
-                fullWidth
-                placeholder="متن پاسخ خودکار به استوری را وارد کنید..."
-                value={response}
-                onChange={(event) => setResponse(event.target.value)}
-              />
+              {/* Response */}
+              <Box sx={{ position: "relative" }}>
+                <TextField
+                  inputRef={responseInputRef}
+                  label="پیام پاسخ"
+                  multiline
+                  minRows={4}
+                  fullWidth
+                  placeholder="متن پاسخ خودکار به استوری را وارد کنید..."
+                  value={response}
+                  onChange={(event) => setResponse(event.target.value)}
+                  disabled={actionType !== "reply"}
+                  sx={{
+                    "& .MuiInputBase-input": {
+                      paddingBottom: 5,
+                    },
+                  }}
+                />
+
+                <Tooltip title="افزودن ایموجی">
+                  <span>
+                    <IconButton
+                      size="small"
+                      disabled={actionType !== "reply"}
+                      onClick={handleOpenEmoji}
+                      sx={{
+                        position: "absolute",
+                        right: 10,
+                        bottom: 10,
+                        color: "text.secondary",
+                        bgcolor: "background.paper",
+                        "&:hover": {
+                          color: "primary.main",
+                          bgcolor: "action.hover",
+                        },
+                      }}
+                    >
+                      <EmojiEmotionsRounded fontSize="small" />
+                    </IconButton>
+                  </span>
+                </Tooltip>
+
+                <Popover
+                  open={Boolean(emojiAnchor)}
+                  anchorEl={emojiAnchor}
+                  onClose={handleCloseEmoji}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  transformOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  slotProps={{
+                    paper: {
+                      sx: {
+                        mt: 1,
+                        borderRadius: 2.5,
+                        overflow: "hidden",
+                      },
+                    },
+                  }}
+                >
+                  <EmojiPicker
+                    onEmojiClick={handleEmojiSelect}
+                    width={320}
+                    height={400}
+                    searchPlaceholder="جستجوی ایموجی..."
+                    previewConfig={{
+                      showPreview: false,
+                    }}
+                  />
+                </Popover>
+              </Box>
 
               <Box
                 sx={{

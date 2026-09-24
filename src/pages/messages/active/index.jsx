@@ -1,16 +1,25 @@
+import { useRef, useState } from "react";
+
 import {
   Avatar,
   Box,
-  Button,
   Card,
   Divider,
   IconButton,
+  Popover,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 
-import { MessageRounded, SendRounded } from "@mui/icons-material";
+import {
+  MessageRounded,
+  SendRounded,
+  EmojiEmotionsRounded,
+} from "@mui/icons-material";
+
+import EmojiPicker from "emoji-picker-react";
 
 import PageHeader from "../../../components/PageHeader";
 
@@ -30,6 +39,47 @@ const conversations = [
 ];
 
 const ActiveMessages = () => {
+  const [message, setMessage] = useState("");
+  const [emojiAnchor, setEmojiAnchor] = useState(null);
+
+  const messageInputRef = useRef(null);
+
+  const handleOpenEmoji = (event) => {
+    setEmojiAnchor(event.currentTarget);
+  };
+
+  const handleCloseEmoji = () => {
+    setEmojiAnchor(null);
+  };
+
+  const handleEmojiSelect = (emojiData) => {
+    const emoji = emojiData.emoji;
+    const input = messageInputRef.current;
+
+    if (!input) {
+      setMessage((current) => current + emoji);
+      handleCloseEmoji();
+      return;
+    }
+
+    const start = input.selectionStart ?? message.length;
+    const end = input.selectionEnd ?? message.length;
+
+    const newValue = message.slice(0, start) + emoji + message.slice(end);
+
+    setMessage(newValue);
+
+    handleCloseEmoji();
+
+    requestAnimationFrame(() => {
+      const newCursorPosition = start + emoji.length;
+
+      input.focus();
+
+      input.setSelectionRange(newCursorPosition, newCursorPosition);
+    });
+  };
+
   return (
     <Box>
       <PageHeader
@@ -127,7 +177,14 @@ const ActiveMessages = () => {
                     </Avatar>
 
                     <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="subtitle2" fontWeight={700}>
+                      <Typography
+                        variant="subtitle2"
+                        fontWeight={700}
+                        sx={{
+                          direction: "rtl",
+                          textAlign: "left",
+                        }}
+                      >
                         {item.username}
                       </Typography>
 
@@ -228,17 +285,81 @@ const ActiveMessages = () => {
                 },
               }}
             >
-              <Stack direction="row" spacing={1}>
-                <TextField
-                  fullWidth
-                  size="small"
-                  placeholder="پیام خود را بنویسید..."
-                  slotProps={{
-                    htmlInput: {
-                      dir: "rtl",
-                    },
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Box
+                  sx={{
+                    position: "relative",
+                    flex: 1,
                   }}
-                />
+                >
+                  <TextField
+                    inputRef={messageInputRef}
+                    fullWidth
+                    size="small"
+                    placeholder="پیام خود را بنویسید..."
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    slotProps={{
+                      htmlInput: {
+                        dir: "rtl",
+                      },
+                    }}
+                  />
+
+                  <Tooltip title="افزودن ایموجی">
+                    <IconButton
+                      size="small"
+                      onClick={handleOpenEmoji}
+                      sx={{
+                        position: "absolute",
+                        right: 6,
+                        top: "50%",
+                        transform: "translateY(-50%)",
+                        color: "text.secondary",
+
+                        "&:hover": {
+                          color: "primary.main",
+                          bgcolor: "action.hover",
+                        },
+                      }}
+                    >
+                      <EmojiEmotionsRounded fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Popover
+                    open={Boolean(emojiAnchor)}
+                    anchorEl={emojiAnchor}
+                    onClose={handleCloseEmoji}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                    transformOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                    slotProps={{
+                      paper: {
+                        sx: {
+                          mb: 1,
+                          borderRadius: 2.5,
+                          overflow: "hidden",
+                        },
+                      },
+                    }}
+                  >
+                    <EmojiPicker
+                      onEmojiClick={handleEmojiSelect}
+                      width={320}
+                      height={400}
+                      searchPlaceholder="جستجوی ایموجی..."
+                      previewConfig={{
+                        showPreview: false,
+                      }}
+                    />
+                  </Popover>
+                </Box>
 
                 <IconButton
                   color="primary"

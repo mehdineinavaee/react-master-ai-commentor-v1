@@ -7,10 +7,15 @@ import {
   Card,
   CardContent,
   Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
   IconButton,
   Stack,
   Switch,
+  TextField,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -56,6 +61,12 @@ const AutomationComments = () => {
   const [rows, setRows] = useState(initialRows);
   const [selectedId, setSelectedId] = useState(initialRows[0].id);
 
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
+  const [editingRule, setEditingRule] = useState(null);
+  const [deletingRule, setDeletingRule] = useState(null);
+
   const selectedRule = rows.find((row) => row.id === selectedId) || rows[0];
 
   const handleToggle = (id, checked) => {
@@ -72,7 +83,58 @@ const AutomationComments = () => {
   };
 
   const handleEdit = (id) => {
+    const rule = rows.find((row) => row.id === id);
+
+    if (!rule) return;
+
     setSelectedId(id);
+    setEditingRule({ ...rule });
+    setEditDialogOpen(true);
+  };
+
+  const handleCloseEdit = () => {
+    setEditDialogOpen(false);
+    setEditingRule(null);
+  };
+
+  const handleSaveEdit = () => {
+    if (!editingRule) return;
+
+    setRows((current) =>
+      current.map((row) => (row.id === editingRule.id ? editingRule : row)),
+    );
+
+    setSelectedId(editingRule.id);
+    handleCloseEdit();
+  };
+
+  const handleDeleteClick = (id) => {
+    const rule = rows.find((row) => row.id === id);
+
+    if (!rule) return;
+
+    setDeletingRule(rule);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleCloseDelete = () => {
+    setDeleteDialogOpen(false);
+    setDeletingRule(null);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!deletingRule) return;
+
+    setRows((current) => current.filter((row) => row.id !== deletingRule.id));
+
+    // اگر قانون انتخاب‌شده حذف شد، یک قانون دیگر انتخاب شود
+    if (selectedId === deletingRule.id) {
+      const remainingRows = rows.filter((row) => row.id !== deletingRule.id);
+
+      setSelectedId(remainingRows[0]?.id || null);
+    }
+
+    handleCloseDelete();
   };
 
   return (
@@ -277,6 +339,10 @@ const AutomationComments = () => {
                       <Tooltip title="حذف">
                         <IconButton
                           size="small"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleDeleteClick(row.id);
+                          }}
                           sx={{
                             color: "error.main",
 
@@ -528,9 +594,11 @@ const AutomationComments = () => {
                 </Box>
 
                 <Box
+                  dir="rtl"
                   sx={{
                     px: 1.5,
                     mt: 1.5,
+                    mb: 1,
                     display: "flex",
                     alignItems: "center",
                     gap: 0.75,
@@ -572,8 +640,7 @@ const AutomationComments = () => {
                     height: 22,
                     fontSize: 9,
                   }}
-                >
-                </Box>
+                ></Box>
               </Box>
             </Box>
           </MobilePreview>

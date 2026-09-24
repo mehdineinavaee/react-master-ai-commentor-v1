@@ -1,15 +1,14 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import AuthContext from "../../context/AuthContext";
 import { styled, alpha, useTheme } from "@mui/material/styles";
+
 import Box from "@mui/material/Box";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import MenuIcon from "@mui/icons-material/Menu";
-import { ColorModeContext } from "../../theme/ColorModeContext";
-import CartContext from "../../context/CartContext";
+
 import {
   DarkModeOutlined,
   LightModeOutlined,
@@ -18,10 +17,14 @@ import {
   Logout,
   ShoppingCartOutlined,
 } from "@mui/icons-material";
+
+import { ColorModeContext } from "../../theme/ColorModeContext";
+import AuthContext from "../../context/AuthContext";
+import CartContext from "../../context/CartContext";
+
 import IconComponent from "./IconComponent";
 import SitemarkIcon from "../components/SitemarkIcon";
 import Sidebar from "../sidebar/index";
-import MenuContext from "../../context/MenuContext";
 import DesktopMenu from "./DesktopMenu";
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
@@ -41,18 +44,16 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
 }));
 
 export default function Navbar() {
-  const { pages } = React.useContext(MenuContext);
-
   const navigate = useNavigate();
 
   const theme = useTheme();
   const mode = theme.palette.mode;
+
   const colorMode = React.useContext(ColorModeContext);
-
   const { user, logout } = React.useContext(AuthContext);
-  const [loadingLogoutButton, setLoadingLogoutButton] = React.useState(true);
-
   const { cartItems } = React.useContext(CartContext);
+
+  const [loadingLogoutButton, setLoadingLogoutButton] = React.useState(true);
 
   const [state, setState] = React.useState({
     top: false,
@@ -98,6 +99,7 @@ export default function Navbar() {
     >
       <Container maxWidth="lg">
         <StyledToolbar variant="dense" disableGutters>
+          {/* Logo + Desktop Menu */}
           <Box
             sx={{
               flexGrow: 1,
@@ -114,10 +116,11 @@ export default function Navbar() {
                 marginLeft: "15px",
               }}
             >
-              <DesktopMenu items={pages} navigate={navigate} />
+              <DesktopMenu navigate={navigate} />
             </Box>
           </Box>
 
+          {/* Desktop Actions */}
           <Box
             sx={{
               display: { xs: "none", md: "flex" },
@@ -125,7 +128,7 @@ export default function Navbar() {
               gap: 1.5,
             }}
           >
-            {/* ورود و ثبت‌نام */}
+            {/* Authentication */}
             <Box
               sx={{
                 display: "flex",
@@ -168,7 +171,7 @@ export default function Navbar() {
               )}
             </Box>
 
-            {/* جداکننده */}
+            {/* Divider */}
             <Box
               sx={{
                 height: 28,
@@ -178,7 +181,7 @@ export default function Navbar() {
               }}
             />
 
-            {/* ابزارها */}
+            {/* Cart + Theme */}
             <Box
               sx={{
                 display: "flex",
@@ -203,6 +206,7 @@ export default function Navbar() {
             </Box>
           </Box>
 
+          {/* Mobile */}
           <Box
             sx={{
               display: { xs: "flex", md: "none" },

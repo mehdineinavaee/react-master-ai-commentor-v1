@@ -156,8 +156,8 @@ const LinksList = () => {
                       color="text.secondary"
                       sx={{
                         mt: 0.75,
-                        direction: "ltr",
-                        textAlign: "right",
+                        direction: "rtl",
+                        textAlign: "left",
                         wordBreak: "break-all",
                       }}
                     >

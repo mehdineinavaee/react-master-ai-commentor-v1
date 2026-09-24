@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Box,
   Button,
@@ -8,6 +11,8 @@ import {
   Chip,
   IconButton,
   Divider,
+  Menu,
+  MenuItem,
 } from "@mui/material";
 
 import {
@@ -18,6 +23,10 @@ import {
   MessageRounded,
   KeyRounded,
   MoreVertRounded,
+  VisibilityOutlined,
+  EditOutlined,
+  PowerSettingsNewRounded,
+  DeleteOutlineRounded,
 } from "@mui/icons-material";
 
 import PageHeader from "../../components/PageHeader";
@@ -50,6 +59,52 @@ const automations = [
 ];
 
 const Automations = () => {
+  const navigate = useNavigate();
+
+  const [menuAnchor, setMenuAnchor] = useState(null);
+  const [selectedAutomation, setSelectedAutomation] = useState(null);
+
+  const handleMenuOpen = (event, automation) => {
+    setMenuAnchor(event.currentTarget);
+    setSelectedAutomation(automation);
+  };
+
+  const handleMenuClose = () => {
+    setMenuAnchor(null);
+    setSelectedAutomation(null);
+  };
+
+  const handleView = () => {
+    handleMenuClose();
+    navigate("/automations");
+  };
+
+  const handleEdit = () => {
+    handleMenuClose();
+    navigate("/automations/create");
+  };
+
+  const handleToggle = () => {
+    if (!selectedAutomation) return;
+
+    console.log(
+      selectedAutomation.active
+        ? "غیرفعال کردن اتوماسیون"
+        : "فعال کردن اتوماسیون",
+      selectedAutomation,
+    );
+
+    handleMenuClose();
+  };
+
+  const handleDelete = () => {
+    if (!selectedAutomation) return;
+
+    console.log("حذف اتوماسیون", selectedAutomation);
+
+    handleMenuClose();
+  };
+
   return (
     <Box>
       <PageHeader
@@ -60,6 +115,7 @@ const Automations = () => {
           <Button
             variant="contained"
             startIcon={<AddRounded />}
+            onClick={() => navigate("/automations/create")}
             sx={{
               borderRadius: 2.5,
               px: 2,
@@ -152,6 +208,7 @@ const Automations = () => {
 
                       <IconButton
                         size="small"
+                        onClick={(event) => handleMenuOpen(event, item)}
                         sx={{
                           color: "text.secondary",
                         }}
@@ -206,6 +263,51 @@ const Automations = () => {
           );
         })}
       </Grid>
+
+      {/* Three Dot Menu */}
+      <Menu
+        anchorEl={menuAnchor}
+        open={Boolean(menuAnchor)}
+        onClose={handleMenuClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+      >
+        <MenuItem onClick={handleView}>
+          <VisibilityOutlined fontSize="small" sx={{ mr: 1.25 }} />
+          مشاهده اتوماسیون
+        </MenuItem>
+
+        <MenuItem onClick={handleEdit}>
+          <EditOutlined fontSize="small" sx={{ mr: 1.25 }} />
+          ویرایش اتوماسیون
+        </MenuItem>
+
+        <Divider />
+
+        <MenuItem onClick={handleToggle}>
+          <PowerSettingsNewRounded fontSize="small" sx={{ mr: 1.25 }} />
+          {selectedAutomation?.active ? "غیرفعال کردن" : "فعال کردن"}
+        </MenuItem>
+
+        <MenuItem
+          onClick={handleDelete}
+          sx={{
+            color: "error.main",
+            "& .MuiListItemIcon-root": {
+              color: "error.main",
+            },
+          }}
+        >
+          <DeleteOutlineRounded fontSize="small" sx={{ mr: 1.25 }} />
+          حذف اتوماسیون
+        </MenuItem>
+      </Menu>
     </Box>
   );
 };
