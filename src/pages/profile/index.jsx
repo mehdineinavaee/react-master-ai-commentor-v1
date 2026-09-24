@@ -1,5 +1,7 @@
 import { Box, Grid } from "@mui/material";
 
+import PageHeader from "../../components/PageHeader";
+
 import ProfileSkeleton from "./ProfileSkeleton";
 import ProfileSummary from "./components/ProfileSummary";
 import ProfileForm from "./components/ProfileForm";
@@ -83,6 +85,11 @@ const Profile = () => {
         pb: 4,
       }}
     >
+      {/* Header */}
+      <PageHeader
+        title="پروفایل کاربری"
+        description="اطلاعات شخصی خود را تکمیل کنید"
+      />
       <Grid
         container
         spacing={3}

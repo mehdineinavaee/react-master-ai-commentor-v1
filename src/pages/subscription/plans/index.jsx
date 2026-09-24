@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import PageHeader from "../../../components/PageHeader";
+
 import {
   Box,
   Button,
@@ -16,7 +18,6 @@ import {
 import {
   AutoAwesomeRounded,
   CheckRounded,
-  EventAvailableRounded,
   Instagram,
   MessageRounded,
 } from "@mui/icons-material";
@@ -105,26 +106,11 @@ const SubscriptionPlans = () => {
 
   return (
     <Box>
-      {/* HEADER */}
-      <Box sx={{ mb: { xs: 2.5, md: 4 } }}>
-        <Typography
-          variant="h4"
-          fontWeight={900}
-          sx={{
-            fontSize: {
-              xs: "1.35rem",
-              sm: "1.6rem",
-              md: "1.9rem",
-            },
-          }}
-        >
-          اشتراک و پلن‌ها
-        </Typography>
-
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-          پلن مناسب کسب‌وکار خود را انتخاب کنید
-        </Typography>
-      </Box>
+      {/* Header */}
+      <PageHeader
+        title="اشتراک و پلن‌ها"
+        description="پلن مناسب کسب‌وکار خود را انتخاب کنید"
+      />
 
       {/* CURRENT PLAN */}
       <Paper

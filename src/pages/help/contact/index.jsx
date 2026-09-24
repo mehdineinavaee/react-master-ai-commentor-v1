@@ -3,6 +3,7 @@ import useServices from "../../../utils/useServices";
 import { useSnackbarContext } from "../../../context/SnackbarContext";
 import SettingsContext from "../../../context/SettingsContext";
 import { handleValidationErrors } from "../../../errors/HandleValidationErrors";
+import PageHeader from "../../../components/PageHeader";
 
 import {
   Box,
@@ -302,23 +303,10 @@ const Contact = () => {
   return (
     <Box sx={{ width: "100%" }}>
       {/* Header */}
-      <Box sx={{ mb: { xs: 3, md: 4 } }}>
-        <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>
-          تماس با ما
-        </Typography>
-
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{
-            maxWidth: 760,
-            lineHeight: 1.9,
-          }}
-        >
-          برای ارتباط با ما، ارسال پیشنهاد یا مطرح کردن سوالات خود می‌توانید از
-          اطلاعات تماس زیر استفاده کنید یا فرم را تکمیل نمایید.
-        </Typography>
-      </Box>
+      <PageHeader
+        title="تماس با ما"
+        description="برای ارتباط با ما، ارسال پیشنهاد یا مطرح کردن سوالات خود می‌توانید از اطلاعات تماس زیر استفاده کنید یا فرم را تکمیل نمایید"
+      />
 
       <Grid container spacing={3}>
         {/* اطلاعات تماس */}

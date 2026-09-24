@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import PageHeader from "../../../components/PageHeader";
 import {
   Box,
   Button,
@@ -129,44 +130,30 @@ export default function Tutorials() {
   }, [search, category]);
 
   return (
-    <Box sx={{ maxWidth: 1600, mx: "auto", pb: { xs: 3, sm: 4 } }}>
+    <Box>
       {/* Header */}
-      <Stack
-        direction={{ xs: "column", sm: "row" }}
-        spacing={2}
-        sx={{
-          mb: 3,
-          alignItems: { xs: "flex-start", sm: "center" },
-          justifyContent: "space-between",
-        }}
-      >
-        <Box>
-          <Typography variant="h4" fontWeight={800} gutterBottom>
-            آموزش‌ها
-          </Typography>
-
-          <Typography variant="body1" color="text.secondary">
-            آموزش‌های کاربردی برای استفاده بهتر از امکانات سیستم
-          </Typography>
-        </Box>
-
-        <Button
-          variant="contained"
-          size="large"
-          startIcon={<BookRounded />}
-          sx={{
-            borderRadius: 2.5,
-            px: 2.5,
-            fontWeight: 600,
-            boxShadow: "none",
-            "&:hover": {
+      <PageHeader
+        title="آموزش‌ها"
+        description="آموزش‌های کاربردی برای استفاده بهتر از امکانات سیستم"
+        action={
+          <Button
+            variant="contained"
+            size="large"
+            startIcon={<BookRounded />}
+            sx={{
+              borderRadius: 2.5,
+              px: 2.5,
+              fontWeight: 600,
               boxShadow: "none",
-            },
-          }}
-        >
-          شروع یادگیری
-        </Button>
-      </Stack>
+              "&:hover": {
+                boxShadow: "none",
+              },
+            }}
+          >
+            شروع یادگیری
+          </Button>
+        }
+      />
 
       {/* Search & Categories */}
       <Card
@@ -352,10 +339,7 @@ export default function Tutorials() {
                           color="action"
                         />
 
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                        >
+                        <Typography variant="body2" color="text.secondary">
                           {tutorial.duration}
                         </Typography>
                       </Stack>
@@ -414,18 +398,11 @@ export default function Tutorials() {
               }}
             />
 
-            <Typography
-              variant="h6"
-              fontWeight={700}
-              gutterBottom
-            >
+            <Typography variant="h6" fontWeight={700} gutterBottom>
               آموزشی پیدا نشد
             </Typography>
 
-            <Typography
-              variant="body2"
-              color="text.secondary"
-            >
+            <Typography variant="body2" color="text.secondary">
               عبارت جستجو یا دسته‌بندی انتخاب‌شده را تغییر دهید.
             </Typography>
           </CardContent>
