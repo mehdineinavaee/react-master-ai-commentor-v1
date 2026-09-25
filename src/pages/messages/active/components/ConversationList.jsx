@@ -1,6 +1,11 @@
-import { Avatar, Box, Divider, Stack, Typography } from "@mui/material";
+import { Avatar, Badge, Box, Divider, Stack, Typography } from "@mui/material";
 
-const ConversationList = ({ conversations, selectedUsername, onSelect }) => {
+const ConversationList = ({
+  conversations,
+  selectedConversation,
+  onSelect,
+  loading,
+}) => {
   return (
     <Box
       sx={{
@@ -32,74 +37,111 @@ const ConversationList = ({ conversations, selectedUsername, onSelect }) => {
 
       <Divider />
 
-      <Stack>
-        {conversations.map((conversation, index) => (
-          <Box key={conversation.username}>
-            <Box
-              onClick={() => onSelect(conversation.username)}
-              sx={{
-                px: 2,
-                py: 1.75,
-                display: "flex",
-                alignItems: "center",
-                gap: 1.5,
-                cursor: "pointer",
-                transition: "background-color 0.2s ease",
-                bgcolor:
-                  selectedUsername === conversation.username
-                    ? "action.hover"
-                    : "transparent",
+      {loading ? (
+        <Box sx={{ p: 2.5 }}>
+          <Typography variant="body2" color="text.secondary">
+            در حال دریافت گفتگوها...
+          </Typography>
+        </Box>
+      ) : conversations.length === 0 ? (
+        <Box sx={{ p: 2.5 }}>
+          <Typography variant="body2" color="text.secondary">
+            گفتگویی وجود ندارد.
+          </Typography>
+        </Box>
+      ) : (
+        <Stack>
+          {conversations.map((conversation, index) => {
+            const username =
+              conversation.participant_username ||
+              conversation.participant_name ||
+              "کاربر";
 
-                "&:hover": {
-                  bgcolor: "action.hover",
-                },
-              }}
-            >
-              <Avatar
-                sx={{
-                  width: 42,
-                  height: 42,
-                  bgcolor: "action.selected",
-                  color: "text.primary",
-                  fontWeight: 700,
-                  fontSize: "0.9rem",
-                }}
-              >
-                {conversation.username.charAt(1).toUpperCase()}
-              </Avatar>
+            const preview =
+              conversation.last_message_preview ||
+              conversation.latest_message?.body ||
+              "";
 
-              <Box sx={{ minWidth: 0 }}>
-                <Typography
-                  variant="subtitle2"
-                  fontWeight={700}
+            const isSelected = selectedConversation?.id === conversation.id;
+
+            return (
+              <Box key={conversation.id}>
+                <Box
+                  onClick={() => onSelect(conversation)}
                   sx={{
-                    direction: "rtl",
-                    textAlign: "left",
+                    px: 2,
+                    py: 1.75,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.5,
+                    cursor: "pointer",
+                    transition: "background-color 0.2s ease",
+                    bgcolor: isSelected ? "action.hover" : "transparent",
+
+                    "&:hover": {
+                      bgcolor: "action.hover",
+                    },
                   }}
                 >
-                  {conversation.username}
-                </Typography>
+                  <Badge
+                    badgeContent={conversation.unread_count || 0}
+                    color="primary"
+                    invisible={!conversation.unread_count}
+                  >
+                    <Avatar
+                      src={
+                        conversation.participant_profile_picture || undefined
+                      }
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        bgcolor: "action.selected",
+                        color: "text.primary",
+                        fontWeight: 700,
+                        fontSize: "0.9rem",
+                      }}
+                    >
+                      {username.charAt(0).toUpperCase()}
+                    </Avatar>
+                  </Badge>
 
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{
-                    display: "block",
-                    mt: 0.25,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {conversation.message}
-                </Typography>
+                  <Box sx={{ minWidth: 0, flex: 1 }}>
+                    <Typography
+                      variant="subtitle2"
+                      fontWeight={700}
+                      sx={{
+                        direction: "rtl",
+                        textAlign: "left",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      @{username.replace(/^@/, "")}
+                    </Typography>
+
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      sx={{
+                        display: "block",
+                        mt: 0.25,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {preview}
+                    </Typography>
+                  </Box>
+                </Box>
+
+                {index < conversations.length - 1 && <Divider />}
               </Box>
-            </Box>
-
-            {index < conversations.length - 1 && <Divider />}
-          </Box>
-        ))}
-      </Stack>
+            );
+          })}
+        </Stack>
+      )}
     </Box>
   );
 };

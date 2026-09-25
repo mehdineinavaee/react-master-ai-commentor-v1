@@ -8,6 +8,7 @@ import RecentActivities from "./components/RecentActivities";
 import ActiveAutomations from "./components/ActiveAutomations";
 
 import { automationStats } from "./data/dashboardData";
+import ReverbTest from "../../components/ReverbTest";
 
 const Dashboard = () => {
   return (
@@ -18,6 +19,7 @@ const Dashboard = () => {
       }}
     >
       {/* Header */}
+      <ReverbTest />
       <Box sx={{ mb: 3 }}>
         <Typography variant="h4" fontWeight={700} sx={{ mb: 0.75 }}>
           داشبورد

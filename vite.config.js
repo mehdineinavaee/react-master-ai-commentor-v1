@@ -18,6 +18,12 @@ export default defineConfig({
         // target: "masteraicommentor.com",
         changeOrigin: true,
       },
+
+      '/broadcasting': {
+        target: 'http://localhost:8000',
+        // target: "masteraicommentor.com",
+        changeOrigin: true,
+      },
     },
   },
 })
