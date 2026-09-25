@@ -9,7 +9,7 @@ export default CartContext;
 export const CartContextProvider = (props) => {
   const { handleOpenSnackbar } = useSnackbarContext();
   const [cartItems, setCartItems] = useState(
-    JSON.parse(localStorage.getItem("cart") || "[]")
+    JSON.parse(localStorage.getItem("cart") || "[]"),
   ); // "[]" !important
 
   useEffect(() => {
@@ -21,7 +21,8 @@ export const CartContextProvider = (props) => {
     if (cartItems?.length > 4) {
       handleOpenSnackbar({
         severity: "info",
-        message: "سبد خرید پر است، بقیه خریدهای خود را در تراکنش بعدی انجام دهید"
+        message:
+          "سبد خرید پر است، بقیه خریدهای خود را در تراکنش بعدی انجام دهید",
       });
     } else {
       if (!cartItems?.find((item) => item.id === product.id))
@@ -29,7 +30,7 @@ export const CartContextProvider = (props) => {
       else {
         handleOpenSnackbar({
           severity: "info",
-          message: "آیتم در سبد خرید موجود است"
+          message: "آیتم در سبد خرید موجود است",
         });
       }
     }

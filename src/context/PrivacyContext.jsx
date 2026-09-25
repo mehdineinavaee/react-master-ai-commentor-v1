@@ -24,26 +24,26 @@ export const PrivacyContextProvider = ({ children }) => {
   });
 
   async function getAllPrivacies() {
-    setPrivacies(prev => ({ ...prev, loading: true }));
+    setPrivacies((prev) => ({ ...prev, loading: true }));
 
     try {
       const response = await getMethod("/privacies");
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setPrivacies(prev => ({ ...prev, status }));
+      setPrivacies((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setPrivacies(prev => ({ ...prev, data: data?.privacies }));
+        setPrivacies((prev) => ({ ...prev, data: data?.privacies }));
       }
     } catch (ex) {
       console.error(ex);
     } finally {
-      setPrivacies(prev => ({ ...prev, loading: false }));
+      setPrivacies((prev) => ({ ...prev, loading: false }));
     }
   }
 
   async function getPrivacy() {
-    setPrivacies(prev => ({ ...prev, loading: true }));
+    setPrivacies((prev) => ({ ...prev, loading: true }));
 
     try {
       const obj = {
@@ -54,10 +54,10 @@ export const PrivacyContextProvider = ({ children }) => {
       const response = await postMethodByPageId("/privacies/list", obj);
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setPrivacies(prev => ({ ...prev, status }));
+      setPrivacies((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setPrivacies(prev => ({
+        setPrivacies((prev) => ({
           ...prev,
           data: data?.privacies,
           pagination: {
@@ -72,14 +72,15 @@ export const PrivacyContextProvider = ({ children }) => {
     } catch (ex) {
       console.error(ex);
     } finally {
-      setPrivacies(prev => ({ ...prev, loading: false }));
+      setPrivacies((prev) => ({ ...prev, loading: false }));
     }
   }
 
   const contextData = {
-    privacies, setPrivacies,
+    privacies,
+    setPrivacies,
     getAllPrivacies,
-    getPrivacy
+    getPrivacy,
   };
 
   return (

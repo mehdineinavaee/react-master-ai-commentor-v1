@@ -1,15 +1,15 @@
 import { useState } from "react";
 
 import PageHeader from "../../../components/PageHeader";
-import CurrentPlan from "./components/current_plan";
+import CurrentPlan from "../components/CurrentPlan";
 
 import { Box } from "@mui/material";
 
-import Billing from "./components/billing";
-import PricingCards from "./components/pricing_cards";
-import Comparision from "./components/comparision";
+import BillingCycle from "../components/BillingCycle";
+import PricingCards from "../components/PricingCards";
+import Comparision from "../components/Comparison";
 
-const SubscriptionPlans = () => {
+const Plans = () => {
   const [yearly, setYearly] = useState(false);
 
   return (
@@ -23,8 +23,8 @@ const SubscriptionPlans = () => {
       {/* CURRENT PLAN */}
       <CurrentPlan />
 
-      {/* BILLING */}
-      <Billing yearly={yearly} setYearly={setYearly} />
+      {/* BillingCycle */}
+      <BillingCycle yearly={yearly} setYearly={setYearly} />
 
       {/* PRICING CARDS */}
       <PricingCards yearly={yearly} />
@@ -35,4 +35,4 @@ const SubscriptionPlans = () => {
   );
 };
 
-export default SubscriptionPlans;
+export default Plans;

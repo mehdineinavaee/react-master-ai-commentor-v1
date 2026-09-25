@@ -6,17 +6,15 @@ import { SettingsContextProvider } from "./SettingsContext";
 
 const AppProviders = ({ children }) => {
   return (
-      <ProgressBarContextProvider>
-        <SnackbarContextProvider>
-          <AuthContextProvider>
-            <PermissionsContextProvider>
-              <SettingsContextProvider>
-                {children}
-              </SettingsContextProvider>
-            </PermissionsContextProvider>
-          </AuthContextProvider>
-        </SnackbarContextProvider>
-      </ProgressBarContextProvider>
+    <ProgressBarContextProvider>
+      <SnackbarContextProvider>
+        <AuthContextProvider>
+          <PermissionsContextProvider>
+            <SettingsContextProvider>{children}</SettingsContextProvider>
+          </PermissionsContextProvider>
+        </AuthContextProvider>
+      </SnackbarContextProvider>
+    </ProgressBarContextProvider>
   );
 };
 

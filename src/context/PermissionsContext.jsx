@@ -43,7 +43,7 @@ export const PermissionsContextProvider = ({ children }) => {
   }, [currentRole?.permissions]);
 
   async function getPermissionsByRoleId(roleId = null) {
-    setPermissions(prev => ({ ...prev, loading: true }));
+    setPermissions((prev) => ({ ...prev, loading: true }));
 
     try {
       const obj = {
@@ -51,13 +51,16 @@ export const PermissionsContextProvider = ({ children }) => {
         rows: permissions.pagination.rows,
       };
 
-      const response = await postMethodByPageId(`/roles/${roleId}/permissions/list`, obj);
+      const response = await postMethodByPageId(
+        `/roles/${roleId}/permissions/list`,
+        obj,
+      );
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setPermissions(prev => ({ ...prev, status }));
+      setPermissions((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setPermissions(prev => ({
+        setPermissions((prev) => ({
           ...prev,
           permissions: data.data,
           selected: data.selected,
@@ -73,19 +76,26 @@ export const PermissionsContextProvider = ({ children }) => {
     } catch (ex) {
       console.error("PermissionsContext Error:", ex);
       if (ex.response && ex.response?.status === 422) {
-        handleOpenSnackbar({ severity: "error", message: ex.response.data.message });
+        handleOpenSnackbar({
+          severity: "error",
+          message: ex.response.data.message,
+        });
       }
     } finally {
-      setPermissions(prev => ({ ...prev, loading: false }));
+      setPermissions((prev) => ({ ...prev, loading: false }));
     }
   }
 
   const contextData = {
-    userPermissions, setUserPermissions,
-    permissions, setPermissions,
-    selectedPermissions, setSelectedPermissions,
-    selectedRow, setSelectedRow,
-    getPermissionsByRoleId
+    userPermissions,
+    setUserPermissions,
+    permissions,
+    setPermissions,
+    selectedPermissions,
+    setSelectedPermissions,
+    selectedRow,
+    setSelectedRow,
+    getPermissionsByRoleId,
   };
 
   return (

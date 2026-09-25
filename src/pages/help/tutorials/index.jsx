@@ -1,13 +1,17 @@
 import { useMemo, useState } from "react";
 
 import { Box, Button } from "@mui/material";
-import { AutoAwesomeRounded, BookRounded, PlayCircleOutlineRounded } from "@mui/icons-material";
+import {
+  AutoAwesomeRounded,
+  BookRounded,
+  PlayCircleOutlineRounded,
+} from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
 
-import Educations from "./components/educations";
-import SearchCategories from "./components/search_categories";
-import EmptyState from "./components/empty_state";
+import TutorialList from "./tutorial_list";
+import TutorialFilters from "./tutorial_list/TutorialFilters";
+import EmptyState from "./EmptyState";
 
 const tutorials = [
   {
@@ -140,7 +144,7 @@ export default function Tutorials() {
         }
       />
 
-      <SearchCategories
+      <TutorialFilters
         search={search}
         setSearch={setSearch}
         category={category}
@@ -149,7 +153,7 @@ export default function Tutorials() {
       />
 
       {filteredTutorials.length > 0 ? (
-        <Educations tutorials={filteredTutorials} />
+        <TutorialList tutorials={filteredTutorials} />
       ) : (
         <EmptyState />
       )}

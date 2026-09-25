@@ -34,7 +34,7 @@ export const ContactContextProvider = (props) => {
   const [selectedRow, setSelectedRow] = useState("");
 
   async function getContacts() {
-    setContacts(prev => ({ ...prev, loading: true }));
+    setContacts((prev) => ({ ...prev, loading: true }));
 
     try {
       const obj = {
@@ -45,10 +45,10 @@ export const ContactContextProvider = (props) => {
       const response = await postMethodByPageId("/contacts/list", obj);
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setContacts(prev => ({ ...prev, status }));
+      setContacts((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setContacts(prev => ({
+        setContacts((prev) => ({
           ...prev,
           data: data?.contacts,
           pagination: {
@@ -63,21 +63,21 @@ export const ContactContextProvider = (props) => {
     } catch (ex) {
       console.error(ex);
     } finally {
-      setContacts(prev => ({ ...prev, loading: false }));
+      setContacts((prev) => ({ ...prev, loading: false }));
     }
   }
 
   async function getContactById(contactId) {
-    setContact(prev => ({ ...prev, loading: true }));
+    setContact((prev) => ({ ...prev, loading: true }));
 
     try {
       const response = await getMethod("/contacts/" + contactId);
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setContact(prev => ({ ...prev, status }));
+      setContact((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setContact(prev => ({
+        setContact((prev) => ({
           ...prev,
           data: data?.contact,
         }));
@@ -85,16 +85,19 @@ export const ContactContextProvider = (props) => {
     } catch (ex) {
       console.error(ex);
     } finally {
-      setContact(prev => ({ ...prev, loading: false }));
+      setContact((prev) => ({ ...prev, loading: false }));
     }
   }
 
   const contextData = {
-    contacts, setContacts,
-    contact, setContact,
-    selectedRow, setSelectedRow,
+    contacts,
+    setContacts,
+    contact,
+    setContact,
+    selectedRow,
+    setSelectedRow,
     getContacts,
-    getContactById
+    getContactById,
   };
 
   return (

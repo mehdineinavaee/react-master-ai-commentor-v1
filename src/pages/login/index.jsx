@@ -9,27 +9,20 @@ import { handleValidationErrors } from "../../errors/HandleValidationErrors";
 
 import AuthLayout from "../../layouts/auth/AuthLayout";
 import AuthHeader from "../../layouts/auth/AuthHeader";
+import MobileInput from "../../layouts/auth/MobileInput";
 import PasswordInput from "../../layouts/auth/PasswordInput";
 import AuthButton from "../../layouts/auth/AuthButton";
 
 import {
   Box,
   Checkbox,
-  FormControl,
   FormControlLabel,
-  FormHelperText,
   Grid,
-  InputAdornment,
-  InputLabel,
-  OutlinedInput,
   Stack,
   Typography,
 } from "@mui/material";
 
-import {
-  LockOutlined,
-  PhoneAndroid
-} from "@mui/icons-material";
+import { LockOutlined } from "@mui/icons-material";
 
 const Login = () => {
   const { login } = useContext(AuthContext);
@@ -87,27 +80,6 @@ const Login = () => {
     setLoadingLoginButton(true);
   };
 
-  const inputSx = {
-    borderRadius: 3,
-
-    "& .MuiOutlinedInput-notchedOutline": {
-      borderColor: "divider",
-      transition: "all 0.2s ease",
-    },
-
-    "&:hover .MuiOutlinedInput-notchedOutline": {
-      borderColor: "primary.main",
-    },
-
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-      borderWidth: "2px",
-    },
-
-    "& .MuiInputBase-input": {
-      py: 1.7,
-    },
-  };
-
   return (
     <AuthLayout>
       {/* ========================================
@@ -140,61 +112,13 @@ const Login = () => {
           {/* MOBILE */}
 
           <Grid size={{ xs: 12 }}>
-            <FormControl
-              fullWidth
-              variant="outlined"
-              error={Boolean(usernameError)}
-              required
-            >
-              <InputLabel htmlFor="username">شماره موبایل</InputLabel>
-
-              <OutlinedInput
-                id="username"
-                type="tel"
-                label="شماره موبایل"
-                autoComplete="tel"
-                placeholder="9999999999"
-                onChange={handleUsernameChange}
-                sx={inputSx}
-                startAdornment={
-                  <InputAdornment position="end">
-                    <PhoneAndroid
-                      sx={{
-                        color: "text.secondary",
-                        fontSize: 21,
-                      }}
-                    />
-                  </InputAdornment>
-                }
-                endAdornment={
-                  <InputAdornment position="start">
-                    <Typography
-                      variant="body2"
-                      fontWeight={700}
-                      sx={{
-                        direction: "rtl",
-                        color: "primary.main",
-                        pl: 1,
-                      }}
-                    >
-                      +98
-                    </Typography>
-                  </InputAdornment>
-                }
-                inputProps={{
-                  maxLength: 10,
-                  inputMode: "numeric",
-                  style: {
-                    direction: "ltr",
-                    textAlign: "center",
-                  },
-                }}
-              />
-
-              {usernameError && (
-                <FormHelperText>{usernameError}</FormHelperText>
-              )}
-            </FormControl>
+            <MobileInput
+              id="username"
+              label="شماره موبایل"
+              value={username}
+              error={usernameError}
+              onChange={handleUsernameChange}
+            />
           </Grid>
 
           {/* PASSWORD */}

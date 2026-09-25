@@ -29,35 +29,35 @@ export const SettingsContextProvider = (props) => {
   });
 
   async function getSettings() {
-    setSettings(prev => ({ ...prev, loading: true }));
+    setSettings((prev) => ({ ...prev, loading: true }));
 
     try {
       const response = await getMethod("/settings");
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setSettings(prev => ({ ...prev, status }));
+      setSettings((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setSettings(prev => ({ ...prev, data: data?.settings, }));
+        setSettings((prev) => ({ ...prev, data: data?.settings }));
       }
     } catch (ex) {
       console.error(ex);
     } finally {
-      setSettings(prev => ({ ...prev, loading: false }));
+      setSettings((prev) => ({ ...prev, loading: false }));
     }
   }
 
   async function getStatistics() {
-    setStatistics(prev => ({ ...prev, loading: true }));
+    setStatistics((prev) => ({ ...prev, loading: true }));
 
     try {
       const response = await getMethod("/statistics");
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setStatistics(prev => ({ ...prev, status }));
+      setStatistics((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setStatistics(prev => ({
+        setStatistics((prev) => ({
           ...prev,
           users_count: data.users_count,
           users_currentMonth: data.users_currentMonth,
@@ -69,7 +69,7 @@ export const SettingsContextProvider = (props) => {
     } catch (ex) {
       console.error(ex);
     } finally {
-      setStatistics(prev => ({ ...prev, loading: false }));
+      setStatistics((prev) => ({ ...prev, loading: false }));
     }
   }
 
@@ -78,10 +78,12 @@ export const SettingsContextProvider = (props) => {
       value={{
         baseImageUrl,
         baseVideoUrl,
-        settings, setSettings,
-        statistics, setStatistics,
+        settings,
+        setSettings,
+        statistics,
+        setStatistics,
         getSettings,
-        getStatistics
+        getStatistics,
       }}
     >
       {props.children}

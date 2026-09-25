@@ -26,16 +26,16 @@ export const FaqsContextProvider = ({ children }) => {
   const [selectedRow, setSelectedRow] = useState("");
 
   async function getAllFaqs() {
-    setFaqs(prev => ({ ...prev, loading: true }));
+    setFaqs((prev) => ({ ...prev, loading: true }));
 
     try {
       const response = await getMethod("/faqs");
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setFaqs(prev => ({ ...prev, status }));
+      setFaqs((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setFaqs(prev => ({
+        setFaqs((prev) => ({
           ...prev,
           data: data?.faqs,
         }));
@@ -43,26 +43,26 @@ export const FaqsContextProvider = ({ children }) => {
     } catch (ex) {
       console.error("Failed to fetch all FAQs", ex);
     } finally {
-      setFaqs(prev => ({ ...prev, loading: false }));
+      setFaqs((prev) => ({ ...prev, loading: false }));
     }
   }
 
   async function getFaqs() {
-    setFaqs(prev => ({ ...prev, loading: true }));
+    setFaqs((prev) => ({ ...prev, loading: true }));
 
     try {
       const obj = {
         page: faqs?.pagination?.page,
-        rows: faqs?.pagination?.rows
+        rows: faqs?.pagination?.rows,
       };
 
       const response = await postMethodByPageId("/faqs/list", obj);
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setFaqs(prev => ({ ...prev, status }));
+      setFaqs((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setFaqs(prev => ({
+        setFaqs((prev) => ({
           ...prev,
           faqs: data.data,
           pagination: {
@@ -77,15 +77,17 @@ export const FaqsContextProvider = ({ children }) => {
     } catch (ex) {
       console.error("Failed to fetch paginated FAQs", ex);
     } finally {
-      setFaqs(prev => ({ ...prev, loading: false }));
+      setFaqs((prev) => ({ ...prev, loading: false }));
     }
   }
 
   const contextData = {
-    faqs, setFaqs,
-    selectedRow, setSelectedRow,
+    faqs,
+    setFaqs,
+    selectedRow,
+    setSelectedRow,
     getAllFaqs,
-    getFaqs
+    getFaqs,
   };
 
   return (

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   Box,
   Button,
@@ -16,35 +18,20 @@ import {
 } from "@mui/icons-material";
 
 import PageHeader from "../../components/PageHeader";
-
-const notifications = [
-  {
-    id: 1,
-    title: "اتوماسیون با موفقیت اجرا شد",
-    description: "اتوماسیون پاسخ خودکار به کامنت‌ها با موفقیت اجرا شد.",
-    time: "۵ دقیقه پیش",
-    unread: true,
-    type: "success",
-  },
-  {
-    id: 2,
-    title: "اشتراک شما در حال اتمام است",
-    description: "۳ روز تا پایان اشتراک فعلی شما باقی مانده است.",
-    time: "۲ ساعت پیش",
-    unread: true,
-    type: "warning",
-  },
-  {
-    id: 3,
-    title: "حساب اینستاگرام متصل شد",
-    description: "حساب Instagram با موفقیت به سیستم متصل شد.",
-    time: "دیروز",
-    unread: false,
-    type: "info",
-  },
-];
+import { notifications as initialNotifications } from "./data/notificationsData";
 
 const Notifications = () => {
+  const [notifications, setNotifications] = useState(initialNotifications);
+
+  const handleMarkAllAsRead = () => {
+    setNotifications((prev) =>
+      prev.map((notification) => ({
+        ...notification,
+        unread: false,
+      })),
+    );
+  };
+
   return (
     <Box>
       <PageHeader
@@ -56,6 +43,7 @@ const Notifications = () => {
             variant="outlined"
             size="large"
             startIcon={<MarkEmailReadRounded />}
+            onClick={handleMarkAllAsRead}
             sx={{
               borderRadius: 2.5,
               px: 2,
@@ -101,7 +89,6 @@ const Notifications = () => {
                     alignItems: "flex-start",
                   }}
                 >
-                  {/* Notification Icon */}
                   <Box
                     sx={{
                       width: 44,
@@ -122,7 +109,6 @@ const Notifications = () => {
                     <NotificationsNoneRounded fontSize="small" />
                   </Box>
 
-                  {/* Content */}
                   <Box
                     sx={{
                       flex: 1,
@@ -178,7 +164,6 @@ const Notifications = () => {
                     </Typography>
                   </Box>
 
-                  {/* Status Icon */}
                   {notification.type === "success" && (
                     <CheckCircleRounded
                       color="success"

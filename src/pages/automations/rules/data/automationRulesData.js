@@ -1,0 +1,26 @@
+export const initialAutomationRules = [
+    {
+        id: 1,
+        condition: "keyword",
+        conditionLabel: "کلمه کلیدی",
+        operator: "contains",
+        operatorLabel: "شامل",
+        value: "price",
+        valueLabel: "قیمت",
+        action: "reply",
+        actionLabel: "ارسال پاسخ خودکار",
+        active: true,
+    },
+    {
+        id: 2,
+        condition: "keyword",
+        conditionLabel: "کلمه کلیدی",
+        operator: "contains",
+        operatorLabel: "شامل",
+        value: "buy",
+        valueLabel: "خرید",
+        action: "reply",
+        actionLabel: "ارسال پاسخ خودکار",
+        active: true,
+    },
+];

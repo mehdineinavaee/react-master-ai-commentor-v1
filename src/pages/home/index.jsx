@@ -1,7 +1,7 @@
-import SubscriptionPlans from "../subscription/plans";
+import Subscription from "../subscription";
 
 const Home = () => {
-  return <SubscriptionPlans />;
+  return <Subscription />;
 };
 
 export default Home;

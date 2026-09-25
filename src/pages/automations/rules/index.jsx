@@ -1,14 +1,11 @@
+import { useState } from "react";
+
 import {
   Box,
   Button,
   Card,
   CardContent,
-  Chip,
   Divider,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
   Stack,
   Typography,
 } from "@mui/material";
@@ -16,8 +13,72 @@ import {
 import { AddRounded, RuleRounded } from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
+import AutomationRuleCard from "./components/AutomationRuleCard";
+import AutomationRuleDialog from "./components/AutomationRuleDialog";
+import { initialAutomationRules } from "./data/automationRulesData";
 
 const AutomationRules = () => {
+  const [rules, setRules] = useState(initialAutomationRules);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingRule, setEditingRule] = useState(null);
+
+  const handleOpenCreate = () => {
+    setEditingRule(null);
+    setDialogOpen(true);
+  };
+
+  const handleOpenEdit = (rule) => {
+    setEditingRule(rule);
+    setDialogOpen(true);
+  };
+
+  const handleCloseDialog = () => {
+    setDialogOpen(false);
+    setEditingRule(null);
+  };
+
+  const handleSaveRule = (ruleData) => {
+    if (editingRule) {
+      setRules((current) =>
+        current.map((rule) =>
+          rule.id === editingRule.id
+            ? {
+                ...rule,
+                ...ruleData,
+              }
+            : rule,
+        ),
+      );
+    } else {
+      setRules((current) => [
+        ...current,
+        {
+          id: Date.now(),
+          ...ruleData,
+        },
+      ]);
+    }
+
+    handleCloseDialog();
+  };
+
+  const handleDeleteRule = (ruleId) => {
+    setRules((current) => current.filter((rule) => rule.id !== ruleId));
+  };
+
+  const handleToggleRule = (ruleId) => {
+    setRules((current) =>
+      current.map((rule) =>
+        rule.id === ruleId
+          ? {
+              ...rule,
+              active: !rule.active,
+            }
+          : rule,
+      ),
+    );
+  };
+
   return (
     <Box>
       <PageHeader
@@ -29,12 +90,12 @@ const AutomationRules = () => {
             variant="contained"
             size="large"
             startIcon={<AddRounded />}
+            onClick={handleOpenCreate}
             sx={{
               borderRadius: 2.5,
               px: 2.5,
               fontWeight: 600,
               boxShadow: "none",
-
               "&:hover": {
                 boxShadow: "none",
               },
@@ -80,104 +141,72 @@ const AutomationRules = () => {
 
             <Divider />
 
-            <Box
-              sx={{
-                p: {
-                  xs: 2,
-                  sm: 2.5,
-                },
-                borderRadius: 2.5,
-                bgcolor: "action.hover",
-                border: "1px solid",
-                borderColor: "divider",
-              }}
-            >
-              <Stack
-                direction={{
-                  xs: "column",
-                  md: "row",
-                }}
-                spacing={2}
+            {rules.length > 0 ? (
+              <Stack spacing={1.5}>
+                {rules.map((rule) => (
+                  <AutomationRuleCard
+                    key={rule.id}
+                    rule={rule}
+                    onEdit={handleOpenEdit}
+                    onDelete={handleDeleteRule}
+                    onToggle={handleToggleRule}
+                  />
+                ))}
+              </Stack>
+            ) : (
+              <Box
                 sx={{
-                  alignItems: {
-                    xs: "stretch",
-                    md: "center",
-                  },
+                  py: 6,
+                  textAlign: "center",
+                  borderRadius: 2.5,
+                  bgcolor: "action.hover",
+                  border: "1px dashed",
+                  borderColor: "divider",
                 }}
               >
-                <FormControl fullWidth sx={{ minWidth: { md: 180 } }}>
-                  <InputLabel id="rule-condition-label">اگر</InputLabel>
-
-                  <Select
-                    labelId="rule-condition-label"
-                    defaultValue="keyword"
-                    label="اگر"
-                  >
-                    <MenuItem value="keyword">کلمه کلیدی</MenuItem>
-
-                    <MenuItem value="comment">کامنت</MenuItem>
-
-                    <MenuItem value="message">پیام</MenuItem>
-                  </Select>
-                </FormControl>
-
-                <Typography
+                <RuleRounded
                   sx={{
-                    textAlign: {
-                      xs: "right",
-                      md: "center",
-                    },
-                    fontWeight: 600,
+                    fontSize: 42,
                     color: "text.secondary",
-                  }}
-                >
-                  شامل
-                </Typography>
-
-                <FormControl fullWidth sx={{ minWidth: { md: 180 } }}>
-                  <InputLabel id="rule-value-label">مقدار</InputLabel>
-
-                  <Select
-                    labelId="rule-value-label"
-                    defaultValue="price"
-                    label="مقدار"
-                  >
-                    <MenuItem value="price">قیمت</MenuItem>
-
-                    <MenuItem value="buy">خرید</MenuItem>
-                  </Select>
-                </FormControl>
-
-                <Typography
-                  sx={{
-                    textAlign: {
-                      xs: "right",
-                      md: "center",
-                    },
-                    fontWeight: 600,
-                    color: "text.secondary",
-                  }}
-                >
-                  آنگاه
-                </Typography>
-
-                <Chip
-                  label="ارسال پاسخ خودکار"
-                  color="primary"
-                  sx={{
-                    alignSelf: {
-                      xs: "flex-start",
-                      md: "center",
-                    },
-                    borderRadius: 1.5,
-                    fontWeight: 600,
+                    mb: 1,
                   }}
                 />
-              </Stack>
-            </Box>
+
+                <Typography fontWeight={700}>
+                  هنوز قانونی ایجاد نشده است
+                </Typography>
+
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mt: 0.5 }}
+                >
+                  برای شروع، اولین قانون اتوماسیون خود را ایجاد کنید.
+                </Typography>
+
+                <Button
+                  variant="outlined"
+                  startIcon={<AddRounded />}
+                  onClick={handleOpenCreate}
+                  sx={{
+                    mt: 2,
+                    borderRadius: 2.5,
+                  }}
+                >
+                  ایجاد قانون
+                </Button>
+              </Box>
+            )}
           </Stack>
         </CardContent>
       </Card>
+
+      <AutomationRuleDialog
+        open={dialogOpen}
+        rule={editingRule}
+        onClose={handleCloseDialog}
+        onSave={handleSaveRule}
+      />
     </Box>
   );
 };

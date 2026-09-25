@@ -11,18 +11,11 @@ import AuthLayout from "../../layouts/auth/AuthLayout";
 import AuthHeader from "../../layouts/auth/AuthHeader";
 import AuthButton from "../../layouts/auth/AuthButton";
 
-import {
-  Box,
-  FormControl,
-  FormHelperText,
-  Grid,
-  InputAdornment,
-  InputLabel,
-  OutlinedInput,
-  Typography,
-} from "@mui/material";
+import MobileInput from "../../layouts/auth/MobileInput";
 
-import { LockReset, PhoneAndroid } from "@mui/icons-material";
+import { Box, Grid, Typography } from "@mui/material";
+
+import { LockReset } from "@mui/icons-material";
 
 const RecoveryPassword = () => {
   const { handleOpenSnackbar } = useSnackbarContext();
@@ -77,27 +70,6 @@ const RecoveryPassword = () => {
     setLoadingRecoveryButton(true);
   };
 
-  const inputSx = {
-    borderRadius: 3,
-
-    "& .MuiOutlinedInput-notchedOutline": {
-      borderColor: "divider",
-      transition: "all 0.2s ease",
-    },
-
-    "&:hover .MuiOutlinedInput-notchedOutline": {
-      borderColor: "primary.main",
-    },
-
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-      borderWidth: "2px",
-    },
-
-    "& .MuiInputBase-input": {
-      py: 1.7,
-    },
-  };
-
   return (
     <AuthLayout>
       {/* ========================================
@@ -130,61 +102,13 @@ const RecoveryPassword = () => {
           {/* PHONE NUMBER */}
 
           <Grid size={{ xs: 12 }}>
-            <FormControl
-              fullWidth
-              variant="outlined"
-              error={Boolean(usernameError)}
-              required
-            >
-              <InputLabel htmlFor="username">شماره تلفن</InputLabel>
-
-              <OutlinedInput
-                id="username"
-                type="tel"
-                label="شماره تلفن"
-                autoComplete="tel"
-                placeholder="9999999999"
-                onChange={handleUsernameChange}
-                sx={inputSx}
-                startAdornment={
-                  <InputAdornment position="end">
-                    <PhoneAndroid
-                      sx={{
-                        color: "text.secondary",
-                        fontSize: 21,
-                      }}
-                    />
-                  </InputAdornment>
-                }
-                endAdornment={
-                  <InputAdornment position="start">
-                    <Typography
-                      variant="body2"
-                      fontWeight={700}
-                      sx={{
-                        direction: "rtl",
-                        color: "primary.main",
-                        pl: 1,
-                      }}
-                    >
-                      +98
-                    </Typography>
-                  </InputAdornment>
-                }
-                inputProps={{
-                  maxLength: 10,
-                  inputMode: "numeric",
-                  style: {
-                    direction: "ltr",
-                    textAlign: "center",
-                  },
-                }}
-              />
-
-              {usernameError && (
-                <FormHelperText>{usernameError}</FormHelperText>
-              )}
-            </FormControl>
+            <MobileInput
+              id="username"
+              label="شماره تماس"
+              value={username}
+              error={usernameError}
+              onChange={handleUsernameChange}
+            />
           </Grid>
 
           {/* RECOVERY BUTTON */}
