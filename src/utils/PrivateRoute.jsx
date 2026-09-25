@@ -4,9 +4,13 @@ import { useContext } from "react";
 import AuthContext from "../context/AuthContext";
 
 const PrivateRoute = () => {
-  const { user, currentRole } = useContext(AuthContext);
-
+  const { user, currentRole, authLoading } = useContext(AuthContext);
   const location = useLocation();
+
+  // هنوز وضعیت احراز هویت مشخص نشده
+  if (authLoading) {
+    return null;
+  }
 
   if (!user) {
     return <Navigate to="/login" replace state={{ from: location }} />;

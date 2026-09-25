@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import AuthContext from "./AuthContext";
 
 import {
+  HomeOutlined,
   AddCircleOutlineOutlined,
   AutoAwesomeOutlined,
   AutoGraphOutlined,
@@ -45,11 +46,9 @@ export const MenuContextProvider = ({ children }) => {
   const [desktopMenu, setDesktopMenu] = useState([]);
   const [secondarySettingsItem, setSecondarySettingsItem] = useState(false);
 
-  /*
-   * ============================================================
-   * Navigation Menu Definition
-   * ============================================================
-   */
+  // ============================================================
+  // Navigation Menu Definition
+  // ============================================================
 
   const pages = [
     // ============================================================
@@ -768,20 +767,16 @@ export const MenuContextProvider = ({ children }) => {
     },
   ];
 
-  /*
-   * ============================================================
-   * Permission Keys
-   * ============================================================
-   */
+  // ============================================================
+  // Permission Keys
+  // ============================================================
 
   const permissionKeys =
     currentRole?.permissions?.map((permission) => permission.key) || [];
 
-  /*
-   * ============================================================
-   * Authentication
-   * ============================================================
-   */
+  // ============================================================
+  // Authentication
+  // ============================================================
 
   const hasAuthAccess = (item) => {
     switch (item.auth) {
@@ -797,11 +792,9 @@ export const MenuContextProvider = ({ children }) => {
     }
   };
 
-  /*
-   * ============================================================
-   * Permission
-   * ============================================================
-   */
+  // ============================================================
+  // Permission
+  // ============================================================
 
   const hasPermission = (item) => {
     if (!item.permission) {
@@ -811,11 +804,9 @@ export const MenuContextProvider = ({ children }) => {
     return permissionKeys.includes(item.permission);
   };
 
-  /*
-   * ============================================================
-   * Filter Menu
-   * ============================================================
-   */
+  // ============================================================
+  // Filter Menu
+  // ============================================================
 
   const filterPages = (items = [], mobile = false) => {
     return items
@@ -831,6 +822,9 @@ export const MenuContextProvider = ({ children }) => {
         const authAccess = hasAuthAccess(item);
         const permissionAccess = hasPermission(item);
 
+        /*
+         * Group
+         */
         if (item.type === "group") {
           if (authAccess && permissionAccess && filteredChildren.length > 0) {
             return {
@@ -842,6 +836,9 @@ export const MenuContextProvider = ({ children }) => {
           return null;
         }
 
+        /*
+         * Page
+         */
         if (authAccess && permissionAccess) {
           return {
             ...item,
@@ -854,26 +851,66 @@ export const MenuContextProvider = ({ children }) => {
       .filter(Boolean);
   };
 
+  // ============================================================
+  // Build Help Menu
+  // ============================================================
   /*
-   * ============================================================
-   * Build Desktop Menu
-   * ============================================================
+   * Logged in:
    *
-   * Desktop:
+   *   راهنما
+   *      ├── پرسش‌های متداول
+   *      ├── آموزش
+   *      ├── تماس با پشتیبانی
+   *      └── قوانین و مقررات
    *
    * Guest:
-   *   خانه | راهنما
    *
-   * Logged in:
-   *   داشبورد | سایر منوها | راهنما
-   *
-   * Help در Desktop همیشه Page است
-   * و زیرمنوی آن نمایش داده نمی‌شود.
+   *   پرسش‌های متداول
+   *   آموزش
+   *   تماس با پشتیبانی
+   *   قوانین و مقررات
    */
+
+  const buildHelpMenu = (items = []) => {
+    const result = [];
+
+    items.forEach((item) => {
+      if (item.id === "help") {
+        if (user) {
+          /*
+           * کاربر لاگین‌شده:
+           * خود Help به همراه children
+           */
+          result.push(item);
+        } else {
+          /*
+           * مهمان:
+           * children به‌صورت آیتم‌های مستقل
+           */
+          if (item.children?.length) {
+            result.push(...item.children);
+          }
+        }
+
+        return;
+      }
+
+      result.push(item);
+    });
+
+    return result;
+  };
+
+  // ============================================================
+  // Build Desktop Menu
+  // ============================================================
 
   const buildDesktopMenu = (items = []) => {
     const result = [];
 
+    /*
+     * Dashboard / Home
+     */
     if (user) {
       result.push({
         id: "dashboard",
@@ -892,7 +929,7 @@ export const MenuContextProvider = ({ children }) => {
         type: "page",
         title: "خانه",
         path: "/",
-        icon: null,
+        icon: <HomeOutlined fontSize="small" />,
         badge: "",
         auth: "guest",
         permission: null,
@@ -900,37 +937,71 @@ export const MenuContextProvider = ({ children }) => {
       });
     }
 
-    items.forEach((item) => {
-      if (item.id === "dashboard") return;
+    /*
+     * سایر آیتم‌ها
+     */
+    return [
+      ...result,
+      ...buildHelpMenu(items.filter((item) => item.id !== "dashboard")),
+    ];
+  };
 
-      // راهنما
-      if (item.id === "help") {
-        if (user) {
-          // بعد از لاگین: خود «راهنما» با زیرمنو نمایش داده شود
-          result.push(item);
-        } else {
-          // قبل از لاگین: فقط زیرمنوهای راهنما مستقیم نمایش داده شوند
-          if (item.children?.length) {
-            result.push(...item.children);
-          }
-        }
+  // ============================================================
+  // Build Mobile Menu
+  // ============================================================
 
-        return;
+  const buildMobileMenu = (items = []) => {
+    const result = [];
+
+    /*
+     * Dashboard / Home
+     */
+    if (user) {
+      const dashboard = items.find((item) => item.id === "dashboard");
+
+      if (dashboard) {
+        result.push(dashboard);
       }
+    } else {
+      result.push({
+        id: "home",
+        type: "page",
+        title: "خانه",
+        path: "/",
+        icon: <HomeOutlined fontSize="small" />,
+        badge: "",
+        auth: "guest",
+        permission: null,
+        children: [],
+      });
+    }
 
-      result.push(item);
-    });
+    /*
+     * سایر آیتم‌ها
+     *
+     * کاربر مهمان:
+     * آیتم‌های Help مستقل نمایش داده می‌شوند.
+     *
+     * کاربر لاگین‌شده:
+     * Help به‌صورت گروه باقی می‌ماند.
+     */
+    result.push(
+      ...buildHelpMenu(
+        items.filter((item) => item.id !== "dashboard" && item.id !== "home"),
+      ),
+    );
 
     return result;
   };
 
-  /*
-   * ============================================================
-   * Update Menus
-   * ============================================================
-   */
+  // ============================================================
+  // Update Menus
+  // ============================================================
 
   useEffect(() => {
+    /*
+     * ابتدا احراز هویت و permissionها اعمال می‌شوند.
+     */
     const filteredPages = filterPages(pages, false);
     const filteredMobilePages = filterPages(pages, true);
 
@@ -939,12 +1010,20 @@ export const MenuContextProvider = ({ children }) => {
      */
     const filteredDesktopPages = buildDesktopMenu(filteredPages);
 
+    /*
+     * Mobile
+     */
+    const filteredMobileMenu = buildMobileMenu(filteredMobilePages);
+
+    /*
+     * Store menus
+     */
     setDisplayMenu(filteredPages);
-    setMobileMenu(filteredMobilePages);
+    setMobileMenu(filteredMobileMenu);
     setDesktopMenu(filteredDesktopPages);
 
     /*
-     * settings.read فقط برای secondary settings item
+     * Settings permission
      */
     const hasSettingsPermission =
       !!user && permissionKeys.includes("settings.read");
@@ -954,11 +1033,9 @@ export const MenuContextProvider = ({ children }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, currentRole]);
 
-  /*
-   * ============================================================
-   * Context
-   * ============================================================
-   */
+  // ============================================================
+  // Context
+  // ============================================================
 
   return (
     <MenuContext.Provider
