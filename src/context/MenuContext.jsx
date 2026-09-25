@@ -757,7 +757,7 @@ export const MenuContextProvider = ({ children }) => {
           id: "privacy",
           type: "page",
           title: "قوانین و مقررات",
-          path: "/privacy",
+          path: "/help/privacy",
           icon: <GavelOutlined fontSize="small" />,
           badge: "",
           auth: "any",

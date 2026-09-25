@@ -332,7 +332,7 @@ const AppRoutes = () => {
 
       <Route path="/help/contact" element={<Contact />} />
 
-      <Route path="/privacy" element={<Privacy />} />
+      <Route path="help/privacy" element={<Privacy />} />
 
       <Route path="/errors/:code" element={<ErrorIndex />} />
 
