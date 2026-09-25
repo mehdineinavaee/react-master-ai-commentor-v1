@@ -13,7 +13,7 @@ import { ExpandMore } from "@mui/icons-material";
 
 const Faqs = () => {
   const [expanded, setExpanded] = useState(false);
-  const { getAllFaqs, faqs } = useContext(FaqsContext);
+  const { getFaqs, faqs } = useContext(FaqsContext);
   const isMounted = useRef(false);
 
   const handleChange = (panel) => (event, isExpanded) => {
@@ -22,7 +22,7 @@ const Faqs = () => {
 
   useEffect(() => {
     if (!isMounted.current) {
-      getAllFaqs();
+      getFaqs();
       isMounted.current = true;
     }
     // eslint-disable-next-line

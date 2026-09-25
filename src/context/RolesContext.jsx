@@ -11,13 +11,13 @@ export const RolesContextProvider = ({ children }) => {
   const { getMethod, postMethodByPageId } = useServices();
   const { user, userRoles, currentRole } = useContext(AuthContext);
 
-  const [allRoles, setAllRoles] = useState({
+  const [roles, setRoles] = useState({
     loading: false,
-    allRoles: [],
+    roles: [],
     status: 0,
   });
 
-  const [roles, setRoles] = useState({
+  const [rolesPaginated, setRolesPaginated] = useState({
     loading: false,
     roles: [],
     status: 0,
@@ -34,31 +34,31 @@ export const RolesContextProvider = ({ children }) => {
   const [selectedRow, setSelectedRow] = useState("");
   const [selectedRole, setSelectedRole] = useState(currentRole?.id || "");
 
-  async function getAllRoles() {
-    setAllRoles((prev) => ({ ...prev, loading: true }));
+  async function getRoles() {
+    setRoles((prev) => ({ ...prev, loading: true }));
 
     try {
       const response = await getMethod("/roles");
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setAllRoles((prev) => ({ ...prev, status }));
+      setRoles((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setAllRoles((prev) => ({
+        setRoles((prev) => ({
           ...prev,
-          allRoles: data,
+          roles: data,
           status: response?.status,
         }));
       }
     } catch (ex) {
       console.error(ex);
     } finally {
-      setAllRoles((prev) => ({ ...prev, loading: false }));
+      setRoles((prev) => ({ ...prev, loading: false }));
     }
   }
 
-  async function getRoles() {
-    setRoles((prev) => ({ ...prev, loading: true }));
+  async function getRolesPaginated() {
+    setRolesPaginated((prev) => ({ ...prev, loading: true }));
 
     try {
       const obj = {
@@ -69,10 +69,10 @@ export const RolesContextProvider = ({ children }) => {
       const response = await postMethodByPageId("/roles/list", obj);
       const data = await response?.data;
       const status = response?.status ?? 0; // اگر response undefined بود، 0 ذخیره می‌شود
-      setRoles((prev) => ({ ...prev, status }));
+      setRolesPaginated((prev) => ({ ...prev, status }));
 
       if (status >= 200 && status <= 206) {
-        setRoles((prev) => ({
+        setRolesPaginated((prev) => ({
           ...prev,
           roles: data.data,
           pagination: {
@@ -87,7 +87,7 @@ export const RolesContextProvider = ({ children }) => {
     } catch (ex) {
       console.error(ex);
     } finally {
-      setRoles((prev) => ({ ...prev, loading: false }));
+      setRolesPaginated((prev) => ({ ...prev, loading: false }));
     }
   }
 
@@ -107,16 +107,16 @@ export const RolesContextProvider = ({ children }) => {
   };
 
   const contextData = {
-    allRoles,
-    setAllRoles,
     roles,
     setRoles,
+    rolesPaginated,
+    setRolesPaginated,
     selectedRow,
     setSelectedRow,
     selectedRole,
     setSelectedRole,
-    getAllRoles,
     getRoles,
+    getRolesPaginated,
     setActiveRole,
     getActiveRole,
   };

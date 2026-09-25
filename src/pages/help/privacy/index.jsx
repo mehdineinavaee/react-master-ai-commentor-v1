@@ -14,7 +14,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 const Privacy = () => {
   const isMounted = useRef(false);
   const [expanded, setExpanded] = useState(false);
-  const { getAllPrivacies, privacies } = useContext(PrivacyContext);
+  const { getPrivacies, privacies } = useContext(PrivacyContext);
 
   const handleChange = (panel) => (event, isExpanded) => {
     setExpanded(isExpanded ? panel : false);
@@ -22,7 +22,7 @@ const Privacy = () => {
 
   useEffect(() => {
     if (!isMounted.current) {
-      getAllPrivacies();
+      getPrivacies();
       isMounted.current = true;
     }
     // eslint-disable-next-line

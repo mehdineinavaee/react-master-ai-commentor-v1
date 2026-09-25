@@ -25,7 +25,7 @@ export const FaqsContextProvider = ({ children }) => {
 
   const [selectedRow, setSelectedRow] = useState("");
 
-  async function getAllFaqs() {
+  async function getFaqs() {
     setFaqs((prev) => ({ ...prev, loading: true }));
 
     try {
@@ -47,7 +47,7 @@ export const FaqsContextProvider = ({ children }) => {
     }
   }
 
-  async function getFaqs() {
+  async function getFaqsPaginated() {
     setFaqs((prev) => ({ ...prev, loading: true }));
 
     try {
@@ -86,8 +86,8 @@ export const FaqsContextProvider = ({ children }) => {
     setFaqs,
     selectedRow,
     setSelectedRow,
-    getAllFaqs,
     getFaqs,
+    getFaqsPaginated,
   };
 
   return (

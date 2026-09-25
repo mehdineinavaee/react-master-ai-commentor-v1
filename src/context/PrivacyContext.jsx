@@ -23,7 +23,7 @@ export const PrivacyContextProvider = ({ children }) => {
     },
   });
 
-  async function getAllPrivacies() {
+  async function getPrivacies() {
     setPrivacies((prev) => ({ ...prev, loading: true }));
 
     try {
@@ -42,7 +42,7 @@ export const PrivacyContextProvider = ({ children }) => {
     }
   }
 
-  async function getPrivacy() {
+  async function getPrivaciesPaginated() {
     setPrivacies((prev) => ({ ...prev, loading: true }));
 
     try {
@@ -79,8 +79,8 @@ export const PrivacyContextProvider = ({ children }) => {
   const contextData = {
     privacies,
     setPrivacies,
-    getAllPrivacies,
-    getPrivacy,
+    getPrivacies,
+    getPrivaciesPaginated,
   };
 
   return (
