@@ -156,16 +156,16 @@ export default function OptionsMenu() {
             await logout();
           }}
         >
+          <ListItemIcon>
+            <LogoutRoundedIcon fontSize="small" />
+          </ListItemIcon>
+
           <ListItemText
             primary="خروج"
             sx={{
               my: 0,
             }}
           />
-
-          <ListItemIcon>
-            <LogoutRoundedIcon fontSize="small" />
-          </ListItemIcon>
         </MenuItem>
       </Menu>
     </React.Fragment>

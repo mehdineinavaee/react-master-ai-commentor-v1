@@ -1,484 +1,163 @@
-import React from "react";
-import { Box, Menu, MenuItem, ListItemIcon, Typography } from "@mui/material";
+import * as React from "react";
 
-import {
-  KeyboardArrowDownOutlined,
-  KeyboardArrowUpOutlined,
-  KeyboardArrowLeftOutlined,
-} from "@mui/icons-material";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 
+import AuthContext from "../../context/AuthContext";
 import MenuContext from "../../context/MenuContext";
 
-export default function DesktopMenu({ navigate }) {
-  /*
-   * ============================================================
-   * Get Desktop Menu
-   * ============================================================
-   */
+import {
+  Menubar,
+  MenuRoot,
+  MenuTrigger,
+  MenuPortal,
+  MenuPositioner,
+  MenuPopup,
+  MenuItem,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
+} from "../components/Menubar";
 
-  const { desktopPages } = React.useContext(MenuContext);
+function RecursiveMenuItem({ item, navigate }) {
+  const hasChildren =
+    Array.isArray(item.children) && item.children.length > 0;
 
-  const items = desktopPages || [];
-
-  /*
-   * ============================================================
-   * Main Menu State
-   * ============================================================
-   */
-
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [activeMenu, setActiveMenu] = React.useState(null);
-
-  /*
-   * ============================================================
-   * Nested Menu State
-   * ============================================================
-   */
-
-  const [nestedMenus, setNestedMenus] = React.useState({});
-
-  /*
-   * ============================================================
-   * Open Main Menu
-   * ============================================================
-   */
-
-  const handleOpen = (event, item) => {
-    setAnchorEl(event.currentTarget);
-    setActiveMenu(item.id);
-    setNestedMenus({});
-  };
-
-  /*
-   * ============================================================
-   * Close Everything
-   * ============================================================
-   */
-
-  const handleClose = () => {
-    setAnchorEl(null);
-    setActiveMenu(null);
-    setNestedMenus({});
-  };
-
-  /*
-   * ============================================================
-   * Navigation
-   * ============================================================
-   */
-
-  const handleNavigate = (path) => {
-    if (!path) return;
-
-    handleClose();
-
-    navigate(path);
-  };
-
-  /*
-   * ============================================================
-   * Open Nested Menu
-   * ============================================================
-   */
-
-  const handleNestedOpen = (event, item) => {
-    event.stopPropagation();
-
-    const element = event.currentTarget;
-
-    setNestedMenus((prev) => ({
-      ...prev,
-      [item.id]: element,
-    }));
-  };
-
-  /*
-   * ============================================================
-   * Close Nested Menu
-   * ============================================================
-   */
-
-  const handleNestedClose = (itemId) => {
-    setNestedMenus((prev) => {
-      const next = { ...prev };
-
-      delete next[itemId];
-
-      return next;
-    });
-  };
-
-  /*
-   * ============================================================
-   * Toggle Nested Menu
-   * ============================================================
-   */
-
-  const handleNestedToggle = (event, item) => {
-    event.stopPropagation();
-
-    const currentAnchor = nestedMenus[item.id];
-
-    if (currentAnchor) {
-      handleNestedClose(item.id);
-      return;
-    }
-
-    handleNestedOpen(event, item);
-  };
-
-  /*
-   * ============================================================
-   * Render Children
-   * ============================================================
-   */
-
-  const renderChildren = (children = []) => {
-    return children.map((child) => {
-      const hasChildren = child.children?.length > 0;
-
-      /*
-       * ========================================================
-       * Nested Group
-       * ========================================================
-       */
-
-      if (hasChildren) {
-        const nestedAnchor = nestedMenus[child.id];
-        const nestedOpen = Boolean(nestedAnchor);
-
-        return (
-          <React.Fragment key={child.id}>
-            <MenuItem
-              onClick={(event) => handleNestedToggle(event, child)}
-              sx={{
-                direction: "ltr",
-
-                minWidth: 220,
-
-                display: "flex",
-                alignItems: "center",
-
-                gap: 1,
-
-                fontFamily: "shabnam, sans-serif",
-                fontSize: "0.875rem",
-
-                whiteSpace: "nowrap",
-              }}
-            >
-              {child.icon && (
-                <ListItemIcon
-                  sx={{
-                    minWidth: 32,
-                    color: "inherit",
-
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {child.icon}
-                </ListItemIcon>
-              )}
-
-              <Box
-                component="span"
-                sx={{
-                  flex: 1,
-
-                  direction: "rtl",
-
-                  textAlign: "left",
-
-                  fontFamily: "shabnam, sans-serif",
-                }}
-              >
-                {child.title}
-              </Box>
-
-              <KeyboardArrowLeftOutlined
-                sx={{
-                  fontSize: 18,
-                  color: nestedOpen ? "primary.main" : "text.secondary",
-                }}
-              />
-            </MenuItem>
-
-            <Menu
-              anchorEl={nestedAnchor}
-              open={nestedOpen}
-              onClose={() => handleNestedClose(child.id)}
-              disableAutoFocusItem
-              anchorOrigin={{
-                vertical: "top",
-                horizontal: "left",
-              }}
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "right",
-              }}
-              slotProps={{
-                paper: {
-                  sx: {
-                    direction: "ltr",
-                    minWidth: 220,
-                    borderRadius: 2,
-
-                    mr: -1.3,
-                  },
-                },
-              }}
-            >
-              {renderChildren(child.children)}
-            </Menu>
-          </React.Fragment>
-        );
-      }
-
-      /*
-       * ========================================================
-       * Normal Page
-       * ========================================================
-       */
-
-      return (
-        <MenuItem
-          key={child.id}
-          onClick={() => handleNavigate(child.path)}
-          sx={{
-            direction: "ltr",
-
-            minWidth: 220,
-
-            display: "flex",
-            alignItems: "center",
-
-            gap: 1,
-
-            whiteSpace: "nowrap",
-          }}
-        >
-          {child.icon && (
-            <ListItemIcon
-              sx={{
-                minWidth: 32,
-                color: "inherit",
-
-                display: "flex",
-                justifyContent: "center",
-              }}
-            >
-              {child.icon}
-            </ListItemIcon>
-          )}
-
-          <Box
-            component="span"
-            sx={{
-              direction: "rtl",
-
-              textAlign: "left",
-
-              width: "100%",
-
-              fontFamily: "shabnam, sans-serif",
-              fontSize: "0.875rem",
-            }}
-          >
-            {child.title}
-          </Box>
-        </MenuItem>
-      );
-    });
-  };
-
-  /*
-   * ============================================================
-   * Main Desktop Menu
-   * ============================================================
-   */
+  if (!hasChildren) {
+    return (
+      <MenuItem
+        icon={item.icon}
+        onClick={() => {
+          if (item.path) navigate(item.path);
+        }}
+      >
+        {item.title}
+      </MenuItem>
+    );
+  }
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
+    <MenuSubmenuRoot openOnHover>
+      <MenuSubmenuTrigger icon={item.icon}>
+        {item.title}
+      </MenuSubmenuTrigger>
 
-        gap: 0.5,
+      <MenuPortal>
+        <MenuPositioner side="left" sideOffset={4} align="start">
+          <MenuPopup sx={{ minWidth: 220 }}>
+            {item.children.map((child, index) => (
+              <RecursiveMenuItem
+                key={`${child.id ?? child.title}-${index}`}
+                item={child}
+                navigate={navigate}
+              />
+            ))}
+          </MenuPopup>
+        </MenuPositioner>
+      </MenuPortal>
+    </MenuSubmenuRoot>
+  );
+}
 
-        minWidth: 0,
-        overflow: "hidden",
-      }}
-    >
-      {items.map((item) => {
-        const hasChildren = item.children?.length > 0;
-        const isActive = activeMenu === item.id;
+function getDesktopItems(items, isAuthenticated) {
+  if (isAuthenticated) return items;
 
-        /*
-         * ========================================================
-         * Simple Page
-         * ========================================================
-         *
-         * شامل:
-         *
-         * خانه
-         * داشبورد
-         * راهنما
-         *
-         * بدون dropdown
-         */
+  return items.flatMap((item) => {
+    const isHelpGroup =
+      item.id === "help" ||
+      item.id === "site-information" ||
+      ["help", "راهنما", "اطلاعات سایت"].includes(
+        item.title?.trim().toLowerCase()
+      );
+
+    if (isHelpGroup && item.children?.length) {
+      return item.children;
+    }
+
+    return [item];
+  });
+}
+
+export default function DesktopMenu({ navigate }) {
+  const { pages = [] } = React.useContext(MenuContext);
+  const { user } = React.useContext(AuthContext);
+
+  const isAuthenticated = Boolean(user);
+
+  const items = React.useMemo(
+    () => getDesktopItems(pages, isAuthenticated),
+    [pages, isAuthenticated]
+  );
+
+  const handleNavigate = React.useCallback(
+    (path) => {
+      if (path) navigate(path);
+    },
+    [navigate]
+  );
+
+  if (!items.length) return null;
+
+  return (
+    <Menubar>
+      {items.map((item, index) => {
+        const hasChildren =
+          Array.isArray(item.children) && item.children.length > 0;
+
+        const key = `${item.id ?? item.title}-${index}`;
 
         if (!hasChildren) {
           return (
-            <Typography
-              key={item.id}
-              component="span"
-              onClick={() => handleNavigate(item.path)}
-              sx={(theme) => ({
-                cursor: "pointer",
-
-                px: 1.5,
-                py: 1,
-
-                borderRadius: 2,
-
-                fontSize: "0.9rem",
-                fontWeight: 500,
-
-                color: "text.primary",
-
-                whiteSpace: "nowrap",
-
-                flexShrink: 0,
-
-                transition: "all 0.2s ease",
-
-                "&:hover": {
-                  color: "primary.main",
-
-                  backgroundColor: theme.interaction.hover,
-                },
-
-                "&:focus-visible": {
-                  outline: "2px solid",
-
-                  outlineColor: "secondary.main",
-
-                  outlineOffset: "2px",
-                },
-              })}
-            >
-              {item.title}
-            </Typography>
+            <MenuRoot key={key}>
+              <MenuTrigger onClick={() => handleNavigate(item.path)}>
+                {item.title}
+              </MenuTrigger>
+            </MenuRoot>
           );
         }
 
-        /*
-         * ========================================================
-         * Main Group
-         * ========================================================
-         */
-
         return (
-          <React.Fragment key={item.id}>
-            <Box
-              component="button"
-              type="button"
-              onClick={(event) => handleOpen(event, item)}
-              sx={(theme) => ({
-                display: "flex",
-
-                alignItems: "center",
-
-                gap: 0.3,
-
-                border: "none",
-
-                background: "transparent",
-
-                fontFamily: "shabnam, sans-serif",
-
-                fontSize: "0.9rem",
-
-                fontWeight: 500,
-
-                color: "text.primary",
-
-                cursor: "pointer",
-
-                px: 1.5,
-                py: 1,
-
-                borderRadius: 2,
-
-                whiteSpace: "nowrap",
-
-                flexShrink: 0,
-
-                transition: "all 0.2s ease",
-
-                "&:hover": {
-                  color: "primary.main",
-
-                  backgroundColor: theme.interaction.hover,
-                },
-
-                "&:focus-visible": {
-                  outline: "2px solid",
-
-                  outlineColor: "secondary.main",
-
-                  outlineOffset: "2px",
-                },
-              })}
-            >
+          <MenuRoot key={key} openOnHover>
+            <MenuTrigger>
               {item.title}
-
-              {isActive ? (
-                <KeyboardArrowUpOutlined
-                  sx={{
-                    fontSize: 19,
-                  }}
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  marginRight: 2,
+                }}
+              >
+                <KeyboardArrowDownOutlinedIcon
+                  className="menu-arrow-closed"
+                  sx={{ fontSize: 19 }}
                 />
-              ) : (
-                <KeyboardArrowDownOutlined
-                  sx={{
-                    fontSize: 19,
-                  }}
+                <KeyboardArrowUpOutlinedIcon
+                  className="menu-arrow-open"
+                  sx={{ fontSize: 19 }}
                 />
-              )}
-            </Box>
+              </span>
+            </MenuTrigger>
 
-            <Menu
-              anchorEl={anchorEl}
-              open={isActive}
-              onClose={handleClose}
-              disableAutoFocusItem
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "right",
-              }}
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "right",
-              }}
-              slotProps={{
-                paper: {
-                  sx: {
-                    direction: "ltr",
-
-                    minWidth: 220,
-
-                    borderRadius: 2,
-                  },
-                },
-              }}
-            >
-              {renderChildren(item.children)}
-            </Menu>
-          </React.Fragment>
+            <MenuPortal>
+              <MenuPositioner
+                side="bottom"
+                sideOffset={4}
+                align="start"
+                alignOffset={-2}
+              >
+                <MenuPopup>
+                  {item.children.map((child, childIndex) => (
+                    <RecursiveMenuItem
+                      key={`${child.id ?? child.title}-${childIndex}`}
+                      item={child}
+                      navigate={handleNavigate}
+                    />
+                  ))}
+                </MenuPopup>
+              </MenuPositioner>
+            </MenuPortal>
+          </MenuRoot>
         );
       })}
-    </Box>
+    </Menubar>
   );
 }
