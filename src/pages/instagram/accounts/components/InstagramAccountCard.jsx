@@ -12,7 +12,20 @@ import {
 import { Instagram, MoreVertRounded } from "@mui/icons-material";
 
 const InstagramAccountCard = ({ account, onMenuOpen }) => {
-  const isActive = account.status === "فعال";
+  const isConnected = account.status === "connected";
+
+  const displayName =
+    account.display_name || account.username || "Instagram Account";
+
+  const username = account.username
+    ? `@${account.username.replace(/^@/, "")}`
+    : "";
+
+  const statusLabel = isConnected
+    ? "متصل"
+    : account.status === "disconnected"
+      ? "قطع شده"
+      : account.status;
 
   return (
     <Card
@@ -40,6 +53,8 @@ const InstagramAccountCard = ({ account, onMenuOpen }) => {
           }}
         >
           <Avatar
+            src={account.profile_picture || undefined}
+            alt={displayName}
             sx={{
               width: 56,
               height: 56,
@@ -52,7 +67,7 @@ const InstagramAccountCard = ({ account, onMenuOpen }) => {
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography variant="subtitle1" fontWeight={700} noWrap>
-              {account.name}
+              {displayName}
             </Typography>
 
             <Typography
@@ -64,7 +79,7 @@ const InstagramAccountCard = ({ account, onMenuOpen }) => {
                 textAlign: "left",
               }}
             >
-              {account.username}
+              {username}
             </Typography>
           </Box>
 
@@ -95,10 +110,10 @@ const InstagramAccountCard = ({ account, onMenuOpen }) => {
           </Typography>
 
           <Chip
-            label={account.status}
+            label={statusLabel}
             size="small"
-            color={isActive ? "success" : "default"}
-            variant={isActive ? "filled" : "outlined"}
+            color={isConnected ? "success" : "default"}
+            variant={isConnected ? "filled" : "outlined"}
             sx={{
               fontWeight: 600,
               borderRadius: 1.5,

@@ -3,6 +3,8 @@ import { PermissionsContextProvider } from "./PermissionsContext";
 import { ProgressBarContextProvider } from "./ProgressBarContext";
 import { SnackbarContextProvider } from "./SnackbarContext";
 import { SettingsContextProvider } from "./SettingsContext";
+import { AutomationsContextProvider } from "./AutomationsContext";
+import { CommentsContextProvider } from "./CommentsContext";
 
 const AppProviders = ({ children }) => {
   return (
@@ -10,7 +12,13 @@ const AppProviders = ({ children }) => {
       <SnackbarContextProvider>
         <AuthContextProvider>
           <PermissionsContextProvider>
-            <SettingsContextProvider>{children}</SettingsContextProvider>
+            <SettingsContextProvider>
+              <AutomationsContextProvider>
+                <CommentsContextProvider>
+                  {children}
+                </CommentsContextProvider>
+              </AutomationsContextProvider>
+            </SettingsContextProvider>
           </PermissionsContextProvider>
         </AuthContextProvider>
       </SnackbarContextProvider>

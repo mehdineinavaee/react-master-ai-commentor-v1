@@ -14,6 +14,7 @@ import { ArrowBackRounded, LinkRounded } from "@mui/icons-material";
 const AccountForm = ({
   username,
   description,
+  loading,
   onUsernameChange,
   onDescriptionChange,
   onConnect,
@@ -36,7 +37,6 @@ const AccountForm = ({
         }}
       >
         <Stack spacing={3}>
-          {/* Form Header */}
           <Box>
             <Box
               sx={{
@@ -73,13 +73,13 @@ const AccountForm = ({
 
           <Divider />
 
-          {/* Username */}
           <TextField
             label="نام کاربری اینستاگرام"
             placeholder="@username"
             fullWidth
             required
             value={username}
+            disabled={loading}
             onChange={(event) => onUsernameChange(event.target.value)}
             slotProps={{
               htmlInput: {
@@ -88,7 +88,6 @@ const AccountForm = ({
             }}
           />
 
-          {/* Description */}
           <TextField
             label="توضیحات"
             placeholder="توضیح کوتاهی درباره این اکانت..."
@@ -96,10 +95,10 @@ const AccountForm = ({
             minRows={4}
             fullWidth
             value={description}
+            disabled={loading}
             onChange={(event) => onDescriptionChange(event.target.value)}
           />
 
-          {/* Actions */}
           <Box
             sx={{
               display: "flex",
@@ -113,6 +112,7 @@ const AccountForm = ({
               size="large"
               startIcon={<LinkRounded />}
               onClick={onConnect}
+              disabled={loading || !username.trim()}
               sx={{
                 borderRadius: 2.5,
                 px: 2.5,
@@ -123,7 +123,7 @@ const AccountForm = ({
                 },
               }}
             >
-              اتصال اکانت
+              {loading ? "در حال اتصال..." : "اتصال اکانت"}
             </Button>
 
             <Button
@@ -131,6 +131,7 @@ const AccountForm = ({
               size="large"
               startIcon={<ArrowBackRounded />}
               onClick={onCancel}
+              disabled={loading}
               sx={{
                 borderRadius: 2.5,
                 px: 2.5,

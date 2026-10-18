@@ -5,25 +5,29 @@ import {
     ScheduleRounded,
 } from "@mui/icons-material";
 
-export const messageStats = [
-    {
-        title: "کل پیام‌ها",
-        value: "8,421",
-        icon: MessageRounded,
-    },
-    {
-        title: "پیام‌های امروز",
-        value: "328",
-        icon: SendRounded,
-    },
-    {
-        title: "گفتگوهای فعال",
-        value: "84",
-        icon: ForumRounded,
-    },
-    {
-        title: "در انتظار پاسخ",
-        value: "21",
-        icon: ScheduleRounded,
-    },
-];
+export const createMessageStats = (stats) => {
+    const data = stats ?? {};
+
+    return [
+        {
+            title: "کل پیام‌ها",
+            value: data.total_messages ?? 0,
+            icon: MessageRounded,
+        },
+        {
+            title: "پیام‌های امروز",
+            value: data.today_messages ?? 0,
+            icon: SendRounded,
+        },
+        {
+            title: "گفتگوهای فعال",
+            value: data.active_conversations ?? 0,
+            icon: ForumRounded,
+        },
+        {
+            title: "در انتظار پاسخ",
+            value: data.pending_replies ?? 0,
+            icon: ScheduleRounded,
+        },
+    ];
+};

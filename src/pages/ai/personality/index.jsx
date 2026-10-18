@@ -1,56 +1,139 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Alert, Box, Snackbar } from "@mui/material";
 import { PsychologyRounded } from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
+import useServices from "../../../utils/useServices";
+
 import AIPersonalityForm from "./components/AIPersonalityForm";
 import AIPersonalityPreview from "./components/AIPersonalityPreview";
-import { defaultPersonality, STORAGE_KEY } from "./data/aiPersonalityData";
+
+import { defaultPersonality } from "./data/aiPersonalityData";
 
 const AIPersonality = () => {
+  const { getMethod, putMethod } = useServices();
+
   const [personality, setPersonality] = useState(defaultPersonality);
+
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  const [error, setError] = useState("");
+
   const [saved, setSaved] = useState(false);
 
-  useEffect(() => {
-    try {
-      const storedPersonality = localStorage.getItem(STORAGE_KEY);
+  // ==================================================
+  // GET PERSONALITY
+  // ==================================================
 
-      if (storedPersonality) {
-        const parsedPersonality = JSON.parse(storedPersonality);
+  const loadPersonality = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await getMethod("/ai/personality");
+
+      const data = response?.data;
+
+      if (response?.status >= 200 && response?.status <= 206) {
+        const savedPersonality = data?.data ?? data;
 
         setPersonality({
-          ...defaultPersonality,
-          ...parsedPersonality,
-        });
-      }
-    } catch (error) {
-      console.error("خطا در خواندن شخصیت AI:", error);
-    }
-  }, []);
+          tone: savedPersonality?.tone ?? defaultPersonality.tone,
 
-  const handleChange = (key, value) => {
+          instructions:
+            savedPersonality?.instructions ?? defaultPersonality.instructions,
+
+          tags: savedPersonality?.tags ?? defaultPersonality.tags ?? [],
+        });
+
+        return;
+      }
+
+      setError("دریافت شخصیت AI انجام نشد.");
+    } catch (err) {
+      console.error("Error loading AI personality:", err);
+
+      setError(
+        err?.response?.data?.message || "دریافت شخصیت AI با خطا مواجه شد.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [getMethod]);
+
+  useEffect(() => {
+    loadPersonality();
+  }, [loadPersonality]);
+
+  // ==================================================
+  // CHANGE
+  // ==================================================
+
+  const handleChange = useCallback((key, value) => {
     setPersonality((prev) => ({
       ...prev,
       [key]: value,
     }));
 
     setSaved(false);
-  };
+  }, []);
 
-  const handleSave = () => {
-    setSaving(true);
+  // ==================================================
+  // SAVE
+  // ==================================================
 
+  const handleSave = useCallback(async () => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(personality));
-      setSaved(true);
-    } catch (error) {
-      console.error("خطا در ذخیره شخصیت AI:", error);
+      setSaving(true);
+      setError("");
+      setSaved(false);
+
+      const response = await putMethod("/ai/personality", {
+        tone: personality.tone,
+        instructions: personality.instructions,
+        tags: personality.tags ?? [],
+      });
+
+      const data = response?.data;
+
+      if (response?.status >= 200 && response?.status <= 206) {
+        const savedPersonality = data?.data ?? data;
+
+        setPersonality({
+          tone: savedPersonality?.tone ?? personality.tone,
+
+          instructions:
+            savedPersonality?.instructions ?? personality.instructions,
+
+          tags: savedPersonality?.tags ?? personality.tags ?? [],
+        });
+
+        setSaved(true);
+
+        return true;
+      }
+
+      setError("ذخیره شخصیت AI انجام نشد.");
+
+      return false;
+    } catch (err) {
+      console.error("Error saving AI personality:", err);
+
+      setError(
+        err?.response?.data?.message || "ذخیره شخصیت AI با خطا مواجه شد.",
+      );
+
+      return false;
     } finally {
       setSaving(false);
     }
-  };
+  }, [putMethod, personality]);
+
+  // ==================================================
+  // RENDER
+  // ==================================================
 
   return (
     <Box>
@@ -59,6 +142,12 @@ const AIPersonality = () => {
         description="نحوه صحبت کردن و رفتار هوش مصنوعی را مشخص کنید"
         icon={PsychologyRounded}
       />
+
+      {error && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      )}
 
       <Box
         sx={{
@@ -76,12 +165,13 @@ const AIPersonality = () => {
       >
         <AIPersonalityForm
           personality={personality}
+          loading={loading}
           saving={saving}
           onChange={handleChange}
           onSave={handleSave}
         />
 
-        <AIPersonalityPreview personality={personality} />
+        <AIPersonalityPreview personality={personality} loading={loading} />
       </Box>
 
       <Snackbar

@@ -8,9 +8,23 @@ import {
   Typography,
 } from "@mui/material";
 
-import { aiUsage } from "../data/aiData";
+const AIUsage = ({
+  used = 0,
+  limit = null,
+  remaining = null,
+  percentage = 0,
+  loading = false,
+}) => {
+  const label =
+    limit !== null
+      ? `${used.toLocaleString()} از ${limit.toLocaleString()}`
+      : `${used.toLocaleString()} درخواست`;
 
-const AIUsage = () => {
+  const description =
+    limit !== null
+      ? `${remaining.toLocaleString()} درخواست باقی مانده`
+      : "مصرف درخواست‌های هوش مصنوعی";
+
   return (
     <Card
       sx={{
@@ -48,7 +62,7 @@ const AIUsage = () => {
           >
             <Box>
               <Typography variant="h6" fontWeight={700}>
-                {aiUsage.title}
+                مصرف AI
               </Typography>
 
               <Typography
@@ -56,12 +70,12 @@ const AIUsage = () => {
                 color="text.secondary"
                 sx={{ mt: 0.5 }}
               >
-                {aiUsage.description}
+                {description}
               </Typography>
             </Box>
 
             <Chip
-              label={aiUsage.label}
+              label={loading ? "در حال دریافت..." : label}
               color="primary"
               sx={{
                 borderRadius: 1.5,
@@ -72,12 +86,18 @@ const AIUsage = () => {
 
           <LinearProgress
             variant="determinate"
-            value={aiUsage.percentage}
+            value={loading ? 0 : percentage}
             sx={{
               height: 9,
               borderRadius: 5,
             }}
           />
+
+          {!loading && limit !== null && (
+            <Typography variant="caption" color="text.secondary">
+              {percentage}% از اعتبار ماهانه مصرف شده است.
+            </Typography>
+          )}
         </Stack>
       </CardContent>
     </Card>

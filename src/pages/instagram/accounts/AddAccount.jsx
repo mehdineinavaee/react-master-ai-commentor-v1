@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { Box } from "@mui/material";
-
 import { Instagram } from "@mui/icons-material";
 
 import PageHeader from "../../../components/PageHeader";
@@ -9,19 +9,69 @@ import PageHeader from "../../../components/PageHeader";
 import AccountForm from "./components/AccountForm";
 import AccountPreview from "./components/AccountPreview";
 
+import useServices from "../../../utils/useServices";
+
 const AddAccount = () => {
+  const navigate = useNavigate();
+  const { getMethod } = useServices();
+
   const [username, setUsername] = useState("");
   const [description, setDescription] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleConnect = () => {
-    console.log("Connect Instagram account:", {
-      username,
-      description,
-    });
+  const handleConnect = async () => {
+    const cleanUsername = username.trim().replace(/^@/, "");
+
+    if (!cleanUsername || loading) {
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await getMethod("/instagram/accounts/connect");
+
+      const authorizationUrl = response.data?.data?.authorization_url;
+
+      if (!authorizationUrl) {
+        throw new Error("Instagram authorization URL not found.");
+      }
+
+      const url = new URL(authorizationUrl);
+
+      const code = url.searchParams.get("code");
+
+      if (!code) {
+        throw new Error("Instagram authorization code not found.");
+      }
+
+      const params = new URLSearchParams({
+        code,
+        username: cleanUsername,
+      });
+
+      if (description.trim()) {
+        params.set("description", description.trim());
+      }
+
+      const callbackResponse = await getMethod(
+        `/instagram/accounts/callback?${params.toString()}`,
+      );
+
+      if (callbackResponse.data?.status) {
+        navigate("/instagram/accounts", {
+          replace: true,
+        });
+      }
+    } catch (error) {
+      console.error("Error connecting Instagram account:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleCancel = () => {
-    console.log("Cancel");
+    navigate("/instagram/accounts");
   };
 
   return (
@@ -49,6 +99,7 @@ const AddAccount = () => {
         <AccountForm
           username={username}
           description={description}
+          loading={loading}
           onUsernameChange={setUsername}
           onDescriptionChange={setDescription}
           onConnect={handleConnect}

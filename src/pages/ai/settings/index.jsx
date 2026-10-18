@@ -1,108 +1,178 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { Alert, Snackbar } from "@mui/material";
 
-import { Alert, Box, Snackbar } from "@mui/material";
-import { SettingsRounded } from "@mui/icons-material";
+import useServices from "../../../utils/useServices";
 
-import PageHeader from "../../../components/PageHeader";
 import AISettingsForm from "./components/AISettingsForm";
 import AISettingsPreview from "./components/AISettingsPreview";
-import { defaultSettings, STORAGE_KEY } from "./data/aiSettingsData";
+
+import { defaultSettings } from "./data/aiSettingsData";
 
 const AISettings = () => {
+  const { getMethod, putMethod } = useServices();
+
   const [settings, setSettings] = useState(defaultSettings);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
+
+  const [error, setError] = useState("");
+
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
+
+  // ==================================================
+  // GET SETTINGS
+  // ==================================================
+
+  const loadSettings = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await getMethod("/ai/settings");
+
+      const data = response?.data;
+
+      if (response?.status >= 200 && response?.status <= 206) {
+        setSettings({
+          model: data?.model ?? defaultSettings.model,
+          creativity: data?.creativity ?? defaultSettings.creativity,
+          enabled: data?.enabled ?? defaultSettings.enabled,
+        });
+
+        return;
+      }
+
+      setError("دریافت تنظیمات هوش مصنوعی انجام نشد.");
+    } catch (err) {
+      console.error("Error loading AI settings:", err);
+
+      setError(
+        err?.response?.data?.message ||
+          "دریافت تنظیمات هوش مصنوعی با خطا مواجه شد.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [getMethod]);
 
   useEffect(() => {
-    try {
-      const storedSettings = localStorage.getItem(STORAGE_KEY);
+    loadSettings();
+  }, [loadSettings]);
 
-      if (storedSettings) {
-        const parsedSettings = JSON.parse(storedSettings);
+  // ==================================================
+  // UPDATE LOCAL SETTINGS
+  // ==================================================
 
-        setSettings({
-          ...defaultSettings,
-          ...parsedSettings,
-        });
-      }
-    } catch (error) {
-      console.error("خطا در خواندن تنظیمات AI:", error);
-    }
-  }, []);
-
-  const handleChange = (key, value) => {
+  const updateSettings = useCallback((changes) => {
     setSettings((prev) => ({
       ...prev,
-      [key]: value,
+      ...changes,
     }));
+  }, []);
 
-    setSaved(false);
-  };
+  // ==================================================
+  // SAVE SETTINGS
+  // ==================================================
 
-  const handleSave = () => {
-    setSaving(true);
-
+  const handleSave = useCallback(async () => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-      setSaved(true);
-    } catch (error) {
-      console.error("خطا در ذخیره تنظیمات AI:", error);
+      setSaving(true);
+      setError("");
+
+      const response = await putMethod("/ai/settings", {
+        model: settings.model,
+        creativity: settings.creativity,
+        enabled: settings.enabled,
+      });
+
+      const data = response?.data;
+
+      if (response?.status >= 200 && response?.status <= 206) {
+        const savedSettings = data?.data ?? data;
+
+        setSettings({
+          model: savedSettings?.model ?? settings.model,
+          creativity: savedSettings?.creativity ?? settings.creativity,
+          enabled: savedSettings?.enabled ?? settings.enabled,
+        });
+
+        setSnackbar({
+          open: true,
+          message: data?.message || "تنظیمات هوش مصنوعی با موفقیت ذخیره شد.",
+          severity: "success",
+        });
+
+        return true;
+      }
+
+      setError("ذخیره تنظیمات انجام نشد.");
+
+      return false;
+    } catch (err) {
+      console.error("Error saving AI settings:", err);
+
+      const message =
+        err?.response?.data?.message ||
+        "ذخیره تنظیمات هوش مصنوعی با خطا مواجه شد.";
+
+      setError(message);
+
+      setSnackbar({
+        open: true,
+        message,
+        severity: "error",
+      });
+
+      return false;
     } finally {
       setSaving(false);
     }
-  };
+  }, [putMethod, settings]);
+
+  // ==================================================
+  // SNACKBAR
+  // ==================================================
+
+  const handleCloseSnackbar = useCallback(() => {
+    setSnackbar((prev) => ({
+      ...prev,
+      open: false,
+    }));
+  }, []);
+
+  // ==================================================
+  // RENDER
+  // ==================================================
 
   return (
-    <Box>
-      <PageHeader
-        title="تنظیمات AI"
-        description="تنظیم مدل و رفتار هوش مصنوعی"
-        icon={SettingsRounded}
+    <>
+      {error && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      )}
+
+      <AISettingsForm
+        settings={settings}
+        loading={loading}
+        saving={saving}
+        onChange={updateSettings}
+        onSave={handleSave}
       />
 
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: {
-            xs: "1fr",
-            lg: "minmax(0, 850px) 340px",
-          },
-          gap: {
-            xs: 3,
-            lg: 5,
-          },
-          alignItems: "start",
-        }}
-      >
-        <AISettingsForm
-          settings={settings}
-          saving={saving}
-          onChange={handleChange}
-          onSave={handleSave}
-        />
-
-        <AISettingsPreview settings={settings} />
-      </Box>
+      <AISettingsPreview settings={settings} loading={loading} />
 
       <Snackbar
-        open={saved}
+        open={snackbar.open}
         autoHideDuration={3000}
-        onClose={() => setSaved(false)}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
-      >
-        <Alert
-          onClose={() => setSaved(false)}
-          severity="success"
-          variant="filled"
-          sx={{ width: "100%" }}
-        >
-          تنظیمات AI با موفقیت ذخیره شد.
-        </Alert>
-      </Snackbar>
-    </Box>
+        onClose={handleCloseSnackbar}
+        message={snackbar.message}
+      />
+    </>
   );
 };
 

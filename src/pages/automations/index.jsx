@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { Box, Button, Divider, Grid, Menu, MenuItem } from "@mui/material";
+import { Box, Button, CircularProgress, Divider, Grid, Menu, MenuItem } from "@mui/material";
 
 import {
   AutoAwesomeRounded,
@@ -10,18 +10,66 @@ import {
   EditOutlined,
   PowerSettingsNewRounded,
   DeleteOutlineRounded,
+  ChatRounded,
+  MessageRounded,
+  AlternateEmailRounded,
+  KeyRounded,
+  RuleRounded,
+  AutoStoriesRounded,
 } from "@mui/icons-material";
 
 import PageHeader from "../../components/PageHeader";
 
+import AutomationsContext from "../../context/AutomationsContext";
+import { useSnackbarContext } from "../../context/SnackbarContext";
+
 import AutomationCard from "./components/AutomationCard";
-import { automations } from "./data/automationsData";
+
+const typeConfig = {
+  comment: {
+    label: "کامنت",
+    icon: ChatRounded,
+  },
+  direct: {
+    label: "دایرکت",
+    icon: MessageRounded,
+  },
+  mention: {
+    label: "منشن",
+    icon: AlternateEmailRounded,
+  },
+  keyword: {
+    label: "کلمه کلیدی",
+    icon: KeyRounded,
+  },
+  story: {
+    label: "استوری",
+    icon: AutoStoriesRounded,
+  },
+  rule: {
+    label: "قانون",
+    icon: RuleRounded,
+  },
+};
 
 const Automations = () => {
   const navigate = useNavigate();
 
+  const {
+    automations,
+    getAutomations,
+    toggleAutomation,
+    deleteAutomation,
+  } = useContext(AutomationsContext);
+
+  const { handleOpenSnackbar } = useSnackbarContext();
+
   const [menuAnchor, setMenuAnchor] = useState(null);
   const [selectedAutomation, setSelectedAutomation] = useState(null);
+
+  useEffect(() => {
+    getAutomations();
+  }, [getAutomations]);
 
   const handleMenuOpen = (event, automation) => {
     setMenuAnchor(event.currentTarget);
@@ -40,33 +88,75 @@ const Automations = () => {
 
   const handleEdit = () => {
     handleMenuClose();
-    navigate("/automations/create");
+    navigate("/automations/create", {
+      state: { automationId: selectedAutomation?.id },
+    });
   };
 
-  const handleToggle = () => {
-    if (!selectedAutomation) return;
-
-    console.log(
-      selectedAutomation.active
-        ? "غیرفعال کردن اتوماسیون"
-        : "فعال کردن اتوماسیون",
-      selectedAutomation,
-    );
+  const handleToggle = async () => {
+    const automation = selectedAutomation;
 
     handleMenuClose();
+
+    if (!automation) return;
+
+    try {
+      const response = await toggleAutomation(automation.id);
+
+      if (response?.status >= 200 && response?.status <= 206) {
+        handleOpenSnackbar({
+          message:
+            response?.data?.message ?? "وضعیت اتوماسیون تغییر کرد.",
+        });
+      }
+    } catch (ex) {
+      handleOpenSnackbar({
+        severity: "error",
+        message: "تغییر وضعیت اتوماسیون با خطا مواجه شد.",
+      });
+    }
   };
 
-  const handleDelete = () => {
-    if (!selectedAutomation) return;
-
-    console.log("حذف اتوماسیون", selectedAutomation);
+  const handleDelete = async () => {
+    const automation = selectedAutomation;
 
     handleMenuClose();
+
+    if (!automation) return;
+
+    try {
+      const response = await deleteAutomation(automation.id);
+
+      if (response?.status >= 200 && response?.status <= 206) {
+        handleOpenSnackbar({
+          message: response?.data?.message ?? "اتوماسیون حذف شد.",
+        });
+      }
+    } catch (ex) {
+      handleOpenSnackbar({
+        severity: "error",
+        message: "حذف اتوماسیون با خطا مواجه شد.",
+      });
+    }
   };
 
   const handleCreate = () => {
     navigate("/automations/create");
   };
+
+  const cards = automations.data.map((automation) => {
+    const config = typeConfig[automation.type] ?? {
+      label: automation.type,
+      icon: AutoAwesomeRounded,
+    };
+
+    return {
+      ...automation,
+      active: automation.is_active,
+      type: config.label,
+      icon: config.icon,
+    };
+  });
 
   return (
     <Box>
@@ -95,23 +185,35 @@ const Automations = () => {
         }
       />
 
-      <Grid container spacing={2.5}>
-        {automations.map((automation) => (
-          <Grid
-            key={automation.title}
-            size={{
-              xs: 12,
-              sm: 6,
-              lg: 4,
-            }}
-          >
-            <AutomationCard
-              automation={automation}
-              onMenuOpen={handleMenuOpen}
-            />
-          </Grid>
-        ))}
-      </Grid>
+      {automations.loading ? (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            py: 8,
+          }}
+        >
+          <CircularProgress />
+        </Box>
+      ) : (
+        <Grid container spacing={2.5}>
+          {cards.map((automation) => (
+            <Grid
+              key={automation.id}
+              size={{
+                xs: 12,
+                sm: 6,
+                lg: 4,
+              }}
+            >
+              <AutomationCard
+                automation={automation}
+                onMenuOpen={handleMenuOpen}
+              />
+            </Grid>
+          ))}
+        </Grid>
+      )}
 
       {/* Three Dot Menu */}
       <Menu

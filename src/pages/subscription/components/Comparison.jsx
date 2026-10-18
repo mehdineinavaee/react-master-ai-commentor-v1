@@ -1,7 +1,6 @@
 import { Box, Paper } from "@mui/material";
 
 import PageHeader from "../../../components/PageHeader";
-
 import ComparisonRow from "./ComparisonRow";
 
 const Comparison = () => {
@@ -19,31 +18,22 @@ const Comparison = () => {
           boxShadow: "none",
         }}
       >
-        <Box sx={{ minWidth: 700 }}>
+        <Box sx={{ minWidth: 650 }}>
           <ComparisonRow
-            title="دایرکت خودکار"
-            values={["۱,۰۰۰", "۵,۰۰۰", "۲۰,۰۰۰", "اختصاصی"]}
+            title="دایرکت در ماه"
+            values={["۱۰۰", "۵,۰۰۰", "۵۰,۰۰۰"]}
             header
           />
 
-          <ComparisonRow
-            title="تعداد پیج"
-            values={["۱", "۳", "۱۰", "اختصاصی"]}
-          />
+          <ComparisonRow title="تعداد پیج" values={["۱", "۵", "۲۰"]} />
 
-          <ComparisonRow
-            title="پاسخ هوشمند AI"
-            values={[false, true, true, true]}
-          />
+          <ComparisonRow title="پاسخ هوشمند AI" values={[false, true, true]} />
 
-          <ComparisonRow title="Follow-up" values={[false, true, true, true]} />
+          <ComparisonRow title="Follow-up" values={[false, true, true]} />
 
-          <ComparisonRow
-            title="سناریوی فروش"
-            values={[false, true, true, true]}
-          />
+          <ComparisonRow title="سناریوی فروش" values={[false, true, true]} />
 
-          <ComparisonRow title="API" values={[false, false, true, true]} />
+          <ComparisonRow title="API" values={[false, false, true]} />
         </Box>
       </Paper>
     </Box>

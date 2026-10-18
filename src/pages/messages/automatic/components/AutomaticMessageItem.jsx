@@ -1,6 +1,7 @@
 import {
   Box,
   Chip,
+  CircularProgress,
   Divider,
   IconButton,
   Stack,
@@ -13,12 +14,16 @@ import {
   EditRounded,
   MessageRounded,
 } from "@mui/icons-material";
+
 const AutomaticMessageItem = ({
   message,
   selected,
   isLast,
   onSelect,
   onToggle,
+  onEdit,
+  onDelete,
+  deleting = false,
 }) => {
   return (
     <Box>
@@ -27,18 +32,24 @@ const AutomaticMessageItem = ({
         sx={{
           px: { xs: 2, sm: 2.5, md: 3 },
           py: 2.5,
-          cursor: "pointer",
+          cursor: deleting ? "default" : "pointer",
           transition: "background-color 0.2s ease",
           bgcolor: selected ? "action.hover" : "transparent",
-          "&:hover": { bgcolor: "action.hover" },
+          "&:hover": {
+            bgcolor: "action.hover",
+          },
         }}
       >
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={2.5}
-          sx={{ alignItems: { xs: "stretch", md: "center" } }}
+          sx={{
+            alignItems: {
+              xs: "stretch",
+              md: "center",
+            },
+          }}
         >
-          {/* Message Icon */}
           <Box
             sx={{
               width: 44,
@@ -52,9 +63,10 @@ const AutomaticMessageItem = ({
               color: message.active ? "primary.contrastText" : "text.secondary",
             }}
           >
-            <MessageRounded fontSize="small" />
+            {" "}
+            <MessageRounded fontSize="small" />{" "}
           </Box>
-          {/* Content */}
+
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Box
               sx={{
@@ -67,34 +79,49 @@ const AutomaticMessageItem = ({
               <Typography variant="subtitle1" fontWeight={700}>
                 {message.title}
               </Typography>
+
               <Chip
                 label={message.active ? "فعال" : "غیرفعال"}
                 size="small"
                 color={message.active ? "success" : "default"}
                 variant={message.active ? "filled" : "outlined"}
-                sx={{ fontWeight: 600, borderRadius: 1.5 }}
+                sx={{
+                  fontWeight: 600,
+                  borderRadius: 1.5,
+                }}
               />
             </Box>
+
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ mt: 0.75, lineHeight: 1.8 }}
+              sx={{
+                mt: 0.75,
+                lineHeight: 1.8,
+              }}
             >
               {message.response}
             </Typography>
+
             <Chip
               label={`فعال‌کننده: ${message.trigger}`}
               size="small"
               variant="outlined"
-              sx={{ mt: 1.5, borderRadius: 1.5 }}
+              sx={{
+                mt: 1.5,
+                borderRadius: 1.5,
+              }}
             />
           </Box>
-          {/* Actions */}
+
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: { xs: "flex-end", md: "initial" },
+              justifyContent: {
+                xs: "flex-end",
+                md: "initial",
+              },
               gap: 0.5,
               flexShrink: 0,
             }}
@@ -103,35 +130,67 @@ const AutomaticMessageItem = ({
               <Switch
                 checked={message.active}
                 size="small"
-                onClick={(event) => event.stopPropagation()}
-                onChange={(event) => onToggle(message.id, event.target.checked)}
-              />
-            </Tooltip>
-            <Tooltip title="ویرایش">
-              <IconButton
-                size="small"
+                disabled={deleting}
                 onClick={(event) => {
                   event.stopPropagation();
-                  onSelect(message.id);
                 }}
-                sx={{ color: "text.secondary" }}
-              >
-                <EditRounded fontSize="small" />
-              </IconButton>
+                onChange={(event) => {
+                  event.stopPropagation();
+
+                  onToggle(message.id, event.target.checked);
+                }}
+              />
             </Tooltip>
+
+            <Tooltip title="ویرایش">
+              <span>
+                <IconButton
+                  size="small"
+                  disabled={deleting}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onEdit(message.id);
+                  }}
+                  sx={{
+                    color: "text.secondary",
+                  }}
+                >
+                  <EditRounded fontSize="small" />
+                </IconButton>
+              </span>
+            </Tooltip>
+
             <Tooltip title="حذف">
-              <IconButton
-                size="small"
-                sx={{ color: "error.main", "&:hover": { bgcolor: "error.50" } }}
-              >
-                <DeleteOutlineRounded fontSize="small" />
-              </IconButton>
+              <span>
+                <IconButton
+                  size="small"
+                  disabled={deleting}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onDelete(message.id);
+                  }}
+                  sx={{
+                    color: "error.main",
+                    "&:hover": {
+                      bgcolor: "error.50",
+                    },
+                  }}
+                >
+                  {deleting ? (
+                    <CircularProgress size={18} />
+                  ) : (
+                    <DeleteOutlineRounded fontSize="small" />
+                  )}
+                </IconButton>
+              </span>
             </Tooltip>
           </Box>
         </Stack>
       </Box>
+
       {!isLast && <Divider />}
     </Box>
   );
 };
+
 export default AutomaticMessageItem;

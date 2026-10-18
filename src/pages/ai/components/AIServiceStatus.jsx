@@ -1,9 +1,13 @@
 import { Box, Card, CardContent, Chip, Stack, Typography } from "@mui/material";
 import { SpeedRounded } from "@mui/icons-material";
 
-import { aiServiceStatus } from "../data/aiData";
+const AIServiceStatus = ({ enabled = false, loading = false }) => {
+  const label = loading
+    ? "در حال دریافت..."
+    : enabled
+      ? "سرویس فعال است"
+      : "سرویس غیرفعال است";
 
-const AIServiceStatus = () => {
   return (
     <Card
       sx={{
@@ -41,12 +45,12 @@ const AIServiceStatus = () => {
 
           <Box>
             <Typography variant="h6" fontWeight={700}>
-              {aiServiceStatus.title}
+              وضعیت سرویس
             </Typography>
 
             <Chip
-              label={aiServiceStatus.label}
-              color="success"
+              label={label}
+              color={enabled ? "success" : "default"}
               size="small"
               sx={{
                 mt: 1.5,

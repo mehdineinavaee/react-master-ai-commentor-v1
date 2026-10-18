@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { DeleteOutlineRounded, DescriptionRounded } from "@mui/icons-material";
 
-const KnowledgeSourceItem = ({ source, showDivider }) => {
+const KnowledgeSourceItem = ({ source, showDivider, onDelete }) => {
   return (
     <Box>
       <Box
@@ -59,7 +59,7 @@ const KnowledgeSourceItem = ({ source, showDivider }) => {
             </Typography>
 
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-              {source.size}
+              {source.size ?? "متن"}
             </Typography>
           </Box>
 
@@ -87,6 +87,7 @@ const KnowledgeSourceItem = ({ source, showDivider }) => {
             <Tooltip title="حذف منبع">
               <IconButton
                 size="small"
+                onClick={() => onDelete?.(source)}
                 sx={{
                   color: "error.main",
                   "&:hover": {
